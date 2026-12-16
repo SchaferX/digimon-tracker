@@ -1,5 +1,5 @@
 window.DCG_DATA = {
- "changed": "2026-12-16T00:40:35.621Z",
+ "changed": "2026-12-16T11:41:42.886Z",
  "sets": [
   {
    "code": "EX-13",
@@ -9930,7 +9930,49 @@ window.DCG_DATA = {
      ]
     },
     {
-     "n": "EX14-041"
+     "n": "EX14-041",
+     "name": "Falcomon",
+     "jp": "ファルコモン",
+     "type": "Digimon",
+     "colors": [
+      "Purple"
+     ],
+     "rarity": "C",
+     "level": "3",
+     "cost": "3",
+     "dp": "2000",
+     "attribute": "Vaccine",
+     "traits": [
+      "Avian",
+      "TERMINAL"
+     ],
+     "artist": "GOSSAN",
+     "revealed": "2026-12-16T06:21:23Z",
+     "rev": 197473,
+     "pv": 2,
+     "evo": "0",
+     "text": [
+      [
+       "Digivolve",
+       "Lv.2 w/[TERMINAL] trait: Cost 0"
+      ],
+      [
+       "Effect",
+       "[Your Turn] When this Digimon would digivolve into [Peckmon] or a [TERMINAL] trait Digimon card, reduce the cost by 1."
+      ],
+      [
+       "Inherited effect",
+       "<Retaliation>"
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-041",
+       "file": "images/EX14-041.webp",
+       "v": "20261216062123",
+       "source": "EX14-041-Sample.png@20261216062123"
+      }
+     ]
     },
     {
      "n": "EX14-042",
@@ -10021,7 +10063,49 @@ window.DCG_DATA = {
      "n": "EX14-045"
     },
     {
-     "n": "EX14-046"
+     "n": "EX14-046",
+     "name": "Peckmon",
+     "jp": "ペックモン",
+     "type": "Digimon",
+     "colors": [
+      "Purple"
+     ],
+     "rarity": "U",
+     "level": "4",
+     "cost": "5",
+     "dp": "5000",
+     "attribute": "Vaccine",
+     "traits": [
+      "Avian",
+      "TERMINAL"
+     ],
+     "artist": "GOSSAN",
+     "revealed": "2026-12-16T06:21:35Z",
+     "rev": 197472,
+     "pv": 2,
+     "evo": "2",
+     "text": [
+      [
+       "Digivolve",
+       "Lv.3 w/[TERMINAL] trait: Cost 2"
+      ],
+      [
+       "Effect",
+       "[When Digivolving] [When Attacking] (Once Per Turn) Delete 1 of your opponent's level 3 Digimon.\n[Main] (Once Per Turn) By trashing 2 bottom face-down cards from under any of your Tamers, this Digimon may digivolve into a [Mysterious Bird] or [TERMINAL] trait Digimon card in the trash with the cost reduced by 2."
+      ],
+      [
+       "Inherited effect",
+       "<Retaliation>"
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-046",
+       "file": "images/EX14-046.webp",
+       "v": "20261216062135",
+       "source": "EX14-046-Sample.png@20261216062135"
+      }
+     ]
     },
     {
      "n": "EX14-047",
@@ -10113,7 +10197,49 @@ window.DCG_DATA = {
      "n": "EX14-049"
     },
     {
-     "n": "EX14-050"
+     "n": "EX14-050",
+     "name": "Crowmon",
+     "jp": "ヤタガラモン",
+     "type": "Digimon",
+     "colors": [
+      "Purple"
+     ],
+     "rarity": "C",
+     "level": "5",
+     "cost": "7",
+     "dp": "7000",
+     "attribute": "Vaccine",
+     "traits": [
+      "Mysterious Bird",
+      "TERMINAL"
+     ],
+     "artist": "GOSSAN",
+     "revealed": "2026-12-16T06:21:52Z",
+     "rev": 197480,
+     "pv": 2,
+     "evo": "3",
+     "text": [
+      [
+       "Digivolve",
+       "Lv.4 w/[TERMINAL] trait: Cost 3"
+      ],
+      [
+       "Effect",
+       "<Blocker>\n<Retaliation>\n[On Deletion] You may play 1 play cost 5 or lower card with &#91;Avian] or &#91;Bird] in any of its traits or the [TERMINAL] trait from your trash without paying the cost."
+      ],
+      [
+       "Inherited effect",
+       "[On Deletion] You may play 1 play cost 5 or lower card with &#91;Avian] or &#91;Bird] in any of its traits or the [TERMINAL] trait from your trash without paying the cost."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-050",
+       "file": "images/EX14-050.webp",
+       "v": "20261216062152",
+       "source": "EX14-050-Sample.png@20261216062152"
+      }
+     ]
     },
     {
      "n": "EX14-051",
@@ -10367,7 +10493,45 @@ window.DCG_DATA = {
      "n": "EX14-059"
     },
     {
-     "n": "EX14-060"
+     "n": "EX14-060",
+     "name": "Ravemon",
+     "jp": "レイヴモン",
+     "type": "Digimon",
+     "colors": [
+      "Purple"
+     ],
+     "rarity": "R",
+     "level": "6",
+     "cost": "12",
+     "dp": "12000",
+     "attribute": "Vaccine",
+     "traits": [
+      "Cyborg",
+      "TERMINAL"
+     ],
+     "artist": "GOSSAN",
+     "revealed": "2026-12-16T06:22:25Z",
+     "rev": 197482,
+     "pv": 2,
+     "evo": "3",
+     "text": [
+      [
+       "Digivolve",
+       "Lv.5 w/[TERMINAL] trait: Cost 3\nWhile you have a [TERMINAL] trait Tamer, [Peckmon]: Cost 4"
+      ],
+      [
+       "Effect",
+       "<Execute>\n<Blocker>\n<Retaliation>\n[On Play] [When Digivolving] [On Deletion] Delete 1 of your opponent's lowest level Digimon. Then, by trashing the bottom face-down card from under any of your Tamers, your opponent trashes 1 card in their hand or security stack."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-060",
+       "file": "images/EX14-060.webp",
+       "v": "20261216062225",
+       "source": "EX14-060-Sample.png@20261216062225"
+      }
+     ]
     },
     {
      "n": "EX14-061"
