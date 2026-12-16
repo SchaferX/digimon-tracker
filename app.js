@@ -12,7 +12,11 @@ const revealed = (set) => set.cards.filter((c) => c.name);
 const isNew = (c) => Date.now() - new Date(c.revealed) < NEW_FOR_DAYS * 864e5;
 const colorVars = (c) => { const a = COLORS[c.colors[0]] ?? '#94a3b8'; return `--c1:${a};--c2:${COLORS[c.colors[1]] ?? a}`; };
 
-const state = { kind: 'ALL', code: SETS[0]?.code, show: 'all', color: '', rarity: '', sort: 'number', query: '', shown: [] };
+const today = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD
+const isReleased = (s) => Boolean(s.date) && s.date < today.slice(0, s.date.length);
+const nextSet = SETS.find((s) => s.date && !isReleased(s)) ?? SETS[0];
+
+const state = { kind: 'ALL', code: nextSet?.code, show: 'all', color: '', rarity: '', sort: 'number', query: '', shown: [] };
 const current = () => SETS.find((s) => s.code === state.code);
 const visibleSets = () => SETS.filter((s) => state.kind === 'ALL' || s.kind === state.kind);
 
@@ -93,8 +97,8 @@ function renderSet() {
         <p class="code">${s.code}</p>
         <h2>${esc(s.name)}</h2>
         <dl class="facts">
-          <div><dt>English release</dt><dd>${dateText(s.date)}${countdown(s.date) ? `, ${countdown(s.date)}` : ''}<small>${DATE_SOURCES[s.dateFrom] ?? ''}</small></dd></div>
-          ${s.preRelease ? `<div><dt>Store pre-release</dt><dd>${dateText(s.preRelease)}</dd></div>` : ''}
+          <div><dt>English release</dt><dd>${dateText(s.date)}${countdown(s.date) ? `, ${countdown(s.date)}` : ''}<small>${s.dateFrom === 'wiki' && isReleased(s) ? 'From the wiki' : DATE_SOURCES[s.dateFrom] ?? ''}</small></dd></div>
+          ${s.preRelease && s.preRelease !== s.date ? `<div><dt>Store pre-release</dt><dd>${dateText(s.preRelease)}</dd></div>` : ''}
           <div><dt>Product</dt><dd>${KIND_NAMES[s.kind] ?? s.kind}${s.block ? `, block ${esc(s.block)}` : ''}</dd></div>
           ${s.msrp ? `<div><dt>MSRP</dt><dd>${esc(s.msrp)}</dd></div>` : ''}
         </dl>
@@ -103,7 +107,7 @@ function renderSet() {
       ${s.total ? `<div class="progress">
         <p class="big"><b>${n}</b> of ${s.total} cards revealed</p>
         <span class="bar"><i style="width:${(n / s.total) * 100}%"></i></span>
-        <p class="muted">${missing ? `${missing} still missing.` : 'Every card is out.'} ${s.totalSure ? 'Alternate arts not counted.' : 'Set size is an estimate until Bandai announces it.'}</p>
+        <p class="muted">${missing ? `${missing} still missing.` : 'Every card is out.'} ${!s.totalSure && !(isReleased(s) && !missing) ? 'Set size is an estimate until Bandai announces it.' : s.kind === 'ST' ? 'Reprints and alternate arts not counted.' : 'Alternate arts not counted.'}</p>
         ${rarities && `<div class="rarities">${rarities}</div>`}
       </div>` : ''}
     </div>
@@ -209,7 +213,7 @@ document.addEventListener('click', (e) => {
   if (d.kind) {
     state.kind = d.kind;
     const sets = visibleSets();
-    if (sets.length && !sets.some((s) => s.code === state.code)) selectSet(sets[0].code); else renderTop();
+    if (sets.length && !sets.some((s) => s.code === state.code)) selectSet((sets.find((s) => s.date && !isReleased(s)) ?? sets[0]).code); else renderTop();
   } else if (d.set) selectSet(d.set);
   else if (d.card) openCard(d.card);
   else if (d.go) openCard(d.go);
@@ -260,3 +264,4 @@ window.addEventListener('hashchange', fromHash);
 document.documentElement.style.setProperty('--tile', `${tileSize()}px`);
 renderLatest();
 fromHash();
+document.querySelector('.set-chip[aria-current=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' });

@@ -11,7 +11,7 @@ const DATA_FILE = path.join(ROOT, 'data', 'cards.js');
 const PARSER_VERSION = 2; // bump to re-read every card's text
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 const RARITY_NAMES = { common: 'C', uncommon: 'U', rare: 'R', 'super rare': 'SR', 'ultimate rare': 'UR', 'ultra rare': 'UR', 'secret rare': 'SEC' };
-const NUMBER_RE = /^[A-Z]{1,3}\d{0,2}-\d{2,3}$/;
+const RARITY_ORDER = ['C', 'U', 'R', 'SR', 'UR', 'SEC'];
 
 const warnings = [];
 const warn = (msg) => { warnings.push(msg); console.warn('  ! ' + msg); };
@@ -141,10 +141,11 @@ async function officialInfo(url) {
   let html;
   try { html = await (await get(url)).text(); } catch { return null; } // page not published yet
   const spec = {};
-  for (const m of html.matchAll(/<dt>([^<]*)<\/dt>([\s\S]*?)<\/dl>/g)) spec[m[1].trim().toLowerCase()] ??= m[2].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  for (const m of html.matchAll(/<dt[^>]*>([^<]*)<\/dt>([\s\S]*?)<\/dl>/g)) spec[m[1].trim().toLowerCase()] ??= m[2].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
   const date = parseDate(spec['release date']);
-  if (!date) return null;
-  return { date, preRelease: parseDate(spec['pre-release date']), msrp: spec.msrp || null, rarities: parseRarities(spec.rarity ?? ''), types: Number(/\d+/.exec(spec['card types'] ?? '')?.[0]) || null };
+  const preRelease = parseDate(spec['pre-release date']);
+  if (!date && !preRelease && !spec.msrp) return null; // an empty placeholder page
+  return { date, preRelease, msrp: spec.msrp || null, rarities: parseRarities(spec.rarity ?? ''), types: Number(/\d+/.exec(spec['card types'] ?? '')?.[0]) || null };
 }
 
 function parseCardRows(text) {
@@ -172,7 +173,9 @@ async function buildSet({ code, date, title }, config, old) {
   // The wiki lists placeholder rows for every expected card, but sometimes skips one, so fill 1..total ourselves.
   const rows = page ? parseCardRows(page.text) : new Map();
   const isBooster = !code.startsWith('ST');
-  const rarities = official?.rarities ?? (page ? parseRarities(page.text) : null);
+  // Bandai's page wins, and the wiki fills any rarity it leaves out or misspells (EX-13 says "Ultimate Rate").
+  const counts = { ...(page && parseRarities(page.text)), ...official?.rarities };
+  const rarities = Object.keys(counts).length ? Object.fromEntries(RARITY_ORDER.filter((r) => counts[r]).map((r) => [r, counts[r]])) : null;
   const raritySum = isBooster && rarities ? Object.values(rarities).reduce((a, b) => a + b, 0) : 0;
   const numbers = [...rows.keys()].filter((n) => n.startsWith(prefix + '-'));
   const highest = Math.max(0, ...numbers.map((n) => Number(n.split('-')[1])));
@@ -199,7 +202,7 @@ async function buildSet({ code, date, title }, config, old) {
         jp: f.jpname || null,
         type: f.cardtype || row?.type || null,
         colors: [f.colour, f.colour2, f.colour3].filter(Boolean),
-        rarity: f.rarity || row?.rarity || null,
+        rarity: (row?.rarity || f.rarity)?.toUpperCase() || null,
         level: (/^\d+$/.test(row?.level) ? row.level : f.level) || null, // the set list is right more often
         cost: f.playcost || null,
         dp: f.dp || null,
@@ -228,13 +231,13 @@ async function buildSet({ code, date, title }, config, old) {
     code, kind: code.split('-')[0],
     name: override.name ?? cleanSetName(info.set_name ?? title?.split(':')[1]),
     date: official?.date ?? override.date ?? wikiDate,
-    dateFrom: official ? 'official' : override.date ? (override.dateFrom ?? 'manual') : 'wiki',
+    dateFrom: official?.date ? 'official' : override.date ? (override.dateFrom ?? 'manual') : 'wiki',
     preRelease: official?.preRelease ?? override.preRelease ?? null,
     msrp: official?.msrp ?? null,
     types: official?.types ?? null,
     block: info.block || null,
     rarities: isBooster ? rarities : null,
-    total, totalSure: Boolean(override.total || raritySum),
+    total: total && Math.max(total, cards.length), totalSure: Boolean(override.total || raritySum),
     wiki: page ? `${WIKI}/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}` : null,
     official: official ? officialUrl : null,
     pack, cards: cards.sort((a, b) => a.n.localeCompare(b.n, 'en', { numeric: true })),
