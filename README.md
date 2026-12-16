@@ -7,12 +7,14 @@ See what's been revealed in upcoming Digimon Card Game sets, and what's still mi
 ## What it does
 
 - **Full set grid:** every card number has a slot. Revealed cards show their art, and the rest stay empty, so you can see at a glance how much of a set is left.
-- **Release timeline:** upcoming boosters, extra boosters and starter decks by month, each with its reveal progress.
+- **Release timeline:** boosters, extra boosters, starter decks and LM packs (Limited Card Packs) by month, each with its reveal progress.
+- **LM packs:** every card in the pack, with the new cards and the reprints in separate groups.
+- **Promo cards:** one running list from P-245 on, showing which tournament pack each card comes from.
 - **New cards stand out:** anything revealed in the last 3 days has a green border.
 - **Card details:** click a card for its effects, stats, artist and any revealed alternate art.
 - **Search and filters:** look up a name, trait or effect, or filter by color, type, rarity, level, play cost, DP, trait, keyword or alternate art. Search one set or all of them at once.
 
-The site checks for new cards once a day. You can link straight to a set or a card, for example [#BT-28](https://schaferx.github.io/digimon-tracker/#BT-28) or [#EX14-077](https://schaferx.github.io/digimon-tracker/#EX14-077). Filters are part of the address too, so you can share a filtered view: [#BT-27?color=Red,Black&type=Tamer](https://schaferx.github.io/digimon-tracker/#BT-27?color=Red,Black&type=Tamer).
+The site checks for new cards once a day. You can link straight to a set or a card, for example [#BT-28](https://schaferx.github.io/digimon-tracker/#BT-28) or [#EX14-077](https://schaferx.github.io/digimon-tracker/#EX14-077). A reprint in an LM pack has its own link, such as [#LM-09/BT23-013](https://schaferx.github.io/digimon-tracker/#LM-09/BT23-013). Filters are part of the address too, so you can share a filtered view: [#BT-27?color=Red,Black&type=Tamer](https://schaferx.github.io/digimon-tracker/#BT-27?color=Red,Black&type=Tamer).
 
 ## Where the data comes from
 
@@ -37,7 +39,7 @@ The first update downloads every picture, so it takes a little longer. Then open
 
 To shrink the pictures too, install [Python](https://www.python.org) and Pillow (`pip install pillow`), then run `python compress.py` after the update. This step is optional.
 
-`sets.json` controls which sets appear: `trackFrom` is the earliest release month, and `sets` holds corrections for individual sets.
+`sets.json` controls which sets appear: `trackFrom` is the earliest release month, `promoFrom` is the first promo card, and `sets` holds corrections for individual sets.
 
 ## Disclaimer
 

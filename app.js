@@ -1,7 +1,7 @@
 const SETS = window.DCG_DATA?.sets ?? [];
 const COLORS = { Red: '#e6002e', Blue: '#2a93d1', Yellow: '#f6d41b', Green: '#00a878', Black: '#5b6472', Purple: '#8b4fd8', White: '#f1f5f9' };
-const KINDS = { ALL: 'All sets', BT: 'Boosters', EX: 'Extra boosters', ST: 'Starter decks' };
-const KIND_NAMES = { BT: 'Booster', EX: 'Extra booster', ST: 'Starter deck', AD: 'Advanced booster', RB: 'Reboot booster' };
+const KINDS = { ALL: 'All sets', BT: 'Boosters', EX: 'Extra boosters', ST: 'Starter decks', LM: 'LM packs', PROMO: 'Promos' };
+const KIND_NAMES = { BT: 'Booster', EX: 'Extra booster', ST: 'Starter deck', AD: 'Advanced booster', RB: 'Reboot booster', LM: 'Limited card pack', PROMO: 'Promo cards' };
 const DATE_SOURCES = { official: 'Confirmed by Bandai', retailer: 'From retailer listings', wiki: 'From the wiki, not confirmed', manual: 'Entered by hand' };
 const NEW_FOR_DAYS = 3;
 const PICTURES = 'https://digimon-images.dcardstracker.workers.dev/'; // online picture storage, see worker/pictures.js
@@ -11,12 +11,15 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const src = (img) => esc(`${!ON_PC && img.file.startsWith('images/') ? PICTURES : ''}${img.file}?v=${img.v}`);
 const revealed = (set) => set.cards.filter((c) => c.name);
+// Reprints in an LM pack share their number with the original card, so they get their own link: #LM-09/BT23-013.
+for (const s of SETS) for (const c of s.cards) Object.assign(c, { id: c.reprint ? `${s.code}/${c.n}` : c.n, ...(c.reprint && { pack: s.code }) });
 const isNew = (c) => Date.now() - new Date(c.revealed) < NEW_FOR_DAYS * 864e5;
 const colorVars = (c) => { const a = COLORS[c.colors[0]] ?? '#94a3b8'; return `--c1:${a};--c2:${COLORS[c.colors[1]] ?? a}`; };
 
 const today = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD
 const isReleased = (s) => Boolean(s.date) && s.date < today.slice(0, s.date.length);
-const nextSet = SETS.find((s) => s.date && !isReleased(s)) ?? SETS[0];
+const regular = SETS.filter((s) => s.kind !== 'LM' && s.kind !== 'PROMO'); // the page opens on the next one of these
+const nextSet = regular.find((s) => s.date && !isReleased(s)) ?? regular[0] ?? SETS[0];
 
 // ---------- filters ----------
 // matches() and everything it uses know nothing about the page, so another page can reuse them.
@@ -26,7 +29,7 @@ const oneOrNone = (v) => (v ? [v] : []);
 const FACETS = {
   color: { label: 'Color', of: (c) => c.colors ?? [], order: Object.keys(COLORS) },
   type: { label: 'Type', of: (c) => (c.type === 'Dual' ? ['Digimon', 'Option', 'Dual'] : oneOrNone(c.type)), order: ['Digi-Egg', 'Digimon', 'Tamer', 'Option', 'Dual'] },
-  rarity: { label: 'Rarity', of: (c) => oneOrNone(c.rarity), order: ['C', 'U', 'R', 'SR', 'UR', 'SEC'] },
+  rarity: { label: 'Rarity', of: (c) => oneOrNone(c.rarity), order: ['C', 'U', 'R', 'SR', 'UR', 'SEC', 'P'] },
   level: { label: 'Level', of: (c) => oneOrNone(c.level), order: ['2', '3', '4', '5', '6', '7'] },
   alt: { label: 'Alternate art', of: (c) => (c.art?.length > 1 ? ['yes'] : []), names: { yes: 'Has alternate art' } },
   trait: { label: 'Trait', of: (c) => c.traits ?? [], search: 'traits' }, // "search" makes it a search field, for lists too long for buttons
@@ -42,7 +45,7 @@ function matches(c, f) {
   if (f.show === 'revealed' && !c.name) return false;
   if (f.show === 'missing' && c.name) return false;
   const q = f.query.trim().toLowerCase();
-  if (q && ![c.n, c.name, c.jp, c.type, c.artist, ...(c.traits ?? []), ...(c.text ?? []).flat()].some((v) => v?.toLowerCase().includes(q))) return false;
+  if (q && ![c.n, c.name, c.jp, c.type, c.artist, c.source?.name, ...(c.traits ?? []), ...(c.text ?? []).flat()].some((v) => v?.toLowerCase().includes(q))) return false;
   const on = activeFilters(f);
   if (on.length && !c.name) return false; // an unrevealed card has no details to compare
   return on.every((k) => {
@@ -149,13 +152,14 @@ function renderTop() {
   const index = (iso) => { const [y, m] = iso.split('-').map(Number); return y * 12 + m - 1; };
   const from = Math.min(...dated.map((s) => index(s.date)));
   const to = Math.max(...dated.map((s) => index(s.date)));
-  let html = '';
+  const ongoing = visibleSets().filter((s) => s.kind === 'PROMO');
+  let html = ongoing.length ? `<div class="month busy"><h3>Ongoing</h3><div class="sets">${ongoing.map(chip).join('')}</div></div>` : '';
   for (let i = from; i <= to; i++) {
     const sets = visibleSets().filter((s) => s.date && index(s.date) === i);
     const label = new Date(Math.floor(i / 12), i % 12).toLocaleDateString('en-US', { month: 'short', ...((i === from || i % 12 === 0) && { year: 'numeric' }) });
     html += `<div class="month ${sets.length ? 'busy' : ''}"><h3>${label}</h3><div class="sets">${sets.map(chip).join('')}</div></div>`;
   }
-  const undated = visibleSets().filter((s) => !s.date);
+  const undated = visibleSets().filter((s) => !s.date && s.kind !== 'PROMO');
   if (undated.length) html += `<div class="month busy"><h3>Date TBA</h3><div class="sets">${undated.map(chip).join('')}</div></div>`;
   $('timeline').innerHTML = html;
 }
@@ -163,14 +167,14 @@ function renderTop() {
 function chip(s) {
   const n = revealed(s).length;
   return `<button class="set-chip kind-${s.kind}" data-set="${s.code}" aria-current="${s.code === state.code && !state.allSets}">
-    <span class="row"><b>${s.code}</b><span>${s.date?.length > 7 ? dateText(s.date, { year: undefined, month: 'short' }) : 'Day TBA'}</span></span>
+    <span class="row"><b>${s.code}</b><span>${s.kind === 'PROMO' ? `${n} cards` : s.date?.length > 7 ? dateText(s.date, { year: undefined, month: 'short' }) : 'Day TBA'}</span></span>
     <span class="title">${esc(s.name)}</span>
-    <span class="bar" title="${n} of ${s.total || '?'} revealed"><i style="width:${s.total ? (n / s.total) * 100 : 0}%"></i></span>
+    ${s.kind === 'PROMO' ? '' : `<span class="bar" title="${n} of ${s.total || '?'} revealed"><i style="width:${s.total ? (n / s.total) * 100 : 0}%"></i></span>`}
   </button>`;
 }
 
 function renderLatest() {
-  const cards = SETS.flatMap(revealed).sort((a, b) => b.revealed.localeCompare(a.revealed) || a.n.localeCompare(b.n)).slice(0, 20);
+  const cards = SETS.flatMap(revealed).filter((c) => !c.reprint).sort((a, b) => b.revealed.localeCompare(a.revealed) || a.n.localeCompare(b.n)).slice(0, 20);
   $('latest').innerHTML = cards.map((c) => tile(c, true)).join('') || '<p class="muted">No cards revealed yet.</p>';
 }
 
@@ -182,7 +186,8 @@ function renderSet() {
     return;
   }
   const n = revealed(s).length;
-  const missing = s.cards.length - n;
+  const missing = Math.max(s.total ?? 0, s.cards.length) - n;
+  const reprints = s.cards.filter((c) => c.reprint).length;
   const rarities = Object.entries(s.rarities ?? {}).map(([r, count]) => {
     const have = s.cards.filter((c) => c.rarity === r).length;
     return `<div><span><b>${r}</b>${have}/${count}</span><span class="bar"><i style="width:${Math.min(100, (have / count) * 100)}%"></i></span></div>`;
@@ -197,23 +202,27 @@ function renderSet() {
       <div>
         <p class="code">${s.code}</p>
         <h2>${esc(s.name)}</h2>
-        <dl class="facts">
+        <dl class="facts">${s.kind === 'PROMO' ? promoFacts(s) : `
           <div><dt>English release</dt><dd>${dateText(s.date)}${countdown(s.date) ? `, ${countdown(s.date)}` : ''}<small>${s.dateFrom === 'wiki' && isReleased(s) ? 'From the wiki' : DATE_SOURCES[s.dateFrom] ?? ''}</small></dd></div>
           ${s.preRelease && s.preRelease !== s.date ? `<div><dt>Store pre-release</dt><dd>${dateText(s.preRelease)}</dd></div>` : ''}
           <div><dt>Product</dt><dd>${KIND_NAMES[s.kind] ?? s.kind}${s.block ? `, block ${esc(s.block)}` : ''}</dd></div>
-          ${s.msrp ? `<div><dt>MSRP</dt><dd>${esc(s.msrp)}</dd></div>` : ''}
+          ${s.msrp ? `<div><dt>MSRP</dt><dd>${esc(s.msrp)}</dd></div>` : ''}`}
         </dl>
         <p class="links">${s.official ? `<a href="${esc(s.official)}" target="_blank" rel="noopener">Official page</a>` : ''}${s.wiki ? `<a href="${esc(s.wiki)}" target="_blank" rel="noopener">Wiki page</a>` : ''}</p>
       </div>
+      ${s.kind === 'PROMO' ? `<div class="progress">
+        <p class="big"><b>${n}</b> promo cards so far</p>
+        <p class="muted">${missing ? `${missing} in between not revealed yet. ` : ''}This list has no end: new promo cards are added as they are revealed.</p>
+      </div>` : ''}
       ${s.total ? `<div class="progress">
         <p class="big"><b>${n}</b> of ${s.total} cards revealed</p>
         <span class="bar"><i style="width:${(n / s.total) * 100}%"></i></span>
-        <p class="muted">${missing ? `${missing} still missing.` : 'Every card is out.'} ${!s.totalSure && !(isReleased(s) && !missing) ? 'Set size is an estimate until Bandai announces it.' : s.kind === 'ST' ? 'Reprints and alternate arts not counted.' : 'Alternate arts not counted.'}</p>
+        <p class="muted">${missing ? `${missing} still missing.` : 'Every card is out.'} ${!s.totalSure && !(isReleased(s) && !missing) ? 'Set size is an estimate until Bandai announces it.' : s.kind === 'LM' ? `${s.cards.length - reprints} new cards and ${reprints} reprints with new art.` : s.kind === 'ST' ? 'Reprints and alternate arts not counted.' : 'Alternate arts not counted.'}</p>
         ${rarities && `<div class="rarities">${rarities}</div>`}
       </div>` : ''}
     </div>
     ${s.cards.length || state.allSets ? `
-    <div class="map" aria-hidden="true">${s.cards.map((c) => `<a data-jump="${c.n}" title="${c.n}${c.name ? ` ${esc(c.name)}` : ' not revealed'}" ${c.name ? `class="on" style="${colorVars(c)}"` : ''}></a>`).join('')}</div>
+    <div class="map" aria-hidden="true">${s.cards.map((c) => `<a data-jump="${c.id}" title="${c.n}${c.name ? ` ${esc(c.name)}` : ' not revealed'}" ${c.name ? `class="on" style="${colorVars(c)}"` : ''}></a>`).join('')}</div>
     <div class="tools">
       <div class="search-row">
         <div class="scope" role="group" aria-label="Where to search"><button data-scope="set">${s.code}</button><button data-scope="all">All sets</button></div>
@@ -230,6 +239,13 @@ function renderSet() {
     <div id="grid" class="grid"></div>` : `
     <div class="empty" style="margin-top:22px"><strong>No card list yet</strong>This set has been announced, but there are no card numbers to track. They will show up here after an update.</div>`}`;
   if ($('grid')) renderGrid();
+}
+
+// The products the promo cards come from, in the order of the list.
+function promoFacts(s) {
+  const products = new Map();
+  for (const c of s.cards) if (c.source) products.set(c.source.name, [...(products.get(c.source.name) ?? []), c]);
+  return [...products].map(([name, cards]) => `<div><dt>${esc(name)}</dt><dd>${cards[0].n}${cards.length > 1 ? ` to ${cards.at(-1).n}` : ''}${cards[0].source.dates ? `<small>${esc(cards[0].source.dates)}</small>` : ''}</dd></div>`).join('');
 }
 
 function filterPanel() {
@@ -362,7 +378,7 @@ function updateFilters(cards) {
   const done = document.querySelector('[data-done]');
   if (done) done.textContent = cards.length ? `Show ${cards.length} ${cards.length === 1 ? 'card' : 'cards'}` : 'No cards match';
   document.querySelectorAll('[data-scope]').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.scope === 'all') === state.allSets));
-  $('query').placeholder = `Search ${state.allSets ? 'all sets' : state.code} by name, trait or effect`;
+  $('query').placeholder = `Search ${state.allSets ? 'all sets' : state.code === 'PROMO' ? 'promos' : state.code} by name, trait or effect`;
   const direction = state.sort === 'revealed' ? ['Oldest first', 'Newest first'] : ['Low to high', 'High to low'];
   $('direction').innerHTML = `<span aria-hidden="true">${state.desc ? '↓' : '↑'}</span>${direction[Number(state.desc)]}`;
   $('direction').title = `Switch to ${direction[Number(!state.desc)].toLowerCase()}`;
@@ -395,9 +411,13 @@ function applyFilters() {
 function renderGrid() {
   const f = state.filters;
   const cards = sortCards(pool().filter((c) => matches(c, f)), state.sort, state.desc);
-  state.shown = cards.filter((c) => c.name).map((c) => c.n);
+  state.shown = cards.filter((c) => c.name).map((c) => c.id);
   $('grid').className = cards.length ? 'grid' : 'empty';
-  $('grid').innerHTML = cards.map((c) => tile(c)).join('') || `<strong>No cards match</strong>${f.show === 'missing' && activeFilters(f).length
+  // An LM pack's new cards come first in the list, so in number order the two groups only need a heading.
+  const grouped = !state.allSets && current().kind === 'LM' && state.sort === 'number' && !state.desc;
+  const heading = (c, i) => (grouped && (i === 0 || c.reprint !== cards[i - 1].reprint)
+    ? `<h3 class="group">${c.reprint ? 'Reprints with new art' : 'New cards'}<span>${cards.filter((x) => x.reprint === c.reprint).length}</span></h3>` : '');
+  $('grid').innerHTML = cards.map((c, i) => heading(c, i) + tile(c)).join('') || `<strong>No cards match</strong>${f.show === 'missing' && activeFilters(f).length
     ? 'Unrevealed cards have no details yet, so filters cannot find them.' : 'Try a different search or clear the filters.'}`;
   updateFilters(cards);
 }
@@ -409,9 +429,9 @@ function tile(c, compact) {
   const art = c.art?.[0];
   const alts = (c.art?.length ?? 0) - 1;
   const fresh = !compact && isNew(c);
-  return `<button class="tile ${fresh ? 'fresh' : ''}" data-card="${c.n}" data-n="${c.n}" title="${esc(c.name)}${fresh ? ' (new)' : ''}" style="${colorVars(c)}">
+  return `<button class="tile ${fresh ? 'fresh' : ''}" data-card="${c.id}" data-n="${c.id}" title="${esc(c.name)}${fresh ? ' (new)' : ''}" style="${colorVars(c)}">
     <span class="face">${art ? `<img loading="lazy" src="${src(art)}" alt="${esc(c.name)}">` : `<span class="noart">${esc(c.name)}<br>(no picture yet)</span>`}</span>
-    <span class="cap"><span>${c.n}</span>${compact ? '' : `<span class="extra">${alts > 0 ? `<span class="alts">+${alts} art </span>` : ''}${esc(c.rarity)}</span>`}</span></button>`;
+    <span class="cap"><span>${c.n}</span>${compact ? '' : `<span class="extra">${c.reprint && state.allSets ? `<span class="alts">${c.pack} </span>` : alts > 0 ? `<span class="alts">+${alts} art </span>` : ''}${esc(c.rarity)}</span>`}</span></button>`;
 }
 
 // ---------- card details ----------
@@ -420,12 +440,12 @@ const markup = (text) => esc(text)
   .replace(/&#60;(.+?)&#62;/g, '<mark class="kw">$1</mark>')
   .replace(/\((Once Per Turn|Twice Per Turn)\)/g, '<mark class="once">$1</mark>');
 
-function openCard(n, artIndex = 0) {
-  const set = SETS.find((s) => s.cards.some((c) => c.n === n && c.name));
+function openCard(id, artIndex = 0) {
+  const set = SETS.find((s) => s.cards.some((c) => c.id === id && c.name));
   if (!set) return;
-  const c = set.cards.find((x) => x.n === n);
-  const list = state.shown.includes(n) ? state.shown : revealed(set).map((x) => x.n);
-  const at = list.indexOf(n);
+  const c = set.cards.find((x) => x.id === id);
+  const list = state.shown.includes(id) ? state.shown : revealed(set).map((x) => x.id);
+  const at = list.indexOf(id);
   const art = c.art?.[artIndex];
   const stats = [['Level', c.level], [c.type === 'Option' ? 'Use cost' : 'Play cost', c.cost], ['Digivolve cost', c.evo], ['DP', c.dp], ['Rarity', c.rarity]].filter(([, v]) => v);
   $('card').innerHTML = `<div class="detail">
@@ -443,13 +463,15 @@ function openCard(n, artIndex = 0) {
         <p class="mono muted">${c.n}</p>
         <h2>${esc(c.name)}</h2>
         <p class="sub"><span class="dots">${c.colors.map((x) => `<i style="--c:${COLORS[x] ?? '#94a3b8'}" title="${esc(x)}"></i>`).join('')}</span>${esc([c.type, c.attribute, ...c.traits].filter(Boolean).join(' · '))}</p>
+        ${c.source ? `<p class="from">From <b>${esc(c.source.name)}</b>${c.source.dates ? `, ${esc(c.source.dates)}` : ''}</p>` : ''}
+        ${c.reprint ? `<p class="from">Reprint with new art in <b>${set.code} ${esc(set.name)}</b></p>` : ''}
       </div>
       ${stats.length ? `<dl class="stats">${stats.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
       ${(c.text ?? []).map(([label, text]) => `<div class="text-block"><h3>${esc(label)}</h3><p>${markup(text)}</p></div>`).join('')}
       ${c.manual ? '<p class="muted">Added by hand. Full details appear once the wiki has this card.</p>' : ''}
-      <p class="foot"><span>Revealed ${new Date(c.revealed).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>${c.artist ? `<span>Art by ${esc(c.artist)}</span>` : ''}<a href="https://digimoncardgame.fandom.com/wiki/${c.n}" target="_blank" rel="noopener">Wiki page</a></p>
+      <p class="foot"><span>${c.reprint ? 'New art revealed' : 'Revealed'} ${new Date(c.revealed).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>${c.artist ? `<span>Art by ${esc(c.artist)}</span>` : ''}<a href="https://digimoncardgame.fandom.com/wiki/${c.n}" target="_blank" rel="noopener">Wiki page</a></p>
     </div></div>`;
-  $('card').dataset.n = n;
+  $('card').dataset.id = id;
   if (!$('card').open) $('card').showModal();
   updateAddress();
 }
@@ -460,7 +482,7 @@ function updateAddress() {
   clearTimeout(addressTimer);
   addressTimer = setTimeout(() => {
     const options = [...(state.allSets ? ['sets=all'] : []), ...filtersToLink(state.filters), ...(state.sort === 'number' && !state.desc ? [] : [`sort=${state.sort}${state.desc ? '-desc' : ''}`])];
-    history.replaceState(null, '', $('card').open ? `#${$('card').dataset.n}` : `#${state.code}${options.length ? `?${options.join('&')}` : ''}`);
+    history.replaceState(null, '', $('card').open ? `#${$('card').dataset.id}` : `#${state.code}${options.length ? `?${options.join('&')}` : ''}`);
   }, 250);
 }
 
@@ -497,7 +519,7 @@ document.addEventListener('click', (e) => {
   else if (d.scope) { if ((d.scope === 'all') !== state.allSets) searchAllSets(d.scope === 'all'); }
   else if (d.card) openCard(d.card);
   else if (d.go) openCard(d.go);
-  else if (d.art) openCard($('card').dataset.n, Number(d.art));
+  else if (d.art) openCard($('card').dataset.id, Number(d.art));
   else if ('close' in d) $('card').close();
   else if (d.show) {
     state.filters.show = d.show;
@@ -581,12 +603,12 @@ document.addEventListener('keydown', (e) => {
 });
 $('card').addEventListener('close', updateAddress);
 
-// Links like index.html#BT-28, #EX14-077 or #BT-27?color=Red,Black open that set, card or filtered view.
+// Links like index.html#BT-28, #EX14-077, #LM-09/BT23-013 or #BT-27?color=Red,Black open that set, card or filtered view.
 function fromHash() {
   const [, target, options] = /^#?([^?]*)\??(.*)$/.exec(location.hash);
   const hash = decode(target);
   const params = readLink(options);
-  const set = SETS.find((s) => s.code === hash || s.cards.some((c) => c.n === hash));
+  const set = SETS.find((s) => s.code === hash || s.cards.some((c) => c.id === hash));
   if (set) state.code = set.code;
   state.filters = filtersFromLink(params, allCards());
   state.allSets = params.get('sets') === 'all';

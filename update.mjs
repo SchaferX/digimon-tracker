@@ -52,14 +52,24 @@ async function wikiPages(titles) {
   return out;
 }
 
-async function wikiImages(prefix) {
+async function wikiImages(prefix, from = '') {
   const out = [];
   let cont = {};
   do {
-    const r = await wiki({ action: 'query', list: 'allimages', aiprefix: prefix, ailimit: '500', aiprop: 'url|timestamp', ...cont });
+    const r = await wiki({ action: 'query', list: 'allimages', aiprefix: prefix, ...(from && { aifrom: from }), ailimit: '500', aiprop: 'url|timestamp', ...cont });
     out.push(...r.query.allimages);
     cont = r.continue;
   } while (cont);
+  return out;
+}
+
+/** Looks up pictures by exact name, in the same form as wikiImages(). Missing ones are left out. */
+async function wikiFiles(names) {
+  const out = [];
+  for (const group of chunk(names, 50)) {
+    const { query } = await wiki({ action: 'query', prop: 'imageinfo', iiprop: 'url|timestamp', titles: group.map((n) => `File:${n}`).join('|') });
+    for (const p of query.pages) if (p.imageinfo) out.push({ name: p.title.replace(/^File:/, '').replace(/ /g, '_'), ...p.imageinfo[0] });
+  }
   return out;
 }
 
@@ -69,7 +79,10 @@ async function inParallel(items, work, limit = 6) {
   const queue = [...items];
   await Promise.all(Array.from({ length: limit }, async () => { while (queue.length) await work(queue.shift()); }));
 }
-const prefixOf = (code) => { const [l, n] = code.split('-'); return l + Number(n); }; // EX-14 -> EX14, AD-02 -> AD2
+const prefixOf = (code) => { const [l, n] = code.split('-'); return l + Number(n); }; // EX-14 -> EX14, AD-02 -> AD2. Not for LM packs or promos
+const numberOf = (n) => Number(n.split('-')[1]);
+const idOf = (set, c) => (c.reprint ? `${set.code}/${c.n}` : c.n); // the same number can be in an LM pack and in the promo list
+const inOrder = (a, b) => Boolean(a.reprint) - Boolean(b.reprint) || a.n.localeCompare(b.n, 'en', { numeric: true }); // an LM pack's new cards come first
 const earliest = (...dates) => dates.filter(Boolean).sort()[0] ?? null;
 
 /** "January 22, 2027" -> 2027-01-22,  "July, 2027" -> 2027-07 */
@@ -83,9 +96,13 @@ function parseDate(text) {
 /** Reads "|key = value" template fields. */
 function fields(wikitext) {
   const out = {};
-  for (const m of wikitext.matchAll(/^\|([^\s=|]+)[ \t]*=[ \t]*([\s\S]*?)(?=^\|[^\s=|]+[ \t]*=|^\}\})/gm)) out[m[1]] = m[2].trim();
+  for (const m of wikitext.matchAll(/^\|[ \t]*([^\s=|]+)[ \t]*=[ \t]*([\s\S]*?)(?=^\|[ \t]*[^\s=|]+[ \t]*=|^\}\})/gm)) out[m[1]] = m[2].trim();
   return out;
 }
+
+/** A card page's "sets" field: one "artist,CODE,rarity,finish,regions" line for each product the card is in. */
+const printings = (f) => (f.sets ?? '').split('\n').map((line) => line.split(',').map((s) => s.trim())).filter((p) => p.length >= 5)
+  .map((p) => ({ artist: p[0], code: p[1], english: /^en/i.test(p.at(-1)) }));
 
 function parseRarities(text) {
   const out = {};
@@ -113,7 +130,8 @@ function plainText(s, keepSmall) {
 async function discoverSets(config) {
   const pages = await wikiPages(['Booster Sets', 'Starter Decks', 'Template:CardTable/setLinks']);
   const links = pages.get('Template:CardTable/setLinks')?.text ?? '';
-  const titleOf = (code) => new RegExp(`^\\|${code}=\\[\\[([^\\]|]+)`, 'm').exec(links)?.[1] ?? null;
+  const titles = new Map();
+  for (const [, code, title] of links.matchAll(/^\|([^=\n]+)=\[\[([^\]|\n]+)/gm)) if (!titles.has(code)) titles.set(code, title);
   const found = new Map();
   const lastOld = {}; // highest set number of each kind released before trackFrom
   for (const name of ['Booster Sets', 'Starter Decks']) {
@@ -132,21 +150,32 @@ async function discoverSets(config) {
   for (const [, code, kind, n] of links.matchAll(/^\|((BT|EX|ST|AD|RB)-(\d{1,2}))=\[\[/gm)) {
     if (kind in lastOld && Number(n) > lastOld[kind] && !found.has(code)) found.set(code, null);
   }
+  // LM packs are only in the link table, so their dates come from their own pages. LM-09 is a pack, LM-069 is a card.
+  const packs = [...titles.keys()].filter((code) => /^LM-\d{1,2}$/.test(code)).sort((a, b) => numberOf(a) - numberOf(b));
+  const packPages = await wikiPages(packs.map((code) => titles.get(code)));
+  const packDates = packs.map((code) => [code, parseDate(fields(packPages.get(titles.get(code))?.text ?? '').release_date)]);
+  const lastOldPack = Math.max(0, ...packDates.filter(([, date]) => date && date < config.trackFrom).map(([code]) => numberOf(code)));
+  for (const [code, date] of packDates) if (date ? date >= config.trackFrom : numberOf(code) > lastOldPack) found.set(code, date);
+  if (config.promoFrom) found.set('PROMO', null);
   for (const [code, o] of Object.entries(config.sets)) {
     if (o.hide) found.delete(code); else if (!found.has(code)) found.set(code, null);
   }
-  return [...found].map(([code, date]) => ({ code, date, title: titleOf(code) }));
+  return [...found].map(([code, date]) => ({ code, date, title: titles.get(code) ?? null, titles }));
 }
 
 async function officialInfo(url) {
   let html;
   try { html = await (await get(url)).text(); } catch { return null; } // page not published yet
   const spec = {};
-  for (const m of html.matchAll(/<dt[^>]*>([^<]*)<\/dt>([\s\S]*?)<\/dl>/g)) spec[m[1].trim().toLowerCase()] ??= m[2].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-  const date = parseDate(spec['release date']);
+  const clean = (s) => s.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  for (const m of html.matchAll(/<dt[^>]*>([\s\S]*?)<\/dt>([\s\S]*?)<\/dl>/g)) spec[clean(m[1]).toLowerCase()] ??= clean(m[2]);
+  // LM pages say "Release date (For Other regions)", next to a shipping date for the United States.
+  const date = parseDate(spec['release date'] ?? spec['release date (for other regions)']);
   const preRelease = parseDate(spec['pre-release date']);
-  if (!date && !preRelease && !spec.msrp) return null; // an empty placeholder page
-  return { date, preRelease, msrp: spec.msrp || null, rarities: parseRarities(spec.rarity ?? ''), types: Number(/\d+/.exec(spec['card types'] ?? '')?.[0]) || null };
+  const perBox = /MSRP:\s*(.+)/i.exec(spec['1 box'] ?? '')?.[1];
+  const msrp = spec.msrp || (perBox ? `${perBox} per box` : null);
+  if (!date && !preRelease && !msrp) return null; // an empty placeholder page
+  return { date, preRelease, msrp, rarities: parseRarities(spec.rarity ?? ''), types: Number(/\d+/.exec(spec['card types'] ?? '')?.[0]) || null };
 }
 
 function parseCardRows(text) {
@@ -156,14 +185,15 @@ function parseCardRows(text) {
     if (f.length < 6 || rows.has(m[1])) continue;
     const [level, colour, type, rarity, image] = f.slice(-5);
     const name = f.slice(0, -5).join(', ');
-    rows.set(m[1], { name, level, colors: colour ? colour.split('/') : [], type, rarity, egg: /Digi-Egg/i.test(image + type) });
+    rows.set(m[1], { name, level, colors: colour ? colour.split('/') : [], type, rarity, image, egg: /Digi-Egg/i.test(image + type) });
   }
   return rows;
 }
 
 async function buildSet({ code, date, title }, config, old) {
   const override = config.sets[code] ?? {};
-  const prefix = prefixOf(code);
+  const isPack = code.startsWith('LM-');
+  const prefix = isPack ? null : prefixOf(code);
   const page = title ? (await wikiPages([title])).get(title) : null;
   if (title && !page && old?.cards.length) throw new Error('its wiki page disappeared');
   const info = page ? fields(page.text) : {};
@@ -180,36 +210,125 @@ async function buildSet({ code, date, title }, config, old) {
   const raritySum = isBooster && rarities ? Object.values(rarities).reduce((a, b) => a + b, 0) : 0;
   const numbers = [...rows.keys()].filter((n) => n.startsWith(prefix + '-'));
   const highest = Math.max(0, ...numbers.map((n) => Number(n.split('-')[1])));
-  const total = override.total ?? (raritySum || highest);
+  const sure = override.total ?? ((isPack ? official?.types : raritySum) || 0);
+  const total = sure || (isPack ? rows.size : highest);
   const width = numbers[0]?.split('-')[1].length ?? (isBooster ? 3 : 2);
-  const slots = Array.from({ length: total }, (_, i) => `${prefix}-${String(i + 1).padStart(width, '0')}`);
+  // An LM pack holds cards from many sets, so its slots are the rows of its list.
+  const slots = isPack ? [...rows.keys()] : Array.from({ length: total }, (_, i) => `${prefix}-${String(i + 1).padStart(width, '0')}`);
+  if (isPack && !slots.length && old?.cards.length) throw new Error('its card list disappeared');
 
-  const files = groupImages(await wikiImages(prefix + '-'));
-  const pages = slots.length ? await wikiPages(slots) : new Map();
+  const files = isPack ? await packImages(code, rows) : groupImages(await wikiImages(prefix + '-'));
+  const cards = await buildCards(isPack ? slots : [...new Set([...slots, ...files.keys()])], { rows, files, old, pack: isPack ? code : null });
+
+  const packFile = (await wikiImages(code + '-')).find((i) => /^[A-Z]+-\d+-(Booster_Pack-)?EN\.(png|jpg)$/i.test(i.name));
+  const pack = packFile ? (await download(packFile, `pack-${code}`, 320, old?.pack)) : old?.pack ?? null;
+
+  return {
+    code, kind: code.split('-')[0],
+    name: override.name ?? cleanSetName(info.set_name ?? title?.split(':')[1]),
+    date: official?.date ?? override.date ?? wikiDate,
+    dateFrom: official?.date ? 'official' : override.date ? (override.dateFrom ?? 'manual') : 'wiki',
+    preRelease: official?.preRelease ?? override.preRelease ?? null,
+    msrp: official?.msrp ?? null,
+    types: official?.types ?? null,
+    block: isPack ? null : info.block || null, // reprints keep their own block
+    rarities: isBooster ? rarities : null,
+    total: total && Math.max(total, cards.length), totalSure: Boolean(sure),
+    wiki: page ? `${WIKI}/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}` : null,
+    official: official ? officialUrl : null,
+    pack, cards: cards.sort(inOrder),
+  };
+}
+
+/** The picture each card has in this LM pack. New cards also get their other arts. */
+async function packImages(code, rows) {
+  const all = groupImages(await wikiImages('LM-'));
+  const out = new Map();
+  const names = [];
+  for (const [n, row] of rows) {
+    const key = (row.image ?? '').replace(/ /g, '_').replace(/(-Sample)?(-J)?\.\w+#?$/i, '');
+    if (n.startsWith('LM-') && (!key || key === n)) { if (all.has(n)) out.set(n, all.get(n)); continue; }
+    row.reprint = true; // an older LM card can come back with new art too
+    if (key !== n && !key.startsWith(n + '_')) { warn(`${code}: the wiki lists the picture "${row.image}" for ${n}, so it was left out`); continue; }
+    for (const kind of ['', '-Sample', '-J', '-Sample-J']) for (const ext of ['png', 'jpg']) names.push(`${key}${kind}.${ext}`);
+  }
+  for (const [n, art] of groupImages(await wikiFiles(names))) out.set(n, art);
+  return out;
+}
+
+/** One running list of promo cards, from "promoFrom" in sets.json to the highest revealed number. */
+async function buildPromos({ titles }, config, old) {
+  const first = config.promoFrom;
+  if (!/^P-\d{3}$/.test(first)) throw new Error('"promoFrom" in sets.json must look like "P-245"');
+  const files = groupImages(await wikiImages('P-', first));
+  const { query } = await wiki({ action: 'query', list: 'allpages', apprefix: 'P-', apfrom: first, aplimit: '500' });
+  const known = [...files.keys(), ...query.allpages.map((p) => p.title)].filter((n) => /^P-\d{3}$/.test(n)).map(numberOf);
+  const slots = [];
+  for (let i = numberOf(first); i <= Math.max(...known); i++) slots.push(`P-${String(i).padStart(3, '0')}`);
+  const cards = await buildCards(slots, { rows: new Map(), files, old, titles });
+  if (!cards.some((c) => c.name) && old?.cards.some((c) => c.name)) throw new Error('its cards disappeared');
+  return {
+    code: 'PROMO', kind: 'PROMO', name: config.sets.PROMO?.name ?? 'Promo cards',
+    date: null, dateFrom: null, preRelease: null, msrp: null, types: null, block: null, rarities: null, total: null, totalSure: false,
+    wiki: `${WIKI}/wiki/Promo_Cards`, official: null, pack: null, cards,
+  };
+}
+
+/** Fills gaps in the promo list with empty slots, and drops empty ones after the last revealed card (wiki placeholder pages). */
+function tidyPromos(set, config) {
+  const cards = new Map(set.cards.map((c) => [c.n, c]));
+  const last = Math.max(0, ...set.cards.filter((c) => c.name).map((c) => numberOf(c.n)));
+  set.cards = [];
+  for (let i = numberOf(config.promoFrom ?? set.cards[0]?.n ?? 'P-1'); i <= last; i++) {
+    const n = `P-${String(i).padStart(3, '0')}`;
+    set.cards.push(cards.get(n) ?? { n });
+  }
+}
+
+/** Where promo cards come from: the first English product on each card's page, with its dates as the wiki writes them. */
+async function promoSources(pages, titles) {
+  const codes = new Map();
+  for (const [n, p] of pages) {
+    const code = printings(fields(p.text)).find((x) => x.english && x.code)?.code;
+    if (code) codes.set(n, code);
+  }
+  const products = await wikiPages([...new Set([...codes.values()].map((code) => titles.get(code)).filter(Boolean))]);
+  return new Map([...codes].map(([n, code]) => {
+    const name = titles.get(code) ?? code;
+    return [n, { name, dates: plainText(fields(products.get(name)?.text ?? '').release_date ?? '') || null }];
+  }));
+}
+
+async function buildCards(numbers, { rows, files, old, pack = null, titles = null }) {
+  const pages = numbers.length ? await wikiPages(numbers) : new Map();
+  const sources = titles ? await promoSources(pages, titles) : new Map();
   const oldCards = new Map((old?.cards ?? []).map((c) => [c.n, c]));
   const cards = [];
   const needText = [];
-  for (const n of new Set([...slots, ...files.keys()])) {
+  for (const n of numbers) {
     const row = rows.get(n);
     const p = pages.get(n);
     const f = p ? fields(p.text) : {};
     const art = files.get(n);
+    const isLevel = (v) => /^\d+$/.test(v);
+    const level = pack ? [f.level, row?.level].find(isLevel) : isLevel(row?.level) ? row.level : f.level; // a regular set's list is right more often, an LM pack's is not
     const name = [f.name || row?.name?.split('/')[0], f.name2].filter(Boolean).join(' / ');
     const before = oldCards.get(n);
-    const card = { n, ...(row?.egg && { egg: true }) };
+    const card = { n, ...(row?.egg && { egg: true }), ...(row?.reprint && { reprint: true }) };
     if (name || art?.main) {
       Object.assign(card, {
         name: name || n,
         jp: f.jpname || null,
         type: f.cardtype || row?.type || null,
         colors: [f.colour, f.colour2, f.colour3].filter(Boolean),
-        rarity: (row?.rarity || f.rarity)?.toUpperCase() || null,
-        level: (/^\d+$/.test(row?.level) ? row.level : f.level) || null, // the set list is right more often
+        rarity: (pack ? f.rarity || row?.rarity : row?.rarity || f.rarity)?.toUpperCase() || null, // an LM pack's list says only "Alt"
+        level: level || null,
         cost: f.playcost || null,
         dp: f.dp || null,
         attribute: f.attribute || null,
         traits: Object.keys(f).filter((k) => /^type\d*$/.test(k)).map((k) => f[k]).filter(Boolean),
-        artist: /^([^,]+),/.exec(f.sets ?? '')?.[1].replace(/^(to be completed|-)$/i, '').trim() || null,
+        artist: ((pack && printings(f).find((x) => x.code === pack)?.artist) ?? /^([^,]+),/.exec(f.sets ?? '')?.[1])?.replace(/^(to be completed|-)$/i, '').trim() || null,
+        ...(sources.has(n) && { source: sources.get(n) }),
         revealed: earliest(before?.revealed, art?.first) ?? new Date().toISOString(),
         rev: p?.rev ?? null, pv: PARSER_VERSION,
       });
@@ -224,29 +343,11 @@ async function buildSet({ code, date, title }, config, old) {
   }
   await addCardText(needText);
   await inParallel(cards.filter((c) => c.art), async (card) => { card.art = await saveImages(card, oldCards.get(card.n)); });
-
-  const packFile = (await wikiImages(code + '-')).find((i) => /^[A-Z]+-\d+-(Booster_Pack-)?EN\.(png|jpg)$/i.test(i.name));
-  const pack = packFile ? (await download(packFile, `pack-${code}`, 320, old?.pack)) : old?.pack ?? null;
-
-  return {
-    code, kind: code.split('-')[0],
-    name: override.name ?? cleanSetName(info.set_name ?? title?.split(':')[1]),
-    date: official?.date ?? override.date ?? wikiDate,
-    dateFrom: official?.date ? 'official' : override.date ? (override.dateFrom ?? 'manual') : 'wiki',
-    preRelease: official?.preRelease ?? override.preRelease ?? null,
-    msrp: official?.msrp ?? null,
-    types: official?.types ?? null,
-    block: info.block || null,
-    rarities: isBooster ? rarities : null,
-    total: total && Math.max(total, cards.length), totalSure: Boolean(override.total || raritySum),
-    wiki: page ? `${WIKI}/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}` : null,
-    official: official ? officialUrl : null,
-    pack, cards: cards.sort((a, b) => a.n.localeCompare(b.n, 'en', { numeric: true })),
-  };
+  return cards;
 }
 
 function cleanSetName(raw) {
-  const name = (raw ?? '').replace(/\[.*?\]/g, '').replace(/^\s*(extra booster|advanced booster|advanced deck set|starter deck|booster)\b/i, '').replace(/\s+/g, ' ').trim();
+  const name = (raw ?? '').replace(/\[.*?\]/g, '').replace(/^\s*LM-\d+:/, '').replace(/^\s*(limited card (?:pack|set)|extra booster|advanced booster|advanced deck set|starter deck|booster)\b/i, '').replace(/\s+/g, ' ').trim();
   if (!name) return 'Title to be announced';
   if (name !== name.toUpperCase()) return name;
   return name.toLowerCase().replace(/(^|\s)(\S)/g, (_, s, c) => s + c.toUpperCase()).replace(/\b(Of|The|And|For)\b/g, (w, _, i) => (i ? w.toLowerCase() : w));
@@ -298,7 +399,13 @@ let downloads = 0;
 let stored; // what is already in online storage, looked up once and only when a picture is not in this folder
 const VERSIONS_FILE = path.join(ROOT, 'images', 'versions.json'); // which version of each picture this folder has
 let versions = {};
-async function download(file, base, width, before) {
+const started = new Map(); // a picture can be in an LM pack and in the promo list, so each one is fetched once
+function download(file, base, width, before) {
+  if (!started.has(base)) started.set(base, fetchPicture(file, base, width, before ?? savedArt.get(base)));
+  return started.get(base);
+}
+let savedArt = new Map(); // every card picture in the saved list, by name
+async function fetchPicture(file, base, width, before) {
   const version = file.timestamp.replace(/\D/g, '');
   const source = `${file.name}@${version}`;
   try {
@@ -334,14 +441,16 @@ async function saveImages(card, before) {
 }
 
 /** Pictures dropped into manual/ fill any card the wiki has no picture for yet. */
-async function applyManual(sets, had) {
+async function applyManual(sets, had, config) {
   const dir = path.join(ROOT, 'manual');
   for (const file of existsSync(dir) ? await readdir(dir) : []) {
     const m = /^([A-Z]{1,3}\d{0,2}-\d{2,3})(?:[\s_-]+(.*?))?\.(png|jpe?g|webp)$/i.exec(file);
     if (!m) { if (!/\.txt$/i.test(file)) warn(`manual/${file}: the name must start with a card number, like "BT28-045 Beelzemon.png"`); continue; }
     const n = m[1].toUpperCase();
-    const set = sets.find((s) => prefixOf(s.code) === n.split('-')[0]);
-    if (!set) { warn(`manual/${file}: no tracked set for ${n}`); continue; }
+    const kind = n.split('-')[0];
+    const set = sets.find((s) => (kind === 'LM' ? s.kind === 'LM' && s.cards.some((c) => c.n === n)
+      : kind === 'P' ? s.kind === 'PROMO' && numberOf(n) >= numberOf(config.promoFrom ?? n) : !['LM', 'PROMO'].includes(s.kind) && prefixOf(s.code) === kind));
+    if (!set) { warn(`manual/${file}: ${kind === 'LM' ? `${n} is not in any tracked LM pack` : kind === 'P' && config.promoFrom ? `${n} comes before the promo list, which starts at ${config.promoFrom}` : `no tracked set for ${n}`}`); continue; }
     let card = set.cards.find((c) => c.n === n);
     if (!card) set.cards.push(card = { n });
     if (card.art?.length) continue;
@@ -366,10 +475,11 @@ async function main() {
   if (existsSync(DATA_FILE)) previous = JSON.parse((await readFile(DATA_FILE, 'utf8')).replace(/^[^{]*/, '').replace(/;\s*$/, ''));
   const savedJson = JSON.stringify(previous?.sets); // taken now because the old sets are edited below
   const oldSets = new Map((previous?.sets ?? []).map((s) => [s.code, s]));
-  const had = new Map([...oldSets.values()].flatMap((s) => s.cards.filter((c) => c.name).map((c) => [c.n, c])));
+  const had = new Map([...oldSets.values()].flatMap((s) => s.cards.filter((c) => c.name).map((c) => [idOf(s, c), c])));
+  savedArt = new Map([...oldSets.values()].flatMap((s) => s.cards.flatMap((c) => (c.manual ? [] : c.art ?? []))).map((a) => [a.key, a]));
 
   // Manual pictures are re-applied every run, so forget the ones stored last time.
-  for (const s of oldSets.values()) s.cards = s.cards.map((c) => (c.manual ? (c.rev ? { ...c, art: [], manual: undefined } : { n: c.n, egg: c.egg }) : c));
+  for (const s of oldSets.values()) s.cards = s.cards.map((c) => (c.manual ? (c.rev ? { ...c, art: [], manual: undefined } : { n: c.n, egg: c.egg, reprint: c.reprint }) : c));
 
   let reachedWiki = true;
   let found = [];
@@ -381,7 +491,7 @@ async function main() {
     const old = oldSets.get(s.code);
     oldSets.delete(s.code);
     try {
-      const set = await buildSet(s, config, old);
+      const set = await (s.code === 'PROMO' ? buildPromos : buildSet)(s, config, old);
       sets.push(set);
       console.log(`  ${set.code.padEnd(6)} ${String(set.cards.filter((c) => c.name).length).padStart(3)} / ${set.total || '?'}  ${set.name}`);
     } catch (e) {
@@ -391,10 +501,14 @@ async function main() {
   }, 4);
   // A set the wiki no longer lists is kept only if it has cards, so a mistaken entry goes away by itself.
   for (const old of oldSets.values()) if (!config.sets[old.code]?.hide && (!reachedWiki || old.cards.some((c) => c.name))) sets.push(old);
-  await applyManual(sets, had);
+  await applyManual(sets, had, config);
   if (!sets.length) throw new Error('nothing to save');
-  for (const s of sets) s.cards.sort((a, b) => a.n.localeCompare(b.n, 'en', { numeric: true }));
-  sets.sort((a, b) => (a.date ?? '9999').padEnd(10, '-99').localeCompare((b.date ?? '9999').padEnd(10, '-99')) || a.code.localeCompare(b.code));
+  for (const s of sets) {
+    s.cards.sort(inOrder);
+    if (s.kind === 'PROMO') tidyPromos(s, config);
+  }
+  // The promo list never ends, so it comes first, as it does in the timeline.
+  sets.sort((a, b) => (b.kind === 'PROMO') - (a.kind === 'PROMO') || (a.date ?? '9999').padEnd(10, '-99').localeCompare((b.date ?? '9999').padEnd(10, '-99')) || a.code.localeCompare(b.code));
 
   const json = JSON.stringify(sets);
   const changed = json !== savedJson;
@@ -407,7 +521,7 @@ async function main() {
   await rename(VERSIONS_FILE + '.tmp', VERSIONS_FILE);
   if (reachedWiki) await writeFile(path.join(ROOT, 'data', 'checked.js'), `window.DCG_CHECKED = "${now}";\n`);
 
-  const fresh = sets.flatMap((s) => s.cards).filter((c) => c.name && !had.has(c.n));
+  const fresh = sets.flatMap((s) => s.cards.filter((c) => c.name && !had.has(idOf(s, c))));
   console.log(`\n${fresh.length} new card(s), ${downloads} picture(s) downloaded.`);
   for (const c of fresh.slice(0, 40)) console.log(`  + ${c.n}  ${c.name}`);
   if (warnings.length) console.log(`\n${warnings.length} warning(s), see above.`);
