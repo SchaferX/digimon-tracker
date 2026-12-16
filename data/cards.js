@@ -1,5 +1,5 @@
 window.DCG_DATA = {
- "changed": "2026-12-16T15:54:10.361Z",
+ "changed": "2026-12-16T15:56:53.259Z",
  "sets": [
   {
    "code": "PROMO",
@@ -49,6 +49,12 @@ window.DCG_DATA = {
       ]
      ],
      "art": [
+      {
+       "key": "P-245",
+       "file": "images/P-245.webp",
+       "v": "20260927204134",
+       "source": "P-245.png@20260927204134"
+      },
       {
        "key": "P-245_P1",
        "file": "images/P-245_P1.webp",
