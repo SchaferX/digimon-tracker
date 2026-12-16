@@ -1,5 +1,5 @@
 window.DCG_DATA = {
- "changed": "2026-12-16T11:41:42.886Z",
+ "changed": "2026-12-16T14:57:53.358Z",
  "sets": [
   {
    "code": "EX-13",
@@ -10689,7 +10689,50 @@ window.DCG_DATA = {
      "n": "EX14-071"
     },
     {
-     "n": "EX14-072"
+     "n": "EX14-072",
+     "name": "Sho Kahara",
+     "jp": "華原ショウ",
+     "type": "Tamer",
+     "colors": [
+      "Purple"
+     ],
+     "rarity": "R",
+     "level": null,
+     "cost": "3",
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "TERMINAL",
+      "NEXT"
+     ],
+     "artist": "Takeshi Okano",
+     "revealed": "2026-12-16T13:54:18Z",
+     "rev": 197488,
+     "pv": 2,
+     "text": [
+      [
+       "Effect",
+       "[Start of Your Main Phase] You may place the top card of your deck face down under any of your [TERMINAL] trait Tamers. Then, if your opponent has a Digimon, gain 1 memory.\n[All Turns] When your opponent's hand is trashed from or effects trash cards from under this Tamer, by suspending this Tamer, you may return 1 card with [Ravemon] in its text or the [Mysterious Bird] or [TERMINAL] trait from your trash to the hand."
+      ],
+      [
+       "Security effect",
+       "[Security] Play this card without paying the cost."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-072",
+       "file": "images/EX14-072.webp",
+       "v": "20261216135421",
+       "source": "EX14-072-Sample.png@20261216135421"
+      },
+      {
+       "key": "EX14-072_P1",
+       "file": "images/EX14-072_P1.webp",
+       "v": "20261216135418",
+       "source": "EX14-072_P1-Sample.png@20261216135418"
+      }
+     ]
     },
     {
      "n": "EX14-073"
