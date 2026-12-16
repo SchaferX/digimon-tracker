@@ -53,7 +53,8 @@ jobs:
       - name: Save new cards
         if: steps.upload.outcome == 'success'
         run: |
-          git add data/cards.js images
+          git add data/cards.js
+          git add -u images # only pictures already in git: new ones live in online storage, and an outdated copy here would replace the new art there
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
