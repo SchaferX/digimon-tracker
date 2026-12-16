@@ -16,8 +16,106 @@ const today = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD
 const isReleased = (s) => Boolean(s.date) && s.date < today.slice(0, s.date.length);
 const nextSet = SETS.find((s) => s.date && !isReleased(s)) ?? SETS[0];
 
-const state = { kind: 'ALL', code: nextSet?.code, show: 'all', color: '', rarity: '', sort: 'number', query: '', shown: [] };
+// ---------- filters ----------
+// matches() and everything it uses know nothing about the page, so another page can reuse them.
+const keywords = (c) => [...new Set((c.text ?? []).flatMap(([, text]) => [...text.matchAll(/<([^<>]+)>/g)]
+  .map((m) => m[1].replace(/\(.*\)|\[.*\]/g, '').replace(/\s[+-]?\d+/g, '').trim())).filter(Boolean))]; // "De-Digivolve 4" is "De-Digivolve"
+const oneOrNone = (v) => (v ? [v] : []);
+const FACETS = {
+  color: { label: 'Color', of: (c) => c.colors ?? [], order: Object.keys(COLORS) },
+  type: { label: 'Type', of: (c) => (c.type === 'Dual' ? ['Digimon', 'Option', 'Dual'] : oneOrNone(c.type)), order: ['Digi-Egg', 'Digimon', 'Tamer', 'Option', 'Dual'] },
+  rarity: { label: 'Rarity', of: (c) => oneOrNone(c.rarity), order: ['C', 'U', 'R', 'SR', 'UR', 'SEC'] },
+  level: { label: 'Level', of: (c) => oneOrNone(c.level), order: ['2', '3', '4', '5', '6', '7'] },
+  alt: { label: 'Alternate art', of: (c) => (c.art?.length > 1 ? ['yes'] : []), names: { yes: 'Has alternate art' } },
+  trait: { label: 'Trait', of: (c) => c.traits ?? [], search: 'traits' }, // "search" makes it a search field, for lists too long for buttons
+  keyword: { label: 'Keyword', of: keywords, search: 'keywords' },
+};
+const RANGES = { cost: 'Play cost', dp: 'DP' };
+const noFilters = () => ({ show: 'all', query: '', colorAll: false, ...Object.fromEntries(Object.keys(FACETS).map((k) => [k, []])), cost: [null, null], dp: [null, null] });
+
+const facetOn = (f, k) => f[k].some((v) => v !== null);
+const activeFilters = (f) => [...Object.keys(FACETS), ...Object.keys(RANGES)].filter((k) => facetOn(f, k));
+
+function matches(c, f) {
+  if (f.show === 'revealed' && !c.name) return false;
+  if (f.show === 'missing' && c.name) return false;
+  const q = f.query.trim().toLowerCase();
+  if (q && ![c.n, c.name, c.jp, c.type, c.artist, ...(c.traits ?? []), ...(c.text ?? []).flat()].some((v) => v?.toLowerCase().includes(q))) return false;
+  const on = activeFilters(f);
+  if (on.length && !c.name) return false; // an unrevealed card has no details to compare
+  return on.every((k) => {
+    if (k in RANGES) {
+      const value = c[k] ? Number(c[k]) : NaN;
+      return value >= (f[k][0] ?? -Infinity) && value <= (f[k][1] ?? Infinity);
+    }
+    const has = FACETS[k].of(c);
+    return k === 'color' && f.colorAll ? f[k].every((v) => has.includes(v)) : f[k].some((v) => has.includes(v));
+  });
+}
+
+// How many cards each choice of a filter gives, with all the other filters still applied.
+function countChoices(cards, f, k) {
+  const others = k === 'color' && f.colorAll ? f : { ...f, [k]: [] };
+  const counts = new Map();
+  for (const c of cards) if (matches(c, others)) for (const v of new Set(FACETS[k].of(c))) counts.set(v, (counts.get(v) ?? 0) + 1);
+  return counts;
+}
+
+// Filters as the part of a link after "?", such as color=Red,Black&cost=3-7, and back again.
+// Values from a link are only used if a card really has them.
+function filtersToLink(f) {
+  const safe = (v) => encodeURIComponent(v).replace(/[.!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16)}`); // chat apps cut links at these
+  const parts = activeFilters(f).map((k) => `${k}=${k in RANGES ? f[k].map((v) => v ?? 'any').join('-') : f[k].map(safe).join(',')}`);
+  if (f.colorAll && f.color.length) parts.push('colors=all');
+  if (f.show !== 'all') parts.unshift(`show=${f.show}`);
+  if (f.query.trim()) parts.unshift(`q=${safe(f.query.trim())}`);
+  return parts;
+}
+function readLink(text) {
+  const params = new Map();
+  for (const part of text.split('&')) {
+    const [, key, value] = /^(\w+)=(.*)$/.exec(part) ?? [];
+    if (key) params.set(key, decode(value));
+  }
+  return params;
+}
+function filtersFromLink(params, cards) {
+  const f = noFilters();
+  f.query = (params.get('q') ?? '').slice(0, 100);
+  if (['revealed', 'missing'].includes(params.get('show'))) f.show = params.get('show');
+  f.colorAll = params.get('colors') === 'all';
+  for (const k of Object.keys(FACETS)) {
+    if (!params.has(k)) continue;
+    const known = new Set(cards.flatMap(FACETS[k].of));
+    f[k] = [...new Set(params.get(k).split(','))].filter((v) => known.has(v));
+  }
+  for (const k of Object.keys(RANGES)) {
+    const found = /^(any|\d{1,6})-(any|\d{1,6})$/.exec(params.get(k) ?? '');
+    if (!found) continue;
+    f[k] = found.slice(1).map((v) => (v === 'any' ? null : Number(v)));
+    if (f[k][0] !== null && f[k][1] !== null) f[k].sort((a, b) => a - b);
+  }
+  return f;
+}
+function decode(text) {
+  try { return decodeURIComponent(text); } catch { return ''; }
+}
+
+const SORTS = { number: 'Number', revealed: 'Reveal date', level: 'Level', cost: 'Play cost', dp: 'DP' };
+function sortCards(cards, key, desc) {
+  if (key === 'number') return desc ? [...cards].reverse() : cards; // they already come in number order
+  const value = (c) => (!c[key] ? NaN : key === 'revealed' ? Date.parse(c[key]) : Number(c[key]));
+  return [...cards].sort((a, b) => {
+    const [x, y] = [value(a), value(b)];
+    if (isNaN(x) || isNaN(y)) return isNaN(x) - isNaN(y); // cards without the value go last, in both directions
+    return desc ? y - x : x - y;
+  });
+}
+
+const state = { kind: 'ALL', code: nextSet?.code, filters: noFilters(), allSets: false, sort: 'number', desc: false, panel: false, shown: [] };
 const current = () => SETS.find((s) => s.code === state.code);
+const allCards = () => SETS.flatMap((s) => s.cards);
+const pool = () => (state.allSets ? allCards() : current().cards); // the cards being searched
 const visibleSets = () => SETS.filter((s) => state.kind === 'ALL' || s.kind === state.kind);
 
 function dateText(iso, opts = {}) {
@@ -62,7 +160,7 @@ function renderTop() {
 
 function chip(s) {
   const n = revealed(s).length;
-  return `<button class="set-chip kind-${s.kind}" data-set="${s.code}" aria-current="${s.code === state.code}">
+  return `<button class="set-chip kind-${s.kind}" data-set="${s.code}" aria-current="${s.code === state.code && !state.allSets}">
     <span class="row"><b>${s.code}</b><span>${s.date?.length > 7 ? dateText(s.date, { year: undefined, month: 'short' }) : 'Day TBA'}</span></span>
     <span class="title">${esc(s.name)}</span>
     <span class="bar" title="${n} of ${s.total || '?'} revealed"><i style="width:${s.total ? (n / s.total) * 100 : 0}%"></i></span>
@@ -89,8 +187,9 @@ function renderSet() {
   }).join('');
   const option = (value, label, selected) => `<option value="${value}" ${selected ? 'selected' : ''}>${label}</option>`;
 
-  $('set').className = `panel kind-${s.kind}`;
+  $('set').className = `panel kind-${s.kind} ${state.allSets ? 'all-sets' : ''}`;
   $('set').innerHTML = `
+    <div class="all-head"><p class="code">All sets</p><h2>Every tracked set</h2><p class="muted">Pick a set in the timeline to go back to one set.</p></div>
     <div class="set-head ${s.pack ? '' : 'bare'}">
       ${s.pack ? `<img class="pack" src="${src(s.pack)}" alt="${s.code} packaging">` : ''}
       <div>
@@ -111,38 +210,194 @@ function renderSet() {
         ${rarities && `<div class="rarities">${rarities}</div>`}
       </div>` : ''}
     </div>
-    ${s.cards.length ? `
+    ${s.cards.length || state.allSets ? `
     <div class="map" aria-hidden="true">${s.cards.map((c) => `<a data-jump="${c.n}" title="${c.n}${c.name ? ` ${esc(c.name)}` : ' not revealed'}" ${c.name ? `class="on" style="${colorVars(c)}"` : ''}></a>`).join('')}</div>
     <div class="tools">
-      <div class="segmented" role="group" aria-label="Show cards">
-        ${[['all', `All ${s.cards.length}`], ['revealed', `Revealed ${n}`], ['missing', `Missing ${missing}`]].map(([k, l]) => `<button data-show="${k}" aria-pressed="${state.show === k}">${l}</button>`).join('')}
+      <div class="search-row">
+        <div class="scope" role="group" aria-label="Where to search"><button data-scope="set">${s.code}</button><button data-scope="all">All sets</button></div>
+        <input type="search" id="query" aria-label="Search cards" value="${esc(state.filters.query)}">
       </div>
-      <input type="search" id="query" placeholder="Search name, trait or effect" aria-label="Search cards" value="${esc(state.query)}">
-      <select id="color" aria-label="Color">${option('', 'Any color')}${Object.keys(COLORS).map((c) => option(c, c, state.color === c)).join('')}</select>
-      <select id="rarity" aria-label="Rarity">${option('', 'Any rarity')}${['C', 'U', 'R', 'SR', 'UR', 'SEC'].map((r) => option(r, r, state.rarity === r)).join('')}</select>
-      <select id="sort" aria-label="Order">${option('number', 'By number')}${option('new', 'Newest first', state.sort === 'new')}</select>
+      <div class="segmented" role="group" aria-label="Show cards">${['all', 'revealed', 'missing'].map((k) => `<button data-show="${k}"></button>`).join('')}</div>
+      <button id="filters-button" class="filters-button" data-panel aria-expanded="${state.panel}" aria-controls="filters">Filters<span id="filters-count" class="badge"></span></button>
+      <div class="sort"><label for="sort">Sort by</label><select id="sort">${Object.entries(SORTS).map(([k, label]) => option(k, label, state.sort === k)).join('')}</select><button id="direction" data-direction></button></div>
       <label class="size">Size <input type="range" id="size" min="50" max="260" step="10" value="${tileSize()}"></label>
     </div>
-    ${s.cards.some((c) => c.name && isNew(c)) ? `<p class="legend">Revealed in the last ${NEW_FOR_DAYS} days</p>` : ''}
+    <section id="filters" class="filters" aria-label="Filters" ${state.panel ? '' : 'hidden'}>${filterPanel()}</section>
+    <div class="active"><p id="match-count" role="status"></p><div id="chips"></div></div>
+    <p id="legend" class="legend" hidden>Revealed in the last ${NEW_FOR_DAYS} days</p>
     <div id="grid" class="grid"></div>` : `
     <div class="empty" style="margin-top:22px"><strong>No card list yet</strong>This set has been announced, but there are no card numbers to track. They will show up here after an update.</div>`}`;
-  if (s.cards.length) renderGrid();
+  if ($('grid')) renderGrid();
+}
+
+function filterPanel() {
+  const f = state.filters;
+  const cards = pool();
+  const group = (k, label, body, extra = '') => `<div class="filter filter-${k}" role="group" aria-label="${label}" tabindex="-1"><h3>${label}${extra}</h3>${body}</div>`;
+  const facets = Object.entries(FACETS).map(([k, { label, order, names, search }]) => {
+    // Choices come from every card being searched, plus any picked in another set, so a pick never disappears.
+    const values = [...new Set([...countChoices(cards, noFilters(), k).keys(), ...f[k]])].sort((a, b) => order?.indexOf(a) - order?.indexOf(b));
+    if (!values.length) return '';
+    if (search) {
+      return group(k, label, `<div class="combo"><input type="text" data-combo="${k}" role="combobox" aria-expanded="false" aria-controls="list-${k}" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search ${values.length} ${search}" aria-label="${label}">
+        <div id="list-${k}" class="options" role="listbox" aria-multiselectable="true" aria-label="${label}" hidden></div></div>
+        <div class="picked" data-picked="${k}"></div>`);
+    }
+    const mode = k === 'color' ? `<span class="mode">${[['', 'Any of these'], ['all', 'All of these']].map(([m, l]) => `<button data-mode="${m}">${l}</button>`).join('')}</span>` : '';
+    return group(k, label, `<div class="choices">${values.map((v) => `<button data-pick="${k}" value="${esc(v)}">${k === 'color' ? `<i style="--c:${COLORS[v] ?? '#94a3b8'}"></i>` : ''}${esc(names?.[v] ?? v)}<small></small></button>`).join('')}</div>`, mode);
+  });
+  const ranges = Object.entries(RANGES).map(([k, label]) => {
+    const values = [...new Set([...cards.map((c) => c[k]).filter(Boolean).map(Number), ...f[k].filter((v) => v !== null)])].sort((a, b) => a - b);
+    const select = (end, name) => `<label>${name} <select data-range="${k}" data-end="${end}" aria-label="${label} ${name.toLowerCase()}"><option value="">Any</option>${values.map((v) => `<option>${v}</option>`).join('')}</select></label>`;
+    return values.length ? group(k, label, `<div class="range">${select(0, 'From')}${select(1, 'To')}</div>`) : '';
+  });
+  const html = [...facets.slice(0, 4), ...ranges, ...facets.slice(4)].join('');
+  return html ? `${html}<div class="done"><button data-done></button></div>` : '<p class="muted">No cards are revealed in this set yet, so there is nothing to filter.</p>';
+}
+
+// ---------- search fields for long lists (traits, keywords) ----------
+const MAX_OPTIONS = 50; // draw no more than this, however long the list gets
+const plain = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ''); // "ice snow" finds "Ice-Snow"
+const comboInput = (k) => document.querySelector(`[data-combo="${k}"]`);
+
+function findOptions(k, text) {
+  const cards = pool();
+  const counts = countChoices(cards, state.filters, k);
+  const q = plain(text);
+  const rank = (v) => (plain(v).startsWith(q) ? 0 : v.toLowerCase().split(/[^\p{L}\p{N}]+/u).some((word) => word.startsWith(q)) ? 1 : 2);
+  const n = (v) => counts.get(v) ?? 0;
+  return [...new Set([...countChoices(cards, noFilters(), k).keys(), ...state.filters[k]])]
+    // Without a search, leave out choices that would find nothing.
+    .filter((v) => (q ? plain(v).includes(q) : n(v) || state.filters[k].includes(v)))
+    .map((v) => ({ v, n: n(v), rank: q ? rank(v) : 0 }))
+    .sort((a, b) => a.rank - b.rank || b.n - a.n || a.v.localeCompare(b.v));
+}
+
+function openOptions(k, active = null) {
+  const input = comboInput(k);
+  const box = $(`list-${k}`);
+  const found = findOptions(k, input.value);
+  const shown = found.slice(0, MAX_OPTIONS);
+  const at = shown.findIndex((o) => o.v === active);
+  const on = at < 0 && input.value.trim() && shown.length ? 0 : at; // while typing, Enter takes the best match
+  const scroll = box.scrollTop;
+  box.innerHTML = shown.map((o, i) => `<div role="option" id="${k}-${i}" data-option="${k}" data-value="${esc(o.v)}" aria-selected="${state.filters[k].includes(o.v)}" class="${i === on ? 'on' : ''} ${o.n ? '' : 'none'}"><span>${esc(o.v)}</span><small>${o.n}</small></div>`).join('')
+    + (found.length > shown.length ? `<p>Showing ${shown.length} of ${found.length}. Type to find more.</p>` : found.length ? '' : `<p>No ${FACETS[k].search} found</p>`);
+  box.hidden = false;
+  box.scrollTop = scroll;
+  input.setAttribute('aria-expanded', 'true');
+  if (on < 0) input.removeAttribute('aria-activedescendant'); else {
+    input.setAttribute('aria-activedescendant', `${k}-${on}`);
+    const row = $(`${k}-${on}`); // scroll the list only, not the page
+    if (row.offsetTop < box.scrollTop) box.scrollTop = row.offsetTop;
+    else if (row.offsetTop + row.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = row.offsetTop + row.offsetHeight - box.clientHeight;
+  }
+}
+function closeOptions(k) {
+  const input = comboInput(k);
+  if (!input) return;
+  input.value = '';
+  input.setAttribute('aria-expanded', 'false');
+  input.removeAttribute('aria-activedescendant');
+  $(`list-${k}`).hidden = true;
+}
+const activeOption = (k) => $(`list-${k}`).querySelector('.on')?.dataset.value;
+function pickOption(k, value) {
+  pick(k, value);
+  openOptions(k, value);
+  comboInput(k).select(); // typing again starts a new search
+}
+function comboKey(e, k) {
+  const input = e.target;
+  const open = input.getAttribute('aria-expanded') === 'true';
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    if (!open) return openOptions(k);
+    const rows = [...$(`list-${k}`).querySelectorAll('[data-option]')];
+    const at = rows.findIndex((row) => row.classList.contains('on'));
+    const next = e.key === 'ArrowDown' ? (at + 1) % rows.length : at <= 0 ? rows.length - 1 : at - 1;
+    if (rows.length) openOptions(k, rows[next].dataset.value);
+  } else if (e.key === 'Enter' && open && activeOption(k) !== undefined) {
+    e.preventDefault();
+    pickOption(k, activeOption(k));
+  } else if (e.key === 'Escape' && open) {
+    e.preventDefault();
+    closeOptions(k);
+  } else if (e.key === 'Backspace' && !input.value && state.filters[k].length) {
+    pick(k, state.filters[k].at(-1));
+    if (open) openOptions(k);
+  }
+}
+
+// Updates the panel in place, so the keyboard focus and scroll position stay where they are.
+function updateFilters(cards) {
+  const f = state.filters;
+  const all = pool();
+  const on = activeFilters(f);
+  for (const k of Object.keys(FACETS)) {
+    if (FACETS[k].search) {
+      const box = document.querySelector(`[data-picked="${k}"]`);
+      if (box) box.innerHTML = f[k].map((v) => `<button data-unpick="${k}" value="${esc(v)}" aria-label="Remove ${esc(v)}">${esc(v)}<span aria-hidden="true">×</span></button>`).join('');
+      continue;
+    }
+    const counts = countChoices(all, f, k);
+    document.querySelectorAll(`[data-pick="${k}"]`).forEach((el) => {
+      const n = counts.get(el.value) ?? 0;
+      el.setAttribute('aria-pressed', f[k].includes(el.value));
+      el.querySelector('small').textContent = n;
+      el.classList.toggle('none', !n);
+    });
+  }
+  document.querySelectorAll('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.mode === 'all') === f.colorAll));
+  document.querySelectorAll('[data-range]').forEach((el) => { el.value = f[el.dataset.range][el.dataset.end] ?? ''; });
+  const known = all.filter((c) => c.name).length;
+  const totals = { all: `All ${all.length}`, revealed: `Revealed ${known}`, missing: `Missing ${all.length - known}` };
+  document.querySelectorAll('[data-show]').forEach((b) => {
+    b.textContent = totals[b.dataset.show];
+    b.setAttribute('aria-pressed', b.dataset.show === f.show);
+  });
+  $('legend').hidden = !cards.some((c) => c.name && isNew(c));
+  const done = document.querySelector('[data-done]');
+  if (done) done.textContent = cards.length ? `Show ${cards.length} ${cards.length === 1 ? 'card' : 'cards'}` : 'No cards match';
+  document.querySelectorAll('[data-scope]').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.scope === 'all') === state.allSets));
+  $('query').placeholder = `Search ${state.allSets ? 'all sets' : state.code} by name, trait or effect`;
+  const direction = state.sort === 'revealed' ? ['Oldest first', 'Newest first'] : ['Low to high', 'High to low'];
+  $('direction').innerHTML = `<span aria-hidden="true">${state.desc ? '↓' : '↑'}</span>${direction[Number(state.desc)]}`;
+  $('direction').title = `Switch to ${direction[Number(!state.desc)].toLowerCase()}`;
+  $('filters-count').textContent = on.length || '';
+
+  const q = f.query.trim();
+  const narrowed = Boolean(on.length || q || f.show !== 'all');
+  // A search for a card number works on unrevealed cards too, so it needs no note.
+  const byNumber = !on.length && all.some((c) => c.n.toLowerCase().includes(q.toLowerCase()));
+  const hidden = f.show === 'revealed' || byNumber ? 0 : all.filter((c) => !c.name && !matches(c, f)).length;
+  $('match-count').innerHTML = narrowed ? `<b>${cards.length}</b> ${cards.length === 1 ? 'card matches' : 'cards match'}${state.allSets ? ' in all sets' : ''}${hidden ? ` <span class="muted">${hidden} unrevealed ${hidden === 1 ? 'card is' : 'cards are'} hidden</span>` : ''}` : '';
+  $('chips').innerHTML = narrowed ? `${q ? filterChip('query', `Search: ${q}`) : ''}${on.map((k) => filterChip(k, filterText(f, k))).join('')}<button class="clear" data-clear="all">Clear all</button>` : '';
+}
+const filterChip = (k, text) => `<button class="filter-chip" data-clear="${k}" aria-label="Remove ${esc(text)}">${esc(text)}<span aria-hidden="true">×</span></button>`;
+
+function filterText(f, k) {
+  if (k in RANGES) {
+    const [from, to] = f[k];
+    return `${RANGES[k]}: ${from === to ? from : from === null ? `up to ${to}` : to === null ? `${from} or more` : `${from} to ${to}`}`;
+  }
+  const { label, names } = FACETS[k];
+  return names ? f[k].map((v) => names[v]).join('') : `${label}: ${f[k].join(k === 'color' && f.colorAll ? ' and ' : ' or ')}`;
+}
+
+function applyFilters() {
+  renderGrid();
+  updateAddress();
 }
 
 function renderGrid() {
-  const q = state.query.trim().toLowerCase();
-  const cards = current().cards.filter((c) => {
-    if (state.show === 'revealed' && !c.name) return false;
-    if (state.show === 'missing' && c.name) return false;
-    if (state.color && !c.colors?.includes(state.color)) return false;
-    if (state.rarity && c.rarity !== state.rarity) return false;
-    if (q && ![c.n, c.name, c.jp, c.type, c.artist, ...(c.traits ?? []), ...(c.text ?? []).flat()].some((v) => v?.toLowerCase().includes(q))) return false;
-    return true;
-  });
-  if (state.sort === 'new') cards.sort((a, b) => (b.revealed ?? '').localeCompare(a.revealed ?? ''));
+  const f = state.filters;
+  const cards = sortCards(pool().filter((c) => matches(c, f)), state.sort, state.desc);
   state.shown = cards.filter((c) => c.name).map((c) => c.n);
   $('grid').className = cards.length ? 'grid' : 'empty';
-  $('grid').innerHTML = cards.map((c) => tile(c)).join('') || '<strong>No cards match</strong>Try a different search or clear the filters.';
+  $('grid').innerHTML = cards.map((c) => tile(c)).join('') || `<strong>No cards match</strong>${f.show === 'missing' && activeFilters(f).length
+    ? 'Unrevealed cards have no details yet, so filters cannot find them.' : 'Try a different search or clear the filters.'}`;
+  updateFilters(cards);
 }
 
 function tile(c, compact) {
@@ -167,7 +422,7 @@ function openCard(n, artIndex = 0) {
   const set = SETS.find((s) => s.cards.some((c) => c.n === n && c.name));
   if (!set) return;
   const c = set.cards.find((x) => x.n === n);
-  const list = set.code === state.code && state.shown.includes(n) ? state.shown : revealed(set).map((x) => x.n);
+  const list = state.shown.includes(n) ? state.shown : revealed(set).map((x) => x.n);
   const at = list.indexOf(n);
   const art = c.art?.[artIndex];
   const stats = [['Level', c.level], [c.type === 'Option' ? 'Use cost' : 'Play cost', c.cost], ['Digivolve cost', c.evo], ['DP', c.dp], ['Rarity', c.rarity]].filter(([, v]) => v);
@@ -194,35 +449,83 @@ function openCard(n, artIndex = 0) {
     </div></div>`;
   $('card').dataset.n = n;
   if (!$('card').open) $('card').showModal();
-  history.replaceState(null, '', `#${n}`);
+  updateAddress();
+}
+
+// Keeps the address in step with the page, so it can be shared. Waits a moment, because Safari limits how often it may change.
+let addressTimer;
+function updateAddress() {
+  clearTimeout(addressTimer);
+  addressTimer = setTimeout(() => {
+    const options = [...(state.allSets ? ['sets=all'] : []), ...filtersToLink(state.filters), ...(state.sort === 'number' && !state.desc ? [] : [`sort=${state.sort}${state.desc ? '-desc' : ''}`])];
+    history.replaceState(null, '', $('card').open ? `#${$('card').dataset.n}` : `#${state.code}${options.length ? `?${options.join('&')}` : ''}`);
+  }, 250);
 }
 
 function selectSet(code) {
-  Object.assign(state, { code, show: 'all', color: '', rarity: '', query: '' });
-  history.replaceState(null, '', `#${code}`);
+  Object.assign(state, { code, allSets: false }); // the filters stay
   renderTop();
   renderSet();
+  updateAddress();
+}
+
+function searchAllSets(on) {
+  state.allSets = on;
+  const tools = document.querySelector('.tools');
+  const before = tools.getBoundingClientRect().top;
+  $('set').classList.toggle('all-sets', on);
+  $('filters').innerHTML = filterPanel();
+  renderTop();
+  applyFilters();
+  scrollBy({ top: tools.getBoundingClientRect().top - before, behavior: 'instant' }); // the set details above come and go, so hold the toolbar still
+  if (!on && !current().cards.length) renderSet();
 }
 
 // ---------- events ----------
 document.addEventListener('click', (e) => {
   if (e.target === $('card')) return $('card').close(); // clicked the backdrop
-  const t = e.target.closest('button, [data-jump]');
+  const t = e.target.closest('button, [data-jump], [data-option], [data-combo]');
   if (!t) return;
   const d = t.dataset;
   if (d.kind) {
     state.kind = d.kind;
     const sets = visibleSets();
-    if (sets.length && !sets.some((s) => s.code === state.code)) selectSet((sets.find((s) => s.date && !isReleased(s)) ?? sets[0]).code); else renderTop();
+    if (!state.allSets && sets.length && !sets.some((s) => s.code === state.code)) selectSet((sets.find((s) => s.date && !isReleased(s)) ?? sets[0]).code); else renderTop();
   } else if (d.set) selectSet(d.set);
+  else if (d.scope) { if ((d.scope === 'all') !== state.allSets) searchAllSets(d.scope === 'all'); }
   else if (d.card) openCard(d.card);
   else if (d.go) openCard(d.go);
   else if (d.art) openCard($('card').dataset.n, Number(d.art));
   else if ('close' in d) $('card').close();
   else if (d.show) {
-    state.show = d.show;
-    document.querySelectorAll('[data-show]').forEach((b) => b.setAttribute('aria-pressed', b === t));
-    renderGrid();
+    state.filters.show = d.show;
+    applyFilters();
+  } else if ('panel' in d) {
+    state.panel = !state.panel;
+    t.setAttribute('aria-expanded', state.panel);
+    $('filters').hidden = !state.panel;
+  } else if (d.pick) pick(d.pick, t.value);
+  else if ('direction' in d) {
+    state.desc = !state.desc;
+    applyFilters();
+  } else if (d.option) pickOption(d.option, d.value);
+  else if (d.combo) openOptions(d.combo);
+  else if (d.unpick) {
+    const group = t.closest('.filter');
+    pick(d.unpick, t.value);
+    (group.querySelector('[data-unpick]') ?? group).focus({ preventScroll: true }); // the pressed button is gone
+  } else if ('done' in d) {
+    $('filters-button').click();
+    document.querySelector('.active').scrollIntoView({ block: 'start' });
+    $('filters-button').focus({ preventScroll: true });
+  } else if ('mode' in d) {
+    state.filters.colorAll = d.mode === 'all';
+    applyFilters();
+  } else if (d.clear) {
+    if (d.clear === 'all') state.filters = noFilters(); else state.filters[d.clear] = noFilters()[d.clear];
+    $('query').value = state.filters.query;
+    applyFilters();
+    (document.querySelector('#chips button') ?? $('filters-button')).focus({ preventScroll: true }); // the pressed button is gone
   } else if (d.jump) {
     const el = document.querySelector(`#grid [data-n="${d.jump}"]`);
     if (!el) return;
@@ -231,34 +534,66 @@ document.addEventListener('click', (e) => {
     setTimeout(() => el.classList.remove('flash'), 1500);
   }
 });
+function pick(k, value) {
+  const picked = state.filters[k];
+  state.filters[k] = picked.includes(value) ? picked.filter((v) => v !== value) : [...picked, value];
+  applyFilters();
+}
 document.addEventListener('input', (e) => {
-  const { id, value } = e.target;
+  const { id, value, dataset: d } = e.target;
   if (id === 'size') {
     document.documentElement.style.setProperty('--tile', `${value}px`);
     storage('tile', value);
-  } else if (['query', 'color', 'rarity', 'sort'].includes(id)) {
-    state[id] = value;
-    renderGrid();
+  } else if (id === 'query') {
+    state.filters.query = value;
+    applyFilters();
+  } else if (id === 'sort') {
+    // The direction carries over, except that reveal dates start with the newest.
+    state.desc = value === 'revealed' || (state.sort !== 'revealed' && state.desc);
+    state.sort = value;
+    applyFilters();
+  } else if (d.combo) openOptions(d.combo);
+  else if (d.range) {
+    const range = state.filters[d.range];
+    const end = Number(d.end);
+    range[end] = value ? Number(value) : null;
+    if (range[0] !== null && range[1] !== null && range[0] > range[1]) range[1 - end] = range[end]; // keep "from" below "to"
+    applyFilters();
   }
 });
+document.addEventListener('mousedown', (e) => {
+  if (e.target.closest('.options')) e.preventDefault(); // keep the focus in the search field
+});
+document.addEventListener('focusout', (e) => {
+  if (e.target.dataset?.combo) closeOptions(e.target.dataset.combo);
+});
 document.addEventListener('keydown', (e) => {
-  if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.target.matches('input, select')) return;
+  if (e.target.dataset?.combo) return comboKey(e, e.target.dataset.combo);
+  if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.target.matches('input, select') || e.target.closest('#filters')) return;
   const step = e.key === 'ArrowRight' ? 1 : -1;
   if ($('card').open) return document.querySelectorAll('[data-go]')[step > 0 ? 1 : 0].click();
+  if (state.allSets) return;
   const sets = visibleSets();
   const next = sets[sets.findIndex((s) => s.code === state.code) + step];
   if (next) selectSet(next.code);
 });
-$('card').addEventListener('close', () => history.replaceState(null, '', `#${state.code}`));
+$('card').addEventListener('close', updateAddress);
 
-// Links like index.html#BT-28 or index.html#EX14-077 open that set or card.
+// Links like index.html#BT-28, #EX14-077 or #BT-27?color=Red,Black open that set, card or filtered view.
 function fromHash() {
-  const hash = decodeURIComponent(location.hash.slice(1));
+  const [, target, options] = /^#?([^?]*)\??(.*)$/.exec(location.hash);
+  const hash = decode(target);
+  const params = readLink(options);
   const set = SETS.find((s) => s.code === hash || s.cards.some((c) => c.n === hash));
   if (set) state.code = set.code;
+  state.filters = filtersFromLink(params, allCards());
+  state.allSets = params.get('sets') === 'all';
+  const [sort, desc] = (params.get('sort') ?? '').split('-');
+  state.sort = Object.hasOwn(SORTS, sort) ? sort : 'number';
+  state.desc = Object.hasOwn(SORTS, sort) && desc === 'desc';
   renderTop();
   renderSet();
-  if (set && set.code !== hash) openCard(hash);
+  if (set && set.code !== hash) openCard(hash); else if ($('card').open) $('card').close();
 }
 window.addEventListener('hashchange', fromHash);
 document.documentElement.style.setProperty('--tile', `${tileSize()}px`);

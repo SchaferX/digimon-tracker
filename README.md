@@ -10,9 +10,9 @@ See what's been revealed in upcoming Digimon Card Game sets, and what's still mi
 - **Release timeline:** upcoming boosters, extra boosters and starter decks by month, each with its reveal progress.
 - **New cards stand out:** anything revealed in the last 3 days has a green border.
 - **Card details:** click a card for its effects, stats, artist and any revealed alternate art.
-- **Search and filters:** look up a name, trait or effect, or filter by color, rarity or missing cards.
+- **Search and filters:** look up a name, trait or effect, or filter by color, type, rarity, level, play cost, DP, trait, keyword or alternate art. Search one set or all of them at once.
 
-The site checks for new cards once a day. You can link straight to a set or a card, for example [#BT-28](https://schaferx.github.io/digimon-tracker/#BT-28) or [#EX14-077](https://schaferx.github.io/digimon-tracker/#EX14-077).
+The site checks for new cards once a day. You can link straight to a set or a card, for example [#BT-28](https://schaferx.github.io/digimon-tracker/#BT-28) or [#EX14-077](https://schaferx.github.io/digimon-tracker/#EX14-077). Filters are part of the address too, so you can share a filtered view: [#BT-27?color=Red,Black&type=Tamer](https://schaferx.github.io/digimon-tracker/#BT-27?color=Red,Black&type=Tamer).
 
 ## Where the data comes from
 
