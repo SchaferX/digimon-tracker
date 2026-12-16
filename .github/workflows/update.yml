@@ -30,13 +30,28 @@ jobs:
         with:
           node-version: 22
       - name: Check for new cards
+        env: &storage
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
         run: node update.mjs || echo "::warning::The card update failed, publishing the cards already saved."
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
       - name: Compress new pictures
         run: pip install --quiet pillow && python compress.py || echo "::warning::Some pictures were not compressed."
+      # Before publishing on purpose: browsers keep each picture for a year, so it has to be online before the page asks for it.
+      - name: Upload pictures to online storage
+        id: upload
+        continue-on-error: true
+        timeout-minutes: 10
+        env: *storage
+        run: node storage.mjs
+      - name: Keep the previous card list if the upload failed
+        if: steps.upload.outcome != 'success'
+        run: git checkout -- data/cards.js && rm -f data/checked.js
       - name: Save new cards
+        if: steps.upload.outcome == 'success'
         run: |
           git add data/cards.js images
           git diff --cached --quiet && exit 0
@@ -51,10 +66,6 @@ jobs:
           path: _site
       - id: deploy
         uses: actions/deploy-pages@v5
-      # Last on purpose: the site does not use the online storage yet, so a problem here cannot stop it from publishing.
-      - name: Upload pictures to online storage
-        env:
-          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
-          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-        run: node storage.mjs
+      - name: Report a failed upload
+        if: steps.upload.outcome != 'success'
+        run: echo "::error::The pictures were not uploaded, so the site was published with the previous cards." && exit 1

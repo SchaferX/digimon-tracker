@@ -4,10 +4,12 @@ const KINDS = { ALL: 'All sets', BT: 'Boosters', EX: 'Extra boosters', ST: 'Star
 const KIND_NAMES = { BT: 'Booster', EX: 'Extra booster', ST: 'Starter deck', AD: 'Advanced booster', RB: 'Reboot booster' };
 const DATE_SOURCES = { official: 'Confirmed by Bandai', retailer: 'From retailer listings', wiki: 'From the wiki, not confirmed', manual: 'Entered by hand' };
 const NEW_FOR_DAYS = 3;
+const PICTURES = 'https://digimon-images.dcardstracker.workers.dev/'; // online picture storage, see worker/pictures.js
+const ON_PC = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname);
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const src = (img) => esc(`${img.file}?v=${img.v}`);
+const src = (img) => esc(`${!ON_PC && img.file.startsWith('images/') ? PICTURES : ''}${img.file}?v=${img.v}`);
 const revealed = (set) => set.cards.filter((c) => c.name);
 const isNew = (c) => Date.now() - new Date(c.revealed) < NEW_FOR_DAYS * 864e5;
 const colorVars = (c) => { const a = COLORS[c.colors[0]] ?? '#94a3b8'; return `--c1:${a};--c2:${COLORS[c.colors[1]] ?? a}`; };
@@ -596,6 +598,11 @@ function fromHash() {
   if (set && set.code !== hash) openCard(hash); else if ($('card').open) $('card').close();
 }
 window.addEventListener('hashchange', fromHash);
+// On a PC, pictures come from its own folder, and any that are missing there come from the online storage.
+if (ON_PC) document.addEventListener('error', ({ target }) => {
+  const file = target.tagName === 'IMG' && target.getAttribute('src');
+  if (file && file.startsWith('images/')) target.src = PICTURES + file;
+}, true);
 document.documentElement.style.setProperty('--tile', `${tileSize()}px`);
 renderLatest();
 fromHash();
