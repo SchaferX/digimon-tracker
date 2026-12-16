@@ -54,14 +54,13 @@ jobs:
         if: steps.upload.outcome == 'success'
         run: |
           git add data/cards.js
-          git add -u images # only pictures already in git: new ones live in online storage, and an outdated copy here would replace the new art there
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update cards"
           git push
       - name: Collect site files
-        run: mkdir _site && cp -r index.html app.js style.css data images manual _site/
+        run: mkdir _site && cp -r index.html app.js style.css data manual _site/ # the pictures load from online storage
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

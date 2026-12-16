@@ -23,7 +23,7 @@ Until Bandai confirms them, dates may come from the wiki or retailers, and set s
 
 ## How it works
 
-It's a static site in plain HTML, CSS and JavaScript, with no framework or build step. A Node.js script, `update.mjs`, collects the card data and pictures, and a small Python script, `compress.py`, shrinks new pictures. GitHub Actions runs both daily and publishes the result to GitHub Pages.
+It's a static site in plain HTML, CSS and JavaScript, with no framework or build step. A Node.js script, `update.mjs`, collects the card data and pictures, and a small Python script, `compress.py`, shrinks new pictures. GitHub Actions runs both daily and publishes the result to GitHub Pages. The pictures are not in this repository: `storage.mjs` uploads them to Cloudflare R2, and a small Cloudflare Worker (`worker/pictures.js`) serves them to the site.
 
 To run it on your own computer, install [Node.js](https://nodejs.org) 20.11 or newer, then:
 
@@ -33,7 +33,7 @@ cd digimon-tracker
 node update.mjs
 ```
 
-Then open `index.html` in a browser. On Windows, you can double-click `Update Cards.bat` to do both steps.
+The first update downloads every picture, so it takes a little longer. Then open `index.html` in a browser. On Windows, you can double-click `Update Cards.bat` to do both steps.
 
 To shrink the pictures too, install [Python](https://www.python.org) and Pillow (`pip install pillow`), then run `python compress.py` after the update. This step is optional.
 

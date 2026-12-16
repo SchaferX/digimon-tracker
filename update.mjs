@@ -296,12 +296,15 @@ async function addCardText(items) {
 // ---------- images ----------
 let downloads = 0;
 let stored; // what is already in online storage, looked up once and only when a picture is not in this folder
+const VERSIONS_FILE = path.join(ROOT, 'images', 'versions.json'); // which version of each picture this folder has
+let versions = {};
 async function download(file, base, width, before) {
   const version = file.timestamp.replace(/\D/g, '');
   const source = `${file.name}@${version}`;
   try {
     if (before?.source === source) {
-      if (existsSync(path.join(ROOT, before.file))) return before;
+      // The card list can be newer than this folder, so an existing picture may still be the old art.
+      if (existsSync(path.join(ROOT, before.file)) && (versions[before.file] ??= source) === source) return before;
       if (hasStorage && (await (stored ??= storedPictures())).has(before.file)) return before;
     }
     const url = new URL(file.url);
@@ -311,6 +314,7 @@ async function download(file, base, width, before) {
     if (!ext) throw new Error('not an image');
     const rel = `images/${base}.${ext}`;
     await writeFile(path.join(ROOT, rel), Buffer.from(await res.arrayBuffer()));
+    versions[rel] = source;
     downloads++;
     return { file: rel, v: version, source };
   } catch (e) {
@@ -357,6 +361,7 @@ async function main() {
   const config = JSON.parse(await readFile(path.join(ROOT, 'sets.json'), 'utf8'));
   await mkdir(path.join(ROOT, 'images'), { recursive: true });
   await mkdir(path.join(ROOT, 'data'), { recursive: true });
+  try { versions = JSON.parse(await readFile(VERSIONS_FILE, 'utf8')); } catch { /* no list yet, or a damaged one: start a new list */ }
   let previous = null;
   if (existsSync(DATA_FILE)) previous = JSON.parse((await readFile(DATA_FILE, 'utf8')).replace(/^[^{]*/, '').replace(/;\s*$/, ''));
   const savedJson = JSON.stringify(previous?.sets); // taken now because the old sets are edited below
@@ -398,6 +403,8 @@ async function main() {
     await writeFile(DATA_FILE + '.tmp', `window.DCG_DATA = ${JSON.stringify({ changed: now, sets }, null, 1)};\n`);
     await rename(DATA_FILE + '.tmp', DATA_FILE);
   }
+  await writeFile(VERSIONS_FILE + '.tmp', JSON.stringify(versions, null, 1));
+  await rename(VERSIONS_FILE + '.tmp', VERSIONS_FILE);
   if (reachedWiki) await writeFile(path.join(ROOT, 'data', 'checked.js'), `window.DCG_CHECKED = "${now}";\n`);
 
   const fresh = sets.flatMap((s) => s.cards).filter((c) => c.name && !had.has(c.n));
