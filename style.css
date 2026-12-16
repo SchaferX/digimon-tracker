@@ -1,7 +1,7 @@
 :root {
   --bg: #070b14; --surface: #0e1628; --raised: #131e36; --line: #1e2f52; --line-strong: #35507f;
   --text: #f1f5f9; --soft: #cbd5e1; --muted: #93a3bb;
-  --accent: #22d3ee;
+  --accent: #22d3ee; --fresh: #16a34a; --fresh-width: clamp(1.5px, calc(var(--tile) * .014), 3px);
   --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
   --tile: 150px;
   color-scheme: dark;
@@ -93,23 +93,34 @@ button { cursor: pointer; }
 .tools label.size { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
 .tools input[type=range] { width: 110px; accent-color: #e2e8f0; }
 
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--tile), 44%), 1fr)); gap: 14px 12px; }
-.tile { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--tile), 44%), 1fr)); gap: clamp(8px, calc(var(--tile) * .1), 14px) clamp(6px, calc(var(--tile) * .08), 12px); }
+.tile { container-type: inline-size; display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
 .tile .face { position: relative; display: block; aspect-ratio: 430 / 600; border-radius: 5% / 3.6%; overflow: hidden; background: var(--raised); }
 .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
 button.tile .face { transition: transform .15s, box-shadow .15s; }
 button.tile:hover .face { transform: translateY(-3px); box-shadow: 0 10px 24px rgb(0 0 0 / .55), 0 0 0 2px #fff; }
-.tile .cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font: 500 11px/1.4 var(--mono); color: var(--soft); padding: 5px 2px 0; }
+.tile .cap { display: flex; white-space: nowrap; overflow: hidden; justify-content: space-between; gap: 6px; font: 500 11px/1.4 var(--mono); color: var(--soft); padding: 5px 2px 0; }
 .tile.missing .face { background: none; border: 1.5px dashed #2c4069; display: grid; place-content: center; text-align: center; font: 700 18px var(--mono); color: #7f93b5; }
 .tile.missing .face small { font: 500 11px Inter, sans-serif; }
 .tile.missing .cap { color: #7f93b5; }
 .tile .noart { position: absolute; inset: 0; display: grid; place-content: center; padding: 10px; text-align: center; font-weight: 700; font-size: 13px; border: 2px solid var(--c1); border-radius: inherit; }
-.tile .new { color: #4ade80; }
+.tile.fresh .face { box-shadow: 0 0 0 var(--fresh-width) var(--fresh); }
+button.tile.fresh:hover .face { box-shadow: 0 10px 24px rgb(0 0 0 / .55), 0 0 0 var(--fresh-width) var(--fresh), 0 0 0 calc(var(--fresh-width) + 2px) #fff; }
+.legend { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--soft); margin: 0 0 14px 3px; }
+.legend::before { content: ''; width: 12px; height: 16px; border-radius: 3px; box-shadow: 0 0 0 2px var(--fresh); }
+/* Small cards: drop caption details instead of wrapping, so every row stays the same height */
+@container (max-width: 124px) { .tile .alts { display: none; } }
+@container (max-width: 78px) {
+  .tile .extra, .tile.missing .face small { display: none; }
+  .tile .cap { font-size: 9px; padding: 4px 0 0; justify-content: center; }
+  .tile.missing .face { font-size: 13px; }
+  .tile .noart { font-size: 9px; padding: 2px; }
+}
 .flash .face { outline: 3px solid #fff; }
 .empty { padding: 44px 16px; text-align: center; color: var(--muted); border: 1.5px dashed var(--line); border-radius: 12px; }
 .empty strong { display: block; color: var(--text); font-size: 17px; margin-bottom: 4px; }
 
-.page > footer { font-size: 12.5px; text-align: center; max-width: 80ch; margin: 8px auto 0; }
+.page > footer { font-size: 13px; text-align: center; max-width: 80ch; margin: 8px auto 0; display: grid; gap: 10px; }
 
 /* Card details */
 dialog { border: 1px solid var(--line-strong); border-radius: 18px; background: var(--surface); color: inherit; padding: 0; width: min(960px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); overflow: auto; }

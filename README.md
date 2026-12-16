@@ -1,40 +1,44 @@
 # Digimon Card Game Set Tracker
 
-Shows every upcoming set with real card art and a slot for each card not revealed yet.
+See what's been revealed in upcoming Digimon Card Game sets, and what's still missing.
 
-## Update the cards
+**[Open the tracker](https://schaferx.github.io/digimon-tracker/)**
 
-Double-click **Update Cards.bat**. It downloads new reveals and opens the tracker. New sets appear on their own.
+## What it does
 
-Needs [Node.js](https://nodejs.org) 20.11 or newer. There is nothing else to install.
+- **Full set grid:** every card number has a slot. Revealed cards show their art, and the rest stay empty, so you can see at a glance how much of a set is left.
+- **Release timeline:** upcoming boosters, extra boosters and starter decks by month, each with its reveal progress.
+- **New cards stand out:** anything revealed in the last 3 days has a green border.
+- **Card details:** click a card for its effects, stats, artist and any revealed alternate art.
+- **Search and filters:** look up a name, trait or effect, or filter by color, rarity or missing cards.
 
-**A card is out but not showing?** Save its picture in `manual/`, named with the card number (`BT28-045 Beelzemon.png`), and run the update again.
+The site checks for new cards once a day. You can link straight to a set or a card, for example [#BT-28](https://schaferx.github.io/digimon-tracker/#BT-28) or [#EX14-077](https://schaferx.github.io/digimon-tracker/#EX14-077).
 
 ## Where the data comes from
 
-| What | Source |
-| --- | --- |
-| Cards, pictures, set lists | [Digimon Card Game wiki](https://digimoncardgame.fandom.com), through its public API |
-| Release dates, prices, set sizes | [Bandai's official site](https://world.digimoncard.com), once the product page is up |
+- **Cards, text and pictures:** the [Digimon Card Game wiki](https://digimoncardgame.fandom.com), through its public API. Thank you to the editors who keep it up to date. Wiki text is available under CC BY-SA.
+- **Release dates, prices and set sizes:** [Bandai's official site](https://world.digimoncard.com), once a set has a product page there.
 
-## Change which sets show: `sets.json`
+Until Bandai confirms them, dates may come from the wiki or retailers, and set sizes are estimates. The tracker labels both. Check the official site before you buy anything.
 
-- `trackFrom`: the earliest release month to include. Set it to `"2026-12"` to add BT-27.
-- `sets`: corrections for one set. Bandai's dates win over a `date` entered here.
+## How it works
 
-```json
-"BT-30": { "name": "Anniversary Set", "date": "2027-08-20", "total": 104 },
-"ST-29": { "hide": true }
+It's a static site in plain HTML, CSS and JavaScript, with no framework, build step or packages. A Node.js script, `update.mjs`, collects the card data and pictures. GitHub Actions runs it daily and publishes the result to GitHub Pages.
+
+To run it on your own computer, install [Node.js](https://nodejs.org) 20.11 or newer, then:
+
+```
+git clone https://github.com/SchaferX/digimon-tracker.git
+cd digimon-tracker
+node update.mjs
 ```
 
-## Put it online for free (GitHub Pages)
+Then open `index.html` in a browser. On Windows, you can double-click `Update Cards.bat` to do both steps.
 
-1. Create a **public** GitHub repository and push this folder to its `main` branch.
-2. In the repository, open Settings > Pages and set Source to **GitHub Actions**.
-3. Open the Actions tab, choose **Update and publish**, and click **Run workflow**.
+`sets.json` controls which sets appear: `trackFrom` is the earliest release month, and `sets` holds corrections for individual sets.
 
-After that it checks for new cards once a day by itself, around 1:17 pm (UTC-4). You can press **Run workflow** from your phone for an immediate check, and upload files to `manual/` on the GitHub website.
+## Disclaimer
 
-- If the wiki blocks GitHub's servers, the run shows a warning and publishes the cards already saved. In that case run `Update Cards.bat` at home and push.
-- GitHub pauses scheduled runs after 60 days without any change to the repository. The Actions tab has a button to resume them.
-- Run `git pull` before changing files on your PC, because the site saves new cards to the repository too.
+This is an unofficial, non-profit fan project, made just for fun to follow new card releases. It has no ads, sells nothing and makes no money. It is not affiliated with, endorsed by or sponsored by Bandai, Toei Animation or any other company or website.
+
+Digimon, the Digimon Card Game, and all card names, text and images belong to their respective owners. © Akiyoshi Hongo, Toei Animation, Bandai.

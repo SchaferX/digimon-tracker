@@ -117,8 +117,9 @@ function renderSet() {
       <select id="color" aria-label="Color">${option('', 'Any color')}${Object.keys(COLORS).map((c) => option(c, c, state.color === c)).join('')}</select>
       <select id="rarity" aria-label="Rarity">${option('', 'Any rarity')}${['C', 'U', 'R', 'SR', 'UR', 'SEC'].map((r) => option(r, r, state.rarity === r)).join('')}</select>
       <select id="sort" aria-label="Order">${option('number', 'By number')}${option('new', 'Newest first', state.sort === 'new')}</select>
-      <label class="size">Size <input type="range" id="size" min="90" max="260" step="10" value="${tileSize()}"></label>
+      <label class="size">Size <input type="range" id="size" min="50" max="260" step="10" value="${tileSize()}"></label>
     </div>
+    ${s.cards.some((c) => c.name && isNew(c)) ? `<p class="legend">Revealed in the last ${NEW_FOR_DAYS} days</p>` : ''}
     <div id="grid" class="grid"></div>` : `
     <div class="empty" style="margin-top:22px"><strong>No card list yet</strong>This set has been announced, but there are no card numbers to track. They will show up here after an update.</div>`}`;
   if (s.cards.length) renderGrid();
@@ -146,9 +147,10 @@ function tile(c, compact) {
   }
   const art = c.art?.[0];
   const alts = (c.art?.length ?? 0) - 1;
-  return `<button class="tile" data-card="${c.n}" data-n="${c.n}" title="${esc(c.name)}" style="${colorVars(c)}">
+  const fresh = !compact && isNew(c);
+  return `<button class="tile ${fresh ? 'fresh' : ''}" data-card="${c.n}" data-n="${c.n}" title="${esc(c.name)}${fresh ? ' (new)' : ''}" style="${colorVars(c)}">
     <span class="face">${art ? `<img loading="lazy" src="${src(art.thumb)}" alt="${esc(c.name)}">` : `<span class="noart">${esc(c.name)}<br>(no picture yet)</span>`}</span>
-    <span class="cap"><span>${c.n}</span>${compact ? '' : `<span>${isNew(c) ? '<b class="new">New</b> ' : ''}${alts > 0 ? `+${alts} art ` : ''}${esc(c.rarity)}</span>`}</span></button>`;
+    <span class="cap"><span>${c.n}</span>${compact ? '' : `<span class="extra">${alts > 0 ? `<span class="alts">+${alts} art </span>` : ''}${esc(c.rarity)}</span>`}</span></button>`;
 }
 
 // ---------- card details ----------
