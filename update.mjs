@@ -3,6 +3,7 @@
 import { readFile, writeFile, mkdir, readdir, stat, rename } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
+import { hasStorage, storedPictures } from './storage.mjs';
 
 const ROOT = import.meta.dirname;
 const WIKI = 'https://digimoncardgame.fandom.com';
@@ -294,11 +295,15 @@ async function addCardText(items) {
 
 // ---------- images ----------
 let downloads = 0;
+let stored; // what is already in online storage, looked up once and only when a picture is not in this folder
 async function download(file, base, width, before) {
   const version = file.timestamp.replace(/\D/g, '');
   const source = `${file.name}@${version}`;
-  if (before?.source === source && existsSync(path.join(ROOT, before.file))) return before;
   try {
+    if (before?.source === source) {
+      if (existsSync(path.join(ROOT, before.file))) return before;
+      if (hasStorage && (await (stored ??= storedPictures())).has(before.file)) return before;
+    }
     const url = new URL(file.url);
     url.pathname += `/scale-to-width-down/${width}`;
     const res = await get(url);
@@ -309,7 +314,7 @@ async function download(file, base, width, before) {
     downloads++;
     return { file: rel, v: version, source };
   } catch (e) {
-    warn(`could not download ${file.name}: ${e.message}`);
+    warn(`could not get ${file.name}: ${e.message}`);
     return before ?? null;
   }
 }

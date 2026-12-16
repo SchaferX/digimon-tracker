@@ -20,6 +20,7 @@ concurrency:
 jobs:
   site:
     runs-on: ubuntu-latest
+    timeout-minutes: 20 # also limits how long a faulty upload could run
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -50,3 +51,10 @@ jobs:
           path: _site
       - id: deploy
         uses: actions/deploy-pages@v5
+      # Last on purpose: the site does not use the online storage yet, so a problem here cannot stop it from publishing.
+      - name: Upload pictures to online storage
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: node storage.mjs
