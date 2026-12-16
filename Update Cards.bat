@@ -8,6 +8,7 @@ if errorlevel 1 (
 )
 node update.mjs
 set RESULT=%errorlevel%
+python compress.py 2>nul
 start "" "%~dp0index.html"
 if not "%RESULT%"=="0" pause
 exit /b %RESULT%

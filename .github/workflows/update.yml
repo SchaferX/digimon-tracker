@@ -30,6 +30,11 @@ jobs:
           node-version: 22
       - name: Check for new cards
         run: node update.mjs || echo "::warning::The card update failed, publishing the cards already saved."
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Compress new pictures
+        run: pip install --quiet pillow && python compress.py || echo "::warning::Some pictures were not compressed."
       - name: Save new cards
         run: |
           git add data/cards.js images

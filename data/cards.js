@@ -57,29 +57,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-001",
-       "thumb": {
-        "file": "images/EX13-001.webp",
-        "v": "20260918051316",
-        "source": "EX13-001.png@20260918051316"
-       },
-       "full": {
-        "file": "images/EX13-001.full.webp",
-        "v": "20260918051316",
-        "source": "EX13-001.png@20260918051316"
-       }
+       "file": "images/EX13-001.webp",
+       "v": "20260918051316",
+       "source": "EX13-001.png@20260918051316"
       },
       {
        "key": "EX13-001_P1",
-       "thumb": {
-        "file": "images/EX13-001_P1.webp",
-        "v": "20260918051316",
-        "source": "EX13-001_P1.png@20260918051316"
-       },
-       "full": {
-        "file": "images/EX13-001_P1.full.webp",
-        "v": "20260918051316",
-        "source": "EX13-001_P1.png@20260918051316"
-       }
+       "file": "images/EX13-001_P1.webp",
+       "v": "20260918051316",
+       "source": "EX13-001_P1.png@20260918051316"
       }
      ]
     },
@@ -117,29 +103,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-002",
-       "thumb": {
-        "file": "images/EX13-002.webp",
-        "v": "20260918051316",
-        "source": "EX13-002.png@20260918051316"
-       },
-       "full": {
-        "file": "images/EX13-002.full.webp",
-        "v": "20260918051316",
-        "source": "EX13-002.png@20260918051316"
-       }
+       "file": "images/EX13-002.webp",
+       "v": "20260918051316",
+       "source": "EX13-002.png@20260918051316"
       },
       {
        "key": "EX13-002_P1",
-       "thumb": {
-        "file": "images/EX13-002_P1.webp",
-        "v": "20260918051316",
-        "source": "EX13-002_P1.png@20260918051316"
-       },
-       "full": {
-        "file": "images/EX13-002_P1.full.webp",
-        "v": "20260918051316",
-        "source": "EX13-002_P1.png@20260918051316"
-       }
+       "file": "images/EX13-002_P1.webp",
+       "v": "20260918051316",
+       "source": "EX13-002_P1.png@20260918051316"
       }
      ]
     },
@@ -174,29 +146,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-003",
-       "thumb": {
-        "file": "images/EX13-003.webp",
-        "v": "20260918051316",
-        "source": "EX13-003.png@20260918051316"
-       },
-       "full": {
-        "file": "images/EX13-003.full.webp",
-        "v": "20260918051316",
-        "source": "EX13-003.png@20260918051316"
-       }
+       "file": "images/EX13-003.webp",
+       "v": "20260918051316",
+       "source": "EX13-003.png@20260918051316"
       },
       {
        "key": "EX13-003_P1",
-       "thumb": {
-        "file": "images/EX13-003_P1.webp",
-        "v": "20260918051316",
-        "source": "EX13-003_P1.png@20260918051316"
-       },
-       "full": {
-        "file": "images/EX13-003_P1.full.webp",
-        "v": "20260918051316",
-        "source": "EX13-003_P1.png@20260918051316"
-       }
+       "file": "images/EX13-003_P1.webp",
+       "v": "20260918051316",
+       "source": "EX13-003_P1.png@20260918051316"
       }
      ]
     },
@@ -228,29 +186,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-004",
-       "thumb": {
-        "file": "images/EX13-004.webp",
-        "v": "20260918051316",
-        "source": "EX13-004.png@20260918051316"
-       },
-       "full": {
-        "file": "images/EX13-004.full.webp",
-        "v": "20260918051316",
-        "source": "EX13-004.png@20260918051316"
-       }
+       "file": "images/EX13-004.webp",
+       "v": "20260918051316",
+       "source": "EX13-004.png@20260918051316"
       },
       {
        "key": "EX13-004_P1",
-       "thumb": {
-        "file": "images/EX13-004_P1.webp",
-        "v": "20260918051316",
-        "source": "EX13-004_P1.png@20260918051316"
-       },
-       "full": {
-        "file": "images/EX13-004_P1.full.webp",
-        "v": "20260918051316",
-        "source": "EX13-004_P1.png@20260918051316"
-       }
+       "file": "images/EX13-004_P1.webp",
+       "v": "20260918051316",
+       "source": "EX13-004_P1.png@20260918051316"
       }
      ]
     },
@@ -284,29 +228,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-005",
-       "thumb": {
-        "file": "images/EX13-005.webp",
-        "v": "20260918051316",
-        "source": "EX13-005.png@20260918051316"
-       },
-       "full": {
-        "file": "images/EX13-005.full.webp",
-        "v": "20260918051316",
-        "source": "EX13-005.png@20260918051316"
-       }
+       "file": "images/EX13-005.webp",
+       "v": "20260918051316",
+       "source": "EX13-005.png@20260918051316"
       },
       {
        "key": "EX13-005_P1",
-       "thumb": {
-        "file": "images/EX13-005_P1.webp",
-        "v": "20260918051316",
-        "source": "EX13-005_P1.png@20260918051316"
-       },
-       "full": {
-        "file": "images/EX13-005_P1.full.webp",
-        "v": "20260918051316",
-        "source": "EX13-005_P1.png@20260918051316"
-       }
+       "file": "images/EX13-005_P1.webp",
+       "v": "20260918051316",
+       "source": "EX13-005_P1.png@20260918051316"
       }
      ]
     },
@@ -342,29 +272,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-006",
-       "thumb": {
-        "file": "images/EX13-006.webp",
-        "v": "20260918051316",
-        "source": "EX13-006.png@20260918051316"
-       },
-       "full": {
-        "file": "images/EX13-006.full.webp",
-        "v": "20260918051316",
-        "source": "EX13-006.png@20260918051316"
-       }
+       "file": "images/EX13-006.webp",
+       "v": "20260918051316",
+       "source": "EX13-006.png@20260918051316"
       },
       {
        "key": "EX13-006_P1",
-       "thumb": {
-        "file": "images/EX13-006_P1.webp",
-        "v": "20260918051316",
-        "source": "EX13-006_P1.png@20260918051316"
-       },
-       "full": {
-        "file": "images/EX13-006_P1.full.webp",
-        "v": "20260918051316",
-        "source": "EX13-006_P1.png@20260918051316"
-       }
+       "file": "images/EX13-006_P1.webp",
+       "v": "20260918051316",
+       "source": "EX13-006_P1.png@20260918051316"
       }
      ]
     },
@@ -402,29 +318,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-007",
-       "thumb": {
-        "file": "images/EX13-007.webp",
-        "v": "20260918051316",
-        "source": "EX13-007.png@20260918051316"
-       },
-       "full": {
-        "file": "images/EX13-007.full.webp",
-        "v": "20260918051316",
-        "source": "EX13-007.png@20260918051316"
-       }
+       "file": "images/EX13-007.webp",
+       "v": "20260918051316",
+       "source": "EX13-007.png@20260918051316"
       },
       {
        "key": "EX13-007_P1",
-       "thumb": {
-        "file": "images/EX13-007_P1.webp",
-        "v": "20260918051317",
-        "source": "EX13-007_P1.png@20260918051317"
-       },
-       "full": {
-        "file": "images/EX13-007_P1.full.webp",
-        "v": "20260918051317",
-        "source": "EX13-007_P1.png@20260918051317"
-       }
+       "file": "images/EX13-007_P1.webp",
+       "v": "20260918051317",
+       "source": "EX13-007_P1.png@20260918051317"
       }
      ]
     },
@@ -466,29 +368,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-008",
-       "thumb": {
-        "file": "images/EX13-008.webp",
-        "v": "20260918051316",
-        "source": "EX13-008.png@20260918051316"
-       },
-       "full": {
-        "file": "images/EX13-008.full.webp",
-        "v": "20260918051316",
-        "source": "EX13-008.png@20260918051316"
-       }
+       "file": "images/EX13-008.webp",
+       "v": "20260918051316",
+       "source": "EX13-008.png@20260918051316"
       },
       {
        "key": "EX13-008_P1",
-       "thumb": {
-        "file": "images/EX13-008_P1.webp",
-        "v": "20260918051317",
-        "source": "EX13-008_P1.png@20260918051317"
-       },
-       "full": {
-        "file": "images/EX13-008_P1.full.webp",
-        "v": "20260918051317",
-        "source": "EX13-008_P1.png@20260918051317"
-       }
+       "file": "images/EX13-008_P1.webp",
+       "v": "20260918051317",
+       "source": "EX13-008_P1.png@20260918051317"
       }
      ]
     },
@@ -527,29 +415,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-009",
-       "thumb": {
-        "file": "images/EX13-009.webp",
-        "v": "20260918051316",
-        "source": "EX13-009.png@20260918051316"
-       },
-       "full": {
-        "file": "images/EX13-009.full.webp",
-        "v": "20260918051316",
-        "source": "EX13-009.png@20260918051316"
-       }
+       "file": "images/EX13-009.webp",
+       "v": "20260918051316",
+       "source": "EX13-009.png@20260918051316"
       },
       {
        "key": "EX13-009_P1",
-       "thumb": {
-        "file": "images/EX13-009_P1.webp",
-        "v": "20260918051317",
-        "source": "EX13-009_P1.png@20260918051317"
-       },
-       "full": {
-        "file": "images/EX13-009_P1.full.webp",
-        "v": "20260918051317",
-        "source": "EX13-009_P1.png@20260918051317"
-       }
+       "file": "images/EX13-009_P1.webp",
+       "v": "20260918051317",
+       "source": "EX13-009_P1.png@20260918051317"
       }
      ]
     },
@@ -587,29 +461,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-010",
-       "thumb": {
-        "file": "images/EX13-010.webp",
-        "v": "20260918051316",
-        "source": "EX13-010.png@20260918051316"
-       },
-       "full": {
-        "file": "images/EX13-010.full.webp",
-        "v": "20260918051316",
-        "source": "EX13-010.png@20260918051316"
-       }
+       "file": "images/EX13-010.webp",
+       "v": "20260918051316",
+       "source": "EX13-010.png@20260918051316"
       },
       {
        "key": "EX13-010_P1",
-       "thumb": {
-        "file": "images/EX13-010_P1.webp",
-        "v": "20260918051316",
-        "source": "EX13-010_P1.png@20260918051316"
-       },
-       "full": {
-        "file": "images/EX13-010_P1.full.webp",
-        "v": "20260918051316",
-        "source": "EX13-010_P1.png@20260918051316"
-       }
+       "file": "images/EX13-010_P1.webp",
+       "v": "20260918051316",
+       "source": "EX13-010_P1.png@20260918051316"
       }
      ]
     },
@@ -652,29 +512,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-011",
-       "thumb": {
-        "file": "images/EX13-011.webp",
-        "v": "20260918051317",
-        "source": "EX13-011.png@20260918051317"
-       },
-       "full": {
-        "file": "images/EX13-011.full.webp",
-        "v": "20260918051317",
-        "source": "EX13-011.png@20260918051317"
-       }
+       "file": "images/EX13-011.webp",
+       "v": "20260918051317",
+       "source": "EX13-011.png@20260918051317"
       },
       {
        "key": "EX13-011_P1",
-       "thumb": {
-        "file": "images/EX13-011_P1.webp",
-        "v": "20260918051317",
-        "source": "EX13-011_P1.png@20260918051317"
-       },
-       "full": {
-        "file": "images/EX13-011_P1.full.webp",
-        "v": "20260918051317",
-        "source": "EX13-011_P1.png@20260918051317"
-       }
+       "file": "images/EX13-011_P1.webp",
+       "v": "20260918051317",
+       "source": "EX13-011_P1.png@20260918051317"
       }
      ]
     },
@@ -717,29 +563,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-012",
-       "thumb": {
-        "file": "images/EX13-012.webp",
-        "v": "20260918051317",
-        "source": "EX13-012.png@20260918051317"
-       },
-       "full": {
-        "file": "images/EX13-012.full.webp",
-        "v": "20260918051317",
-        "source": "EX13-012.png@20260918051317"
-       }
+       "file": "images/EX13-012.webp",
+       "v": "20260918051317",
+       "source": "EX13-012.png@20260918051317"
       },
       {
        "key": "EX13-012_P1",
-       "thumb": {
-        "file": "images/EX13-012_P1.webp",
-        "v": "20260918051317",
-        "source": "EX13-012_P1.png@20260918051317"
-       },
-       "full": {
-        "file": "images/EX13-012_P1.full.webp",
-        "v": "20260918051317",
-        "source": "EX13-012_P1.png@20260918051317"
-       }
+       "file": "images/EX13-012_P1.webp",
+       "v": "20260918051317",
+       "source": "EX13-012_P1.png@20260918051317"
       }
      ]
     },
@@ -777,29 +609,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-013",
-       "thumb": {
-        "file": "images/EX13-013.webp",
-        "v": "20260918051317",
-        "source": "EX13-013.png@20260918051317"
-       },
-       "full": {
-        "file": "images/EX13-013.full.webp",
-        "v": "20260918051317",
-        "source": "EX13-013.png@20260918051317"
-       }
+       "file": "images/EX13-013.webp",
+       "v": "20260918051317",
+       "source": "EX13-013.png@20260918051317"
       },
       {
        "key": "EX13-013_P1",
-       "thumb": {
-        "file": "images/EX13-013_P1.webp",
-        "v": "20260918051317",
-        "source": "EX13-013_P1.png@20260918051317"
-       },
-       "full": {
-        "file": "images/EX13-013_P1.full.webp",
-        "v": "20260918051317",
-        "source": "EX13-013_P1.png@20260918051317"
-       }
+       "file": "images/EX13-013_P1.webp",
+       "v": "20260918051317",
+       "source": "EX13-013_P1.png@20260918051317"
       }
      ]
     },
@@ -843,42 +661,21 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-014",
-       "thumb": {
-        "file": "images/EX13-014.webp",
-        "v": "20260918051317",
-        "source": "EX13-014.png@20260918051317"
-       },
-       "full": {
-        "file": "images/EX13-014.full.webp",
-        "v": "20260918051317",
-        "source": "EX13-014.png@20260918051317"
-       }
+       "file": "images/EX13-014.webp",
+       "v": "20260918051317",
+       "source": "EX13-014.png@20260918051317"
       },
       {
        "key": "EX13-014_P1",
-       "thumb": {
-        "file": "images/EX13-014_P1.webp",
-        "v": "20260918052421",
-        "source": "EX13-014_P1.png@20260918052421"
-       },
-       "full": {
-        "file": "images/EX13-014_P1.full.webp",
-        "v": "20260918052421",
-        "source": "EX13-014_P1.png@20260918052421"
-       }
+       "file": "images/EX13-014_P1.webp",
+       "v": "20260918052421",
+       "source": "EX13-014_P1.png@20260918052421"
       },
       {
        "key": "EX13-014_P2",
-       "thumb": {
-        "file": "images/EX13-014_P2.webp",
-        "v": "20260918052422",
-        "source": "EX13-014_P2.png@20260918052422"
-       },
-       "full": {
-        "file": "images/EX13-014_P2.full.webp",
-        "v": "20260918052422",
-        "source": "EX13-014_P2.png@20260918052422"
-       }
+       "file": "images/EX13-014_P2.webp",
+       "v": "20260918052422",
+       "source": "EX13-014_P2.png@20260918052422"
       }
      ]
     },
@@ -917,55 +714,27 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-015",
-       "thumb": {
-        "file": "images/EX13-015.webp",
-        "v": "20260918051317",
-        "source": "EX13-015.png@20260918051317"
-       },
-       "full": {
-        "file": "images/EX13-015.full.webp",
-        "v": "20260918051317",
-        "source": "EX13-015.png@20260918051317"
-       }
+       "file": "images/EX13-015.webp",
+       "v": "20260918051317",
+       "source": "EX13-015.png@20260918051317"
       },
       {
        "key": "EX13-015_P1",
-       "thumb": {
-        "file": "images/EX13-015_P1.webp",
-        "v": "20260918052423",
-        "source": "EX13-015_P1.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-015_P1.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-015_P1.png@20260918052423"
-       }
+       "file": "images/EX13-015_P1.webp",
+       "v": "20260918052423",
+       "source": "EX13-015_P1.png@20260918052423"
       },
       {
        "key": "EX13-015_P2",
-       "thumb": {
-        "file": "images/EX13-015_P2.webp",
-        "v": "20260918051317",
-        "source": "EX13-015_P2.png@20260918051317"
-       },
-       "full": {
-        "file": "images/EX13-015_P2.full.webp",
-        "v": "20260918051317",
-        "source": "EX13-015_P2.png@20260918051317"
-       }
+       "file": "images/EX13-015_P2.webp",
+       "v": "20260918051317",
+       "source": "EX13-015_P2.png@20260918051317"
       },
       {
        "key": "EX13-015_P3",
-       "thumb": {
-        "file": "images/EX13-015_P3.webp",
-        "v": "20260918051317",
-        "source": "EX13-015_P3.png@20260918051317"
-       },
-       "full": {
-        "file": "images/EX13-015_P3.full.webp",
-        "v": "20260918051317",
-        "source": "EX13-015_P3.png@20260918051317"
-       }
+       "file": "images/EX13-015_P3.webp",
+       "v": "20260918051317",
+       "source": "EX13-015_P3.png@20260918051317"
       }
      ]
     },
@@ -1011,55 +780,27 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-016",
-       "thumb": {
-        "file": "images/EX13-016.webp",
-        "v": "20260918052423",
-        "source": "EX13-016.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-016.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-016.png@20260918052423"
-       }
+       "file": "images/EX13-016.webp",
+       "v": "20260918052423",
+       "source": "EX13-016.png@20260918052423"
       },
       {
        "key": "EX13-016_P1",
-       "thumb": {
-        "file": "images/EX13-016_P1.webp",
-        "v": "20260918051317",
-        "source": "EX13-016_P1.png@20260918051317"
-       },
-       "full": {
-        "file": "images/EX13-016_P1.full.webp",
-        "v": "20260918051317",
-        "source": "EX13-016_P1.png@20260918051317"
-       }
+       "file": "images/EX13-016_P1.webp",
+       "v": "20260918051317",
+       "source": "EX13-016_P1.png@20260918051317"
       },
       {
        "key": "EX13-016_P2",
-       "thumb": {
-        "file": "images/EX13-016_P2.webp",
-        "v": "20260918052423",
-        "source": "EX13-016_P2.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-016_P2.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-016_P2.png@20260918052423"
-       }
+       "file": "images/EX13-016_P2.webp",
+       "v": "20260918052423",
+       "source": "EX13-016_P2.png@20260918052423"
       },
       {
        "key": "EX13-016_P3",
-       "thumb": {
-        "file": "images/EX13-016_P3.webp",
-        "v": "20260918051317",
-        "source": "EX13-016_P3.png@20260918051317"
-       },
-       "full": {
-        "file": "images/EX13-016_P3.full.webp",
-        "v": "20260918051317",
-        "source": "EX13-016_P3.png@20260918051317"
-       }
+       "file": "images/EX13-016_P3.webp",
+       "v": "20260918051317",
+       "source": "EX13-016_P3.png@20260918051317"
       }
      ]
     },
@@ -1102,29 +843,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-017",
-       "thumb": {
-        "file": "images/EX13-017.webp",
-        "v": "20260918051317",
-        "source": "EX13-017.png@20260918051317"
-       },
-       "full": {
-        "file": "images/EX13-017.full.webp",
-        "v": "20260918051317",
-        "source": "EX13-017.png@20260918051317"
-       }
+       "file": "images/EX13-017.webp",
+       "v": "20260918051317",
+       "source": "EX13-017.png@20260918051317"
       },
       {
        "key": "EX13-017_P1",
-       "thumb": {
-        "file": "images/EX13-017_P1.webp",
-        "v": "20260918052423",
-        "source": "EX13-017_P1.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-017_P1.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-017_P1.png@20260918052423"
-       }
+       "file": "images/EX13-017_P1.webp",
+       "v": "20260918052423",
+       "source": "EX13-017_P1.png@20260918052423"
       }
      ]
     },
@@ -1167,29 +894,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-018",
-       "thumb": {
-        "file": "images/EX13-018.webp",
-        "v": "20260918051317",
-        "source": "EX13-018.png@20260918051317"
-       },
-       "full": {
-        "file": "images/EX13-018.full.webp",
-        "v": "20260918051317",
-        "source": "EX13-018.png@20260918051317"
-       }
+       "file": "images/EX13-018.webp",
+       "v": "20260918051317",
+       "source": "EX13-018.png@20260918051317"
       },
       {
        "key": "EX13-018_P1",
-       "thumb": {
-        "file": "images/EX13-018_P1.webp",
-        "v": "20260918051317",
-        "source": "EX13-018_P1.png@20260918051317"
-       },
-       "full": {
-        "file": "images/EX13-018_P1.full.webp",
-        "v": "20260918051317",
-        "source": "EX13-018_P1.png@20260918051317"
-       }
+       "file": "images/EX13-018_P1.webp",
+       "v": "20260918051317",
+       "source": "EX13-018_P1.png@20260918051317"
       }
      ]
     },
@@ -1232,29 +945,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-019",
-       "thumb": {
-        "file": "images/EX13-019.webp",
-        "v": "20260918052423",
-        "source": "EX13-019.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-019.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-019.png@20260918052423"
-       }
+       "file": "images/EX13-019.webp",
+       "v": "20260918052423",
+       "source": "EX13-019.png@20260918052423"
       },
       {
        "key": "EX13-019_P1",
-       "thumb": {
-        "file": "images/EX13-019_P1.webp",
-        "v": "20260918051317",
-        "source": "EX13-019_P1.png@20260918051317"
-       },
-       "full": {
-        "file": "images/EX13-019_P1.full.webp",
-        "v": "20260918051317",
-        "source": "EX13-019_P1.png@20260918051317"
-       }
+       "file": "images/EX13-019_P1.webp",
+       "v": "20260918051317",
+       "source": "EX13-019_P1.png@20260918051317"
       }
      ]
     },
@@ -1302,55 +1001,27 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-020",
-       "thumb": {
-        "file": "images/EX13-020.webp",
-        "v": "20260918052423",
-        "source": "EX13-020.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-020.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-020.png@20260918052423"
-       }
+       "file": "images/EX13-020.webp",
+       "v": "20260918052423",
+       "source": "EX13-020.png@20260918052423"
       },
       {
        "key": "EX13-020_P1",
-       "thumb": {
-        "file": "images/EX13-020_P1.webp",
-        "v": "20260918052423",
-        "source": "EX13-020_P1.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-020_P1.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-020_P1.png@20260918052423"
-       }
+       "file": "images/EX13-020_P1.webp",
+       "v": "20260918052423",
+       "source": "EX13-020_P1.png@20260918052423"
       },
       {
        "key": "EX13-020_P2",
-       "thumb": {
-        "file": "images/EX13-020_P2.webp",
-        "v": "20260918052423",
-        "source": "EX13-020_P2.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-020_P2.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-020_P2.png@20260918052423"
-       }
+       "file": "images/EX13-020_P2.webp",
+       "v": "20260918052423",
+       "source": "EX13-020_P2.png@20260918052423"
       },
       {
        "key": "EX13-020_P3",
-       "thumb": {
-        "file": "images/EX13-020_P3.webp",
-        "v": "20260918052423",
-        "source": "EX13-020_P3.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-020_P3.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-020_P3.png@20260918052423"
-       }
+       "file": "images/EX13-020_P3.webp",
+       "v": "20260918052423",
+       "source": "EX13-020_P3.png@20260918052423"
       }
      ]
     },
@@ -1393,29 +1064,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-021",
-       "thumb": {
-        "file": "images/EX13-021.webp",
-        "v": "20260918052423",
-        "source": "EX13-021.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-021.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-021.png@20260918052423"
-       }
+       "file": "images/EX13-021.webp",
+       "v": "20260918052423",
+       "source": "EX13-021.png@20260918052423"
       },
       {
        "key": "EX13-021_P1",
-       "thumb": {
-        "file": "images/EX13-021_P1.webp",
-        "v": "20260918051317",
-        "source": "EX13-021_P1.png@20260918051317"
-       },
-       "full": {
-        "file": "images/EX13-021_P1.full.webp",
-        "v": "20260918051317",
-        "source": "EX13-021_P1.png@20260918051317"
-       }
+       "file": "images/EX13-021_P1.webp",
+       "v": "20260918051317",
+       "source": "EX13-021_P1.png@20260918051317"
       }
      ]
     },
@@ -1458,29 +1115,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-022",
-       "thumb": {
-        "file": "images/EX13-022.webp",
-        "v": "20260918052423",
-        "source": "EX13-022.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-022.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-022.png@20260918052423"
-       }
+       "file": "images/EX13-022.webp",
+       "v": "20260918052423",
+       "source": "EX13-022.png@20260918052423"
       },
       {
        "key": "EX13-022_P1",
-       "thumb": {
-        "file": "images/EX13-022_P1.webp",
-        "v": "20260918052423",
-        "source": "EX13-022_P1.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-022_P1.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-022_P1.png@20260918052423"
-       }
+       "file": "images/EX13-022_P1.webp",
+       "v": "20260918052423",
+       "source": "EX13-022_P1.png@20260918052423"
       }
      ]
     },
@@ -1524,42 +1167,21 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-023",
-       "thumb": {
-        "file": "images/EX13-023.webp",
-        "v": "20260918052423",
-        "source": "EX13-023.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-023.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-023.png@20260918052423"
-       }
+       "file": "images/EX13-023.webp",
+       "v": "20260918052423",
+       "source": "EX13-023.png@20260918052423"
       },
       {
        "key": "EX13-023_P1",
-       "thumb": {
-        "file": "images/EX13-023_P1.webp",
-        "v": "20260918052423",
-        "source": "EX13-023_P1.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-023_P1.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-023_P1.png@20260918052423"
-       }
+       "file": "images/EX13-023_P1.webp",
+       "v": "20260918052423",
+       "source": "EX13-023_P1.png@20260918052423"
       },
       {
        "key": "EX13-023_P2",
-       "thumb": {
-        "file": "images/EX13-023_P2.webp",
-        "v": "20260918052423",
-        "source": "EX13-023_P2.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-023_P2.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-023_P2.png@20260918052423"
-       }
+       "file": "images/EX13-023_P2.webp",
+       "v": "20260918052423",
+       "source": "EX13-023_P2.png@20260918052423"
       }
      ]
     },
@@ -1606,16 +1228,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-024",
-       "thumb": {
-        "file": "images/EX13-024.webp",
-        "v": "20260918052423",
-        "source": "EX13-024.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-024.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-024.png@20260918052423"
-       }
+       "file": "images/EX13-024.webp",
+       "v": "20260918052423",
+       "source": "EX13-024.png@20260918052423"
       }
      ]
     },
@@ -1657,29 +1272,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-025",
-       "thumb": {
-        "file": "images/EX13-025.webp",
-        "v": "20260918052423",
-        "source": "EX13-025.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-025.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-025.png@20260918052423"
-       }
+       "file": "images/EX13-025.webp",
+       "v": "20260918052423",
+       "source": "EX13-025.png@20260918052423"
       },
       {
        "key": "EX13-025_P1",
-       "thumb": {
-        "file": "images/EX13-025_P1.webp",
-        "v": "20260918052423",
-        "source": "EX13-025_P1.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-025_P1.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-025_P1.png@20260918052423"
-       }
+       "file": "images/EX13-025_P1.webp",
+       "v": "20260918052423",
+       "source": "EX13-025_P1.png@20260918052423"
       }
      ]
     },
@@ -1722,29 +1323,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-026",
-       "thumb": {
-        "file": "images/EX13-026.webp",
-        "v": "20260918051317",
-        "source": "EX13-026.png@20260918051317"
-       },
-       "full": {
-        "file": "images/EX13-026.full.webp",
-        "v": "20260918051317",
-        "source": "EX13-026.png@20260918051317"
-       }
+       "file": "images/EX13-026.webp",
+       "v": "20260918051317",
+       "source": "EX13-026.png@20260918051317"
       },
       {
        "key": "EX13-026_P1",
-       "thumb": {
-        "file": "images/EX13-026_P1.webp",
-        "v": "20260918052423",
-        "source": "EX13-026_P1.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-026_P1.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-026_P1.png@20260918052423"
-       }
+       "file": "images/EX13-026_P1.webp",
+       "v": "20260918052423",
+       "source": "EX13-026_P1.png@20260918052423"
       }
      ]
     },
@@ -1782,29 +1369,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-027",
-       "thumb": {
-        "file": "images/EX13-027.webp",
-        "v": "20260918052423",
-        "source": "EX13-027.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-027.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-027.png@20260918052423"
-       }
+       "file": "images/EX13-027.webp",
+       "v": "20260918052423",
+       "source": "EX13-027.png@20260918052423"
       },
       {
        "key": "EX13-027_P1",
-       "thumb": {
-        "file": "images/EX13-027_P1.webp",
-        "v": "20260918052423",
-        "source": "EX13-027_P1.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-027_P1.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-027_P1.png@20260918052423"
-       }
+       "file": "images/EX13-027_P1.webp",
+       "v": "20260918052423",
+       "source": "EX13-027_P1.png@20260918052423"
       }
      ]
     },
@@ -1842,29 +1415,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-028",
-       "thumb": {
-        "file": "images/EX13-028.webp",
-        "v": "20260918052423",
-        "source": "EX13-028.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-028.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-028.png@20260918052423"
-       }
+       "file": "images/EX13-028.webp",
+       "v": "20260918052423",
+       "source": "EX13-028.png@20260918052423"
       },
       {
        "key": "EX13-028_P1",
-       "thumb": {
-        "file": "images/EX13-028_P1.webp",
-        "v": "20260918052423",
-        "source": "EX13-028_P1.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-028_P1.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-028_P1.png@20260918052423"
-       }
+       "file": "images/EX13-028_P1.webp",
+       "v": "20260918052423",
+       "source": "EX13-028_P1.png@20260918052423"
       }
      ]
     },
@@ -1912,29 +1471,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-029",
-       "thumb": {
-        "file": "images/EX13-029.webp",
-        "v": "20260918052423",
-        "source": "EX13-029.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-029.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-029.png@20260918052423"
-       }
+       "file": "images/EX13-029.webp",
+       "v": "20260918052423",
+       "source": "EX13-029.png@20260918052423"
       },
       {
        "key": "EX13-029_P1",
-       "thumb": {
-        "file": "images/EX13-029_P1.webp",
-        "v": "20260918052423",
-        "source": "EX13-029_P1.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-029_P1.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-029_P1.png@20260918052423"
-       }
+       "file": "images/EX13-029_P1.webp",
+       "v": "20260918052423",
+       "source": "EX13-029_P1.png@20260918052423"
       }
      ]
     },
@@ -1977,29 +1522,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-030",
-       "thumb": {
-        "file": "images/EX13-030.webp",
-        "v": "20260918052423",
-        "source": "EX13-030.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-030.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-030.png@20260918052423"
-       }
+       "file": "images/EX13-030.webp",
+       "v": "20260918052423",
+       "source": "EX13-030.png@20260918052423"
       },
       {
        "key": "EX13-030_P1",
-       "thumb": {
-        "file": "images/EX13-030_P1.webp",
-        "v": "20260918051317",
-        "source": "EX13-030_P1.png@20260918051317"
-       },
-       "full": {
-        "file": "images/EX13-030_P1.full.webp",
-        "v": "20260918051317",
-        "source": "EX13-030_P1.png@20260918051317"
-       }
+       "file": "images/EX13-030_P1.webp",
+       "v": "20260918051317",
+       "source": "EX13-030_P1.png@20260918051317"
       }
      ]
     },
@@ -2041,16 +1572,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-031",
-       "thumb": {
-        "file": "images/EX13-031.webp",
-        "v": "20260918052423",
-        "source": "EX13-031.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-031.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-031.png@20260918052423"
-       }
+       "file": "images/EX13-031.webp",
+       "v": "20260918052423",
+       "source": "EX13-031.png@20260918052423"
       }
      ]
     },
@@ -2093,16 +1617,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-032",
-       "thumb": {
-        "file": "images/EX13-032.webp",
-        "v": "20260918052423",
-        "source": "EX13-032.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-032.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-032.png@20260918052423"
-       }
+       "file": "images/EX13-032.webp",
+       "v": "20260918052423",
+       "source": "EX13-032.png@20260918052423"
       }
      ]
     },
@@ -2145,29 +1662,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-033",
-       "thumb": {
-        "file": "images/EX13-033.webp",
-        "v": "20260918052606",
-        "source": "EX13-033.png@20260918052606"
-       },
-       "full": {
-        "file": "images/EX13-033.full.webp",
-        "v": "20260918052606",
-        "source": "EX13-033.png@20260918052606"
-       }
+       "file": "images/EX13-033.webp",
+       "v": "20260918052606",
+       "source": "EX13-033.png@20260918052606"
       },
       {
        "key": "EX13-033_P1",
-       "thumb": {
-        "file": "images/EX13-033_P1.webp",
-        "v": "20260918052423",
-        "source": "EX13-033_P1.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-033_P1.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-033_P1.png@20260918052423"
-       }
+       "file": "images/EX13-033_P1.webp",
+       "v": "20260918052423",
+       "source": "EX13-033_P1.png@20260918052423"
       }
      ]
     },
@@ -2210,29 +1713,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-034",
-       "thumb": {
-        "file": "images/EX13-034.webp",
-        "v": "20260918051317",
-        "source": "EX13-034.png@20260918051317"
-       },
-       "full": {
-        "file": "images/EX13-034.full.webp",
-        "v": "20260918051317",
-        "source": "EX13-034.png@20260918051317"
-       }
+       "file": "images/EX13-034.webp",
+       "v": "20260918051317",
+       "source": "EX13-034.png@20260918051317"
       },
       {
        "key": "EX13-034_P1",
-       "thumb": {
-        "file": "images/EX13-034_P1.webp",
-        "v": "20260918052423",
-        "source": "EX13-034_P1.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-034_P1.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-034_P1.png@20260918052423"
-       }
+       "file": "images/EX13-034_P1.webp",
+       "v": "20260918052423",
+       "source": "EX13-034_P1.png@20260918052423"
       }
      ]
     },
@@ -2270,29 +1759,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-035",
-       "thumb": {
-        "file": "images/EX13-035.webp",
-        "v": "20260918052423",
-        "source": "EX13-035.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-035.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-035.png@20260918052423"
-       }
+       "file": "images/EX13-035.webp",
+       "v": "20260918052423",
+       "source": "EX13-035.png@20260918052423"
       },
       {
        "key": "EX13-035_P1",
-       "thumb": {
-        "file": "images/EX13-035_P1.webp",
-        "v": "20260918052423",
-        "source": "EX13-035_P1.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-035_P1.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-035_P1.png@20260918052423"
-       }
+       "file": "images/EX13-035_P1.webp",
+       "v": "20260918052423",
+       "source": "EX13-035_P1.png@20260918052423"
       }
      ]
     },
@@ -2336,42 +1811,21 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-036",
-       "thumb": {
-        "file": "images/EX13-036.webp",
-        "v": "20260918052608",
-        "source": "EX13-036.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-036.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-036.png@20260918052608"
-       }
+       "file": "images/EX13-036.webp",
+       "v": "20260918052608",
+       "source": "EX13-036.png@20260918052608"
       },
       {
        "key": "EX13-036_P1",
-       "thumb": {
-        "file": "images/EX13-036_P1.webp",
-        "v": "20260918052608",
-        "source": "EX13-036_P1.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-036_P1.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-036_P1.png@20260918052608"
-       }
+       "file": "images/EX13-036_P1.webp",
+       "v": "20260918052608",
+       "source": "EX13-036_P1.png@20260918052608"
       },
       {
        "key": "EX13-036_P2",
-       "thumb": {
-        "file": "images/EX13-036_P2.webp",
-        "v": "20260918052607",
-        "source": "EX13-036_P2.png@20260918052607"
-       },
-       "full": {
-        "file": "images/EX13-036_P2.full.webp",
-        "v": "20260918052607",
-        "source": "EX13-036_P2.png@20260918052607"
-       }
+       "file": "images/EX13-036_P2.webp",
+       "v": "20260918052607",
+       "source": "EX13-036_P2.png@20260918052607"
       }
      ]
     },
@@ -2415,42 +1869,21 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-037",
-       "thumb": {
-        "file": "images/EX13-037.webp",
-        "v": "20260918052608",
-        "source": "EX13-037.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-037.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-037.png@20260918052608"
-       }
+       "file": "images/EX13-037.webp",
+       "v": "20260918052608",
+       "source": "EX13-037.png@20260918052608"
       },
       {
        "key": "EX13-037_P1",
-       "thumb": {
-        "file": "images/EX13-037_P1.webp",
-        "v": "20260918052608",
-        "source": "EX13-037_P1.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-037_P1.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-037_P1.png@20260918052608"
-       }
+       "file": "images/EX13-037_P1.webp",
+       "v": "20260918052608",
+       "source": "EX13-037_P1.png@20260918052608"
       },
       {
        "key": "EX13-037_P2",
-       "thumb": {
-        "file": "images/EX13-037_P2.webp",
-        "v": "20260918052608",
-        "source": "EX13-037_P2.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-037_P2.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-037_P2.png@20260918052608"
-       }
+       "file": "images/EX13-037_P2.webp",
+       "v": "20260918052608",
+       "source": "EX13-037_P2.png@20260918052608"
       }
      ]
     },
@@ -2492,29 +1925,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-038",
-       "thumb": {
-        "file": "images/EX13-038.webp",
-        "v": "20260918052423",
-        "source": "EX13-038.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-038.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-038.png@20260918052423"
-       }
+       "file": "images/EX13-038.webp",
+       "v": "20260918052423",
+       "source": "EX13-038.png@20260918052423"
       },
       {
        "key": "EX13-038_P1",
-       "thumb": {
-        "file": "images/EX13-038_P1.webp",
-        "v": "20260918052423",
-        "source": "EX13-038_P1.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-038_P1.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-038_P1.png@20260918052423"
-       }
+       "file": "images/EX13-038_P1.webp",
+       "v": "20260918052423",
+       "source": "EX13-038_P1.png@20260918052423"
       }
      ]
     },
@@ -2557,29 +1976,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-039",
-       "thumb": {
-        "file": "images/EX13-039.webp",
-        "v": "20260918052423",
-        "source": "EX13-039.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-039.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-039.png@20260918052423"
-       }
+       "file": "images/EX13-039.webp",
+       "v": "20260918052423",
+       "source": "EX13-039.png@20260918052423"
       },
       {
        "key": "EX13-039_P1",
-       "thumb": {
-        "file": "images/EX13-039_P1.webp",
-        "v": "20260918052423",
-        "source": "EX13-039_P1.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-039_P1.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-039_P1.png@20260918052423"
-       }
+       "file": "images/EX13-039_P1.webp",
+       "v": "20260918052423",
+       "source": "EX13-039_P1.png@20260918052423"
       }
      ]
     },
@@ -2617,29 +2022,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-040",
-       "thumb": {
-        "file": "images/EX13-040.webp",
-        "v": "20260918052608",
-        "source": "EX13-040.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-040.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-040.png@20260918052608"
-       }
+       "file": "images/EX13-040.webp",
+       "v": "20260918052608",
+       "source": "EX13-040.png@20260918052608"
       },
       {
        "key": "EX13-040_P1",
-       "thumb": {
-        "file": "images/EX13-040_P1.webp",
-        "v": "20260918052423",
-        "source": "EX13-040_P1.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-040_P1.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-040_P1.png@20260918052423"
-       }
+       "file": "images/EX13-040_P1.webp",
+       "v": "20260918052423",
+       "source": "EX13-040_P1.png@20260918052423"
       }
      ]
     },
@@ -2682,29 +2073,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-041",
-       "thumb": {
-        "file": "images/EX13-041.webp",
-        "v": "20260918052607",
-        "source": "EX13-041.png@20260918052607"
-       },
-       "full": {
-        "file": "images/EX13-041.full.webp",
-        "v": "20260918052607",
-        "source": "EX13-041.png@20260918052607"
-       }
+       "file": "images/EX13-041.webp",
+       "v": "20260918052607",
+       "source": "EX13-041.png@20260918052607"
       },
       {
        "key": "EX13-041_P1",
-       "thumb": {
-        "file": "images/EX13-041_P1.webp",
-        "v": "20260918052608",
-        "source": "EX13-041_P1.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-041_P1.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-041_P1.png@20260918052608"
-       }
+       "file": "images/EX13-041_P1.webp",
+       "v": "20260918052608",
+       "source": "EX13-041_P1.png@20260918052608"
       }
      ]
     },
@@ -2742,16 +2119,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-042",
-       "thumb": {
-        "file": "images/EX13-042.webp",
-        "v": "20260918052608",
-        "source": "EX13-042.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-042.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-042.png@20260918052608"
-       }
+       "file": "images/EX13-042.webp",
+       "v": "20260918052608",
+       "source": "EX13-042.png@20260918052608"
       }
      ]
     },
@@ -2794,42 +2164,21 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-043",
-       "thumb": {
-        "file": "images/EX13-043.webp",
-        "v": "20260918052608",
-        "source": "EX13-043.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-043.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-043.png@20260918052608"
-       }
+       "file": "images/EX13-043.webp",
+       "v": "20260918052608",
+       "source": "EX13-043.png@20260918052608"
       },
       {
        "key": "EX13-043_P1",
-       "thumb": {
-        "file": "images/EX13-043_P1.webp",
-        "v": "20260918052608",
-        "source": "EX13-043_P1.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-043_P1.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-043_P1.png@20260918052608"
-       }
+       "file": "images/EX13-043_P1.webp",
+       "v": "20260918052608",
+       "source": "EX13-043_P1.png@20260918052608"
       },
       {
        "key": "EX13-043_P2",
-       "thumb": {
-        "file": "images/EX13-043_P2.webp",
-        "v": "20260918052608",
-        "source": "EX13-043_P2.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-043_P2.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-043_P2.png@20260918052608"
-       }
+       "file": "images/EX13-043_P2.webp",
+       "v": "20260918052608",
+       "source": "EX13-043_P2.png@20260918052608"
       }
      ]
     },
@@ -2876,16 +2225,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-044",
-       "thumb": {
-        "file": "images/EX13-044.webp",
-        "v": "20260918052608",
-        "source": "EX13-044.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-044.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-044.png@20260918052608"
-       }
+       "file": "images/EX13-044.webp",
+       "v": "20260918052608",
+       "source": "EX13-044.png@20260918052608"
       }
      ]
     },
@@ -2926,42 +2268,21 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-045",
-       "thumb": {
-        "file": "images/EX13-045.webp",
-        "v": "20260918052608",
-        "source": "EX13-045.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-045.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-045.png@20260918052608"
-       }
+       "file": "images/EX13-045.webp",
+       "v": "20260918052608",
+       "source": "EX13-045.png@20260918052608"
       },
       {
        "key": "EX13-045_P1",
-       "thumb": {
-        "file": "images/EX13-045_P1.webp",
-        "v": "20260918052608",
-        "source": "EX13-045_P1.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-045_P1.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-045_P1.png@20260918052608"
-       }
+       "file": "images/EX13-045_P1.webp",
+       "v": "20260918052608",
+       "source": "EX13-045_P1.png@20260918052608"
       },
       {
        "key": "EX13-045_P2",
-       "thumb": {
-        "file": "images/EX13-045_P2.webp",
-        "v": "20260918052725",
-        "source": "EX13-045_P2.png@20260918052725"
-       },
-       "full": {
-        "file": "images/EX13-045_P2.full.webp",
-        "v": "20260918052725",
-        "source": "EX13-045_P2.png@20260918052725"
-       }
+       "file": "images/EX13-045_P2.webp",
+       "v": "20260918052725",
+       "source": "EX13-045_P2.png@20260918052725"
       }
      ]
     },
@@ -2999,29 +2320,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-046",
-       "thumb": {
-        "file": "images/EX13-046.webp",
-        "v": "20260918052608",
-        "source": "EX13-046.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-046.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-046.png@20260918052608"
-       }
+       "file": "images/EX13-046.webp",
+       "v": "20260918052608",
+       "source": "EX13-046.png@20260918052608"
       },
       {
        "key": "EX13-046_P1",
-       "thumb": {
-        "file": "images/EX13-046_P1.webp",
-        "v": "20260918052608",
-        "source": "EX13-046_P1.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-046_P1.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-046_P1.png@20260918052608"
-       }
+       "file": "images/EX13-046_P1.webp",
+       "v": "20260918052608",
+       "source": "EX13-046_P1.png@20260918052608"
       }
      ]
     },
@@ -3059,29 +2366,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-047",
-       "thumb": {
-        "file": "images/EX13-047.webp",
-        "v": "20260918052608",
-        "source": "EX13-047.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-047.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-047.png@20260918052608"
-       }
+       "file": "images/EX13-047.webp",
+       "v": "20260918052608",
+       "source": "EX13-047.png@20260918052608"
       },
       {
        "key": "EX13-047_P1",
-       "thumb": {
-        "file": "images/EX13-047_P1.webp",
-        "v": "20260918052608",
-        "source": "EX13-047_P1.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-047_P1.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-047_P1.png@20260918052608"
-       }
+       "file": "images/EX13-047_P1.webp",
+       "v": "20260918052608",
+       "source": "EX13-047_P1.png@20260918052608"
       }
      ]
     },
@@ -3119,29 +2412,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-048",
-       "thumb": {
-        "file": "images/EX13-048.webp",
-        "v": "20260918052608",
-        "source": "EX13-048.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-048.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-048.png@20260918052608"
-       }
+       "file": "images/EX13-048.webp",
+       "v": "20260918052608",
+       "source": "EX13-048.png@20260918052608"
       },
       {
        "key": "EX13-048_P1",
-       "thumb": {
-        "file": "images/EX13-048_P1.webp",
-        "v": "20260918052608",
-        "source": "EX13-048_P1.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-048_P1.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-048_P1.png@20260918052608"
-       }
+       "file": "images/EX13-048_P1.webp",
+       "v": "20260918052608",
+       "source": "EX13-048_P1.png@20260918052608"
       }
      ]
     },
@@ -3186,29 +2465,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-049",
-       "thumb": {
-        "file": "images/EX13-049.webp",
-        "v": "20260918052608",
-        "source": "EX13-049.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-049.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-049.png@20260918052608"
-       }
+       "file": "images/EX13-049.webp",
+       "v": "20260918052608",
+       "source": "EX13-049.png@20260918052608"
       },
       {
        "key": "EX13-049_P1",
-       "thumb": {
-        "file": "images/EX13-049_P1.webp",
-        "v": "20260918052726",
-        "source": "EX13-049_P1.png@20260918052726"
-       },
-       "full": {
-        "file": "images/EX13-049_P1.full.webp",
-        "v": "20260918052726",
-        "source": "EX13-049_P1.png@20260918052726"
-       }
+       "file": "images/EX13-049_P1.webp",
+       "v": "20260918052726",
+       "source": "EX13-049_P1.png@20260918052726"
       }
      ]
     },
@@ -3246,29 +2511,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-050",
-       "thumb": {
-        "file": "images/EX13-050.webp",
-        "v": "20260918052608",
-        "source": "EX13-050.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-050.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-050.png@20260918052608"
-       }
+       "file": "images/EX13-050.webp",
+       "v": "20260918052608",
+       "source": "EX13-050.png@20260918052608"
       },
       {
        "key": "EX13-050_P1",
-       "thumb": {
-        "file": "images/EX13-050_P1.webp",
-        "v": "20260918052608",
-        "source": "EX13-050_P1.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-050_P1.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-050_P1.png@20260918052608"
-       }
+       "file": "images/EX13-050_P1.webp",
+       "v": "20260918052608",
+       "source": "EX13-050_P1.png@20260918052608"
       }
      ]
     },
@@ -3306,29 +2557,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-051",
-       "thumb": {
-        "file": "images/EX13-051.webp",
-        "v": "20260918052727",
-        "source": "EX13-051.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-051.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-051.png@20260918052727"
-       }
+       "file": "images/EX13-051.webp",
+       "v": "20260918052727",
+       "source": "EX13-051.png@20260918052727"
       },
       {
        "key": "EX13-051_P1",
-       "thumb": {
-        "file": "images/EX13-051_P1.webp",
-        "v": "20260918052608",
-        "source": "EX13-051_P1.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-051_P1.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-051_P1.png@20260918052608"
-       }
+       "file": "images/EX13-051_P1.webp",
+       "v": "20260918052608",
+       "source": "EX13-051_P1.png@20260918052608"
       }
      ]
     },
@@ -3366,29 +2603,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-052",
-       "thumb": {
-        "file": "images/EX13-052.webp",
-        "v": "20260918052608",
-        "source": "EX13-052.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-052.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-052.png@20260918052608"
-       }
+       "file": "images/EX13-052.webp",
+       "v": "20260918052608",
+       "source": "EX13-052.png@20260918052608"
       },
       {
        "key": "EX13-052_P1",
-       "thumb": {
-        "file": "images/EX13-052_P1.webp",
-        "v": "20260918052608",
-        "source": "EX13-052_P1.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-052_P1.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-052_P1.png@20260918052608"
-       }
+       "file": "images/EX13-052_P1.webp",
+       "v": "20260918052608",
+       "source": "EX13-052_P1.png@20260918052608"
       }
      ]
     },
@@ -3430,29 +2653,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-053",
-       "thumb": {
-        "file": "images/EX13-053.webp",
-        "v": "20260918052608",
-        "source": "EX13-053.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-053.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-053.png@20260918052608"
-       }
+       "file": "images/EX13-053.webp",
+       "v": "20260918052608",
+       "source": "EX13-053.png@20260918052608"
       },
       {
        "key": "EX13-053_P1",
-       "thumb": {
-        "file": "images/EX13-053_P1.webp",
-        "v": "20260918052608",
-        "source": "EX13-053_P1.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-053_P1.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-053_P1.png@20260918052608"
-       }
+       "file": "images/EX13-053_P1.webp",
+       "v": "20260918052608",
+       "source": "EX13-053_P1.png@20260918052608"
       }
      ]
     },
@@ -3494,29 +2703,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-054",
-       "thumb": {
-        "file": "images/EX13-054.webp",
-        "v": "20260918052608",
-        "source": "EX13-054.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-054.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-054.png@20260918052608"
-       }
+       "file": "images/EX13-054.webp",
+       "v": "20260918052608",
+       "source": "EX13-054.png@20260918052608"
       },
       {
        "key": "EX13-054_P1",
-       "thumb": {
-        "file": "images/EX13-054_P1.webp",
-        "v": "20260918052608",
-        "source": "EX13-054_P1.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-054_P1.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-054_P1.png@20260918052608"
-       }
+       "file": "images/EX13-054_P1.webp",
+       "v": "20260918052608",
+       "source": "EX13-054_P1.png@20260918052608"
       }
      ]
     },
@@ -3561,29 +2756,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-055",
-       "thumb": {
-        "file": "images/EX13-055.webp",
-        "v": "20260918052727",
-        "source": "EX13-055.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-055.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-055.png@20260918052727"
-       }
+       "file": "images/EX13-055.webp",
+       "v": "20260918052727",
+       "source": "EX13-055.png@20260918052727"
       },
       {
        "key": "EX13-055_P1",
-       "thumb": {
-        "file": "images/EX13-055_P1.webp",
-        "v": "20260918052423",
-        "source": "EX13-055_P1.png@20260918052423"
-       },
-       "full": {
-        "file": "images/EX13-055_P1.full.webp",
-        "v": "20260918052423",
-        "source": "EX13-055_P1.png@20260918052423"
-       }
+       "file": "images/EX13-055_P1.webp",
+       "v": "20260918052423",
+       "source": "EX13-055_P1.png@20260918052423"
       }
      ]
     },
@@ -3625,29 +2806,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-056",
-       "thumb": {
-        "file": "images/EX13-056.webp",
-        "v": "20260918052727",
-        "source": "EX13-056.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-056.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-056.png@20260918052727"
-       }
+       "file": "images/EX13-056.webp",
+       "v": "20260918052727",
+       "source": "EX13-056.png@20260918052727"
       },
       {
        "key": "EX13-056_P1",
-       "thumb": {
-        "file": "images/EX13-056_P1.webp",
-        "v": "20260918052608",
-        "source": "EX13-056_P1.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-056_P1.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-056_P1.png@20260918052608"
-       }
+       "file": "images/EX13-056_P1.webp",
+       "v": "20260918052608",
+       "source": "EX13-056_P1.png@20260918052608"
       }
      ]
     },
@@ -3692,29 +2859,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-057",
-       "thumb": {
-        "file": "images/EX13-057.webp",
-        "v": "20260918052727",
-        "source": "EX13-057.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-057.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-057.png@20260918052727"
-       }
+       "file": "images/EX13-057.webp",
+       "v": "20260918052727",
+       "source": "EX13-057.png@20260918052727"
       },
       {
        "key": "EX13-057_P1",
-       "thumb": {
-        "file": "images/EX13-057_P1.webp",
-        "v": "20260918052727",
-        "source": "EX13-057_P1.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-057_P1.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-057_P1.png@20260918052727"
-       }
+       "file": "images/EX13-057_P1.webp",
+       "v": "20260918052727",
+       "source": "EX13-057_P1.png@20260918052727"
       }
      ]
     },
@@ -3756,16 +2909,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-058",
-       "thumb": {
-        "file": "images/EX13-058.webp",
-        "v": "20260918052727",
-        "source": "EX13-058.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-058.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-058.png@20260918052727"
-       }
+       "file": "images/EX13-058.webp",
+       "v": "20260918052727",
+       "source": "EX13-058.png@20260918052727"
       }
      ]
     },
@@ -3803,16 +2949,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-059",
-       "thumb": {
-        "file": "images/EX13-059.webp",
-        "v": "20260918052727",
-        "source": "EX13-059.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-059.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-059.png@20260918052727"
-       }
+       "file": "images/EX13-059.webp",
+       "v": "20260918052727",
+       "source": "EX13-059.png@20260918052727"
       }
      ]
     },
@@ -3858,55 +2997,27 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-060",
-       "thumb": {
-        "file": "images/EX13-060.webp",
-        "v": "20260918052727",
-        "source": "EX13-060.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-060.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-060.png@20260918052727"
-       }
+       "file": "images/EX13-060.webp",
+       "v": "20260918052727",
+       "source": "EX13-060.png@20260918052727"
       },
       {
        "key": "EX13-060_P1",
-       "thumb": {
-        "file": "images/EX13-060_P1.webp",
-        "v": "20260918052727",
-        "source": "EX13-060_P1.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-060_P1.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-060_P1.png@20260918052727"
-       }
+       "file": "images/EX13-060_P1.webp",
+       "v": "20260918052727",
+       "source": "EX13-060_P1.png@20260918052727"
       },
       {
        "key": "EX13-060_P2",
-       "thumb": {
-        "file": "images/EX13-060_P2.webp",
-        "v": "20260918052727",
-        "source": "EX13-060_P2.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-060_P2.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-060_P2.png@20260918052727"
-       }
+       "file": "images/EX13-060_P2.webp",
+       "v": "20260918052727",
+       "source": "EX13-060_P2.png@20260918052727"
       },
       {
        "key": "EX13-060_P3",
-       "thumb": {
-        "file": "images/EX13-060_P3.webp",
-        "v": "20260918052727",
-        "source": "EX13-060_P3.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-060_P3.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-060_P3.png@20260918052727"
-       }
+       "file": "images/EX13-060_P3.webp",
+       "v": "20260918052727",
+       "source": "EX13-060_P3.png@20260918052727"
       }
      ]
     },
@@ -3950,42 +3061,21 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-061",
-       "thumb": {
-        "file": "images/EX13-061.webp",
-        "v": "20260918052727",
-        "source": "EX13-061.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-061.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-061.png@20260918052727"
-       }
+       "file": "images/EX13-061.webp",
+       "v": "20260918052727",
+       "source": "EX13-061.png@20260918052727"
       },
       {
        "key": "EX13-061_P1",
-       "thumb": {
-        "file": "images/EX13-061_P1.webp",
-        "v": "20260918052727",
-        "source": "EX13-061_P1.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-061_P1.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-061_P1.png@20260918052727"
-       }
+       "file": "images/EX13-061_P1.webp",
+       "v": "20260918052727",
+       "source": "EX13-061_P1.png@20260918052727"
       },
       {
        "key": "EX13-061_P2",
-       "thumb": {
-        "file": "images/EX13-061_P2.webp",
-        "v": "20260918052727",
-        "source": "EX13-061_P2.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-061_P2.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-061_P2.png@20260918052727"
-       }
+       "file": "images/EX13-061_P2.webp",
+       "v": "20260918052727",
+       "source": "EX13-061_P2.png@20260918052727"
       }
      ]
     },
@@ -4024,42 +3114,21 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-062",
-       "thumb": {
-        "file": "images/EX13-062.webp",
-        "v": "20260918052727",
-        "source": "EX13-062.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-062.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-062.png@20260918052727"
-       }
+       "file": "images/EX13-062.webp",
+       "v": "20260918052727",
+       "source": "EX13-062.png@20260918052727"
       },
       {
        "key": "EX13-062_P1",
-       "thumb": {
-        "file": "images/EX13-062_P1.webp",
-        "v": "20260918052727",
-        "source": "EX13-062_P1.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-062_P1.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-062_P1.png@20260918052727"
-       }
+       "file": "images/EX13-062_P1.webp",
+       "v": "20260918052727",
+       "source": "EX13-062_P1.png@20260918052727"
       },
       {
        "key": "EX13-062_P2",
-       "thumb": {
-        "file": "images/EX13-062_P2.webp",
-        "v": "20260918052727",
-        "source": "EX13-062_P2.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-062_P2.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-062_P2.png@20260918052727"
-       }
+       "file": "images/EX13-062_P2.webp",
+       "v": "20260918052727",
+       "source": "EX13-062_P2.png@20260918052727"
       }
      ]
     },
@@ -4097,29 +3166,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-063",
-       "thumb": {
-        "file": "images/EX13-063.webp",
-        "v": "20260918052727",
-        "source": "EX13-063.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-063.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-063.png@20260918052727"
-       }
+       "file": "images/EX13-063.webp",
+       "v": "20260918052727",
+       "source": "EX13-063.png@20260918052727"
       },
       {
        "key": "EX13-063_P1",
-       "thumb": {
-        "file": "images/EX13-063_P1.webp",
-        "v": "20260918052727",
-        "source": "EX13-063_P1.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-063_P1.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-063_P1.png@20260918052727"
-       }
+       "file": "images/EX13-063_P1.webp",
+       "v": "20260918052727",
+       "source": "EX13-063_P1.png@20260918052727"
       }
      ]
     },
@@ -4160,42 +3215,21 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-064",
-       "thumb": {
-        "file": "images/EX13-064.webp",
-        "v": "20260918052727",
-        "source": "EX13-064.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-064.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-064.png@20260918052727"
-       }
+       "file": "images/EX13-064.webp",
+       "v": "20260918052727",
+       "source": "EX13-064.png@20260918052727"
       },
       {
        "key": "EX13-064_P1",
-       "thumb": {
-        "file": "images/EX13-064_P1.webp",
-        "v": "20260918052727",
-        "source": "EX13-064_P1.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-064_P1.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-064_P1.png@20260918052727"
-       }
+       "file": "images/EX13-064_P1.webp",
+       "v": "20260918052727",
+       "source": "EX13-064_P1.png@20260918052727"
       },
       {
        "key": "EX13-064_P2",
-       "thumb": {
-        "file": "images/EX13-064_P2.webp",
-        "v": "20260918052727",
-        "source": "EX13-064_P2.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-064_P2.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-064_P2.png@20260918052727"
-       }
+       "file": "images/EX13-064_P2.webp",
+       "v": "20260918052727",
+       "source": "EX13-064_P2.png@20260918052727"
       }
      ]
     },
@@ -4237,16 +3271,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-065",
-       "thumb": {
-        "file": "images/EX13-065.webp",
-        "v": "20260918052727",
-        "source": "EX13-065.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-065.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-065.png@20260918052727"
-       }
+       "file": "images/EX13-065.webp",
+       "v": "20260918052727",
+       "source": "EX13-065.png@20260918052727"
       }
      ]
     },
@@ -4292,29 +3319,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-066",
-       "thumb": {
-        "file": "images/EX13-066.webp",
-        "v": "20260918052727",
-        "source": "EX13-066.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-066.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-066.png@20260918052727"
-       }
+       "file": "images/EX13-066.webp",
+       "v": "20260918052727",
+       "source": "EX13-066.png@20260918052727"
       },
       {
        "key": "EX13-066_P1",
-       "thumb": {
-        "file": "images/EX13-066_P1.webp",
-        "v": "20260918052608",
-        "source": "EX13-066_P1.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-066_P1.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-066_P1.png@20260918052608"
-       }
+       "file": "images/EX13-066_P1.webp",
+       "v": "20260918052608",
+       "source": "EX13-066_P1.png@20260918052608"
       }
      ]
     },
@@ -4352,29 +3365,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-067",
-       "thumb": {
-        "file": "images/EX13-067.webp",
-        "v": "20260918052727",
-        "source": "EX13-067.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-067.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-067.png@20260918052727"
-       }
+       "file": "images/EX13-067.webp",
+       "v": "20260918052727",
+       "source": "EX13-067.png@20260918052727"
       },
       {
        "key": "EX13-067_P1",
-       "thumb": {
-        "file": "images/EX13-067_P1.webp",
-        "v": "20260918052727",
-        "source": "EX13-067_P1.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-067_P1.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-067_P1.png@20260918052727"
-       }
+       "file": "images/EX13-067_P1.webp",
+       "v": "20260918052727",
+       "source": "EX13-067_P1.png@20260918052727"
       }
      ]
     },
@@ -4409,29 +3408,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-068",
-       "thumb": {
-        "file": "images/EX13-068.webp",
-        "v": "20260918052727",
-        "source": "EX13-068.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-068.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-068.png@20260918052727"
-       }
+       "file": "images/EX13-068.webp",
+       "v": "20260918052727",
+       "source": "EX13-068.png@20260918052727"
       },
       {
        "key": "EX13-068_P1",
-       "thumb": {
-        "file": "images/EX13-068_P1.webp",
-        "v": "20260918052608",
-        "source": "EX13-068_P1.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-068_P1.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-068_P1.png@20260918052608"
-       }
+       "file": "images/EX13-068_P1.webp",
+       "v": "20260918052608",
+       "source": "EX13-068_P1.png@20260918052608"
       }
      ]
     },
@@ -4468,29 +3453,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-069",
-       "thumb": {
-        "file": "images/EX13-069.webp",
-        "v": "20260918052727",
-        "source": "EX13-069.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-069.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-069.png@20260918052727"
-       }
+       "file": "images/EX13-069.webp",
+       "v": "20260918052727",
+       "source": "EX13-069.png@20260918052727"
       },
       {
        "key": "EX13-069_P1",
-       "thumb": {
-        "file": "images/EX13-069_P1.webp",
-        "v": "20260918052608",
-        "source": "EX13-069_P1.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-069_P1.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-069_P1.png@20260918052608"
-       }
+       "file": "images/EX13-069_P1.webp",
+       "v": "20260918052608",
+       "source": "EX13-069_P1.png@20260918052608"
       }
      ]
     },
@@ -4526,29 +3497,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-070",
-       "thumb": {
-        "file": "images/EX13-070.webp",
-        "v": "20260918052727",
-        "source": "EX13-070.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-070.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-070.png@20260918052727"
-       }
+       "file": "images/EX13-070.webp",
+       "v": "20260918052727",
+       "source": "EX13-070.png@20260918052727"
       },
       {
        "key": "EX13-070_P1",
-       "thumb": {
-        "file": "images/EX13-070_P1.webp",
-        "v": "20260918052608",
-        "source": "EX13-070_P1.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-070_P1.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-070_P1.png@20260918052608"
-       }
+       "file": "images/EX13-070_P1.webp",
+       "v": "20260918052608",
+       "source": "EX13-070_P1.png@20260918052608"
       }
      ]
     },
@@ -4585,29 +3542,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-071",
-       "thumb": {
-        "file": "images/EX13-071.webp",
-        "v": "20260918052608",
-        "source": "EX13-071.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-071.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-071.png@20260918052608"
-       }
+       "file": "images/EX13-071.webp",
+       "v": "20260918052608",
+       "source": "EX13-071.png@20260918052608"
       },
       {
        "key": "EX13-071_P1",
-       "thumb": {
-        "file": "images/EX13-071_P1.webp",
-        "v": "20260918052608",
-        "source": "EX13-071_P1.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-071_P1.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-071_P1.png@20260918052608"
-       }
+       "file": "images/EX13-071_P1.webp",
+       "v": "20260918052608",
+       "source": "EX13-071_P1.png@20260918052608"
       }
      ]
     },
@@ -4644,29 +3587,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-072",
-       "thumb": {
-        "file": "images/EX13-072.webp",
-        "v": "20260918052727",
-        "source": "EX13-072.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-072.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-072.png@20260918052727"
-       }
+       "file": "images/EX13-072.webp",
+       "v": "20260918052727",
+       "source": "EX13-072.png@20260918052727"
       },
       {
        "key": "EX13-072_P1",
-       "thumb": {
-        "file": "images/EX13-072_P1.webp",
-        "v": "20260918052727",
-        "source": "EX13-072_P1.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-072_P1.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-072_P1.png@20260918052727"
-       }
+       "file": "images/EX13-072_P1.webp",
+       "v": "20260918052727",
+       "source": "EX13-072_P1.png@20260918052727"
       }
      ]
     },
@@ -4704,16 +3633,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-073",
-       "thumb": {
-        "file": "images/EX13-073.webp",
-        "v": "20260918052727",
-        "source": "EX13-073.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-073.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-073.png@20260918052727"
-       }
+       "file": "images/EX13-073.webp",
+       "v": "20260918052727",
+       "source": "EX13-073.png@20260918052727"
       }
      ]
     },
@@ -4751,29 +3673,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-074",
-       "thumb": {
-        "file": "images/EX13-074.webp",
-        "v": "20260918052727",
-        "source": "EX13-074.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-074.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-074.png@20260918052727"
-       }
+       "file": "images/EX13-074.webp",
+       "v": "20260918052727",
+       "source": "EX13-074.png@20260918052727"
       },
       {
        "key": "EX13-074_P1",
-       "thumb": {
-        "file": "images/EX13-074_P1.webp",
-        "v": "20260918052727",
-        "source": "EX13-074_P1.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-074_P1.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-074_P1.png@20260918052727"
-       }
+       "file": "images/EX13-074_P1.webp",
+       "v": "20260918052727",
+       "source": "EX13-074_P1.png@20260918052727"
       }
      ]
     },
@@ -4808,29 +3716,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-075",
-       "thumb": {
-        "file": "images/EX13-075.webp",
-        "v": "20260918052727",
-        "source": "EX13-075.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-075.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-075.png@20260918052727"
-       }
+       "file": "images/EX13-075.webp",
+       "v": "20260918052727",
+       "source": "EX13-075.png@20260918052727"
       },
       {
        "key": "EX13-075_P1",
-       "thumb": {
-        "file": "images/EX13-075_P1.webp",
-        "v": "20260918052727",
-        "source": "EX13-075_P1.png@20260918052727"
-       },
-       "full": {
-        "file": "images/EX13-075_P1.full.webp",
-        "v": "20260918052727",
-        "source": "EX13-075_P1.png@20260918052727"
-       }
+       "file": "images/EX13-075_P1.webp",
+       "v": "20260918052727",
+       "source": "EX13-075_P1.png@20260918052727"
       }
      ]
     },
@@ -4878,42 +3772,21 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-076",
-       "thumb": {
-        "file": "images/EX13-076.webp",
-        "v": "20260918052832",
-        "source": "EX13-076.png@20260918052832"
-       },
-       "full": {
-        "file": "images/EX13-076.full.webp",
-        "v": "20260918052832",
-        "source": "EX13-076.png@20260918052832"
-       }
+       "file": "images/EX13-076.webp",
+       "v": "20260918052832",
+       "source": "EX13-076.png@20260918052832"
       },
       {
        "key": "EX13-076_P1",
-       "thumb": {
-        "file": "images/EX13-076_P1.webp",
-        "v": "20260918052826",
-        "source": "EX13-076_P1.png@20260918052826"
-       },
-       "full": {
-        "file": "images/EX13-076_P1.full.webp",
-        "v": "20260918052826",
-        "source": "EX13-076_P1.png@20260918052826"
-       }
+       "file": "images/EX13-076_P1.webp",
+       "v": "20260918052826",
+       "source": "EX13-076_P1.png@20260918052826"
       },
       {
        "key": "EX13-076_P2",
-       "thumb": {
-        "file": "images/EX13-076_P2.webp",
-        "v": "20260918052826",
-        "source": "EX13-076_P2.png@20260918052826"
-       },
-       "full": {
-        "file": "images/EX13-076_P2.full.webp",
-        "v": "20260918052826",
-        "source": "EX13-076_P2.png@20260918052826"
-       }
+       "file": "images/EX13-076_P2.webp",
+       "v": "20260918052826",
+       "source": "EX13-076_P2.png@20260918052826"
       }
      ]
     },
@@ -4956,42 +3829,21 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX13-077",
-       "thumb": {
-        "file": "images/EX13-077.webp",
-        "v": "20260918052833",
-        "source": "EX13-077.png@20260918052833"
-       },
-       "full": {
-        "file": "images/EX13-077.full.webp",
-        "v": "20260918052833",
-        "source": "EX13-077.png@20260918052833"
-       }
+       "file": "images/EX13-077.webp",
+       "v": "20260918052833",
+       "source": "EX13-077.png@20260918052833"
       },
       {
        "key": "EX13-077_P1",
-       "thumb": {
-        "file": "images/EX13-077_P1.webp",
-        "v": "20260918052833",
-        "source": "EX13-077_P1.png@20260918052833"
-       },
-       "full": {
-        "file": "images/EX13-077_P1.full.webp",
-        "v": "20260918052833",
-        "source": "EX13-077_P1.png@20260918052833"
-       }
+       "file": "images/EX13-077_P1.webp",
+       "v": "20260918052833",
+       "source": "EX13-077_P1.png@20260918052833"
       },
       {
        "key": "EX13-077_P2",
-       "thumb": {
-        "file": "images/EX13-077_P2.webp",
-        "v": "20260918052608",
-        "source": "EX13-077_P2.png@20260918052608"
-       },
-       "full": {
-        "file": "images/EX13-077_P2.full.webp",
-        "v": "20260918052608",
-        "source": "EX13-077_P2.png@20260918052608"
-       }
+       "file": "images/EX13-077_P2.webp",
+       "v": "20260918052608",
+       "source": "EX13-077_P2.png@20260918052608"
       }
      ]
     }
@@ -5049,29 +3901,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "ST25-01",
-       "thumb": {
-        "file": "images/ST25-01.webp",
-        "v": "20261120081649",
-        "source": "ST25-01.png@20261120081649"
-       },
-       "full": {
-        "file": "images/ST25-01.full.webp",
-        "v": "20261120081649",
-        "source": "ST25-01.png@20261120081649"
-       }
+       "file": "images/ST25-01.webp",
+       "v": "20261120081649",
+       "source": "ST25-01.png@20261120081649"
       },
       {
        "key": "ST25-01_P1",
-       "thumb": {
-        "file": "images/ST25-01_P1.webp",
-        "v": "20261127171546",
-        "source": "ST25-01_P1.png@20261127171546"
-       },
-       "full": {
-        "file": "images/ST25-01_P1.full.webp",
-        "v": "20261127171546",
-        "source": "ST25-01_P1.png@20261127171546"
-       }
+       "file": "images/ST25-01_P1.webp",
+       "v": "20261127171546",
+       "source": "ST25-01_P1.png@20261127171546"
       }
      ]
     },
@@ -5114,29 +3952,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "ST25-02",
-       "thumb": {
-        "file": "images/ST25-02.webp",
-        "v": "20261120081906",
-        "source": "ST25-02.png@20261120081906"
-       },
-       "full": {
-        "file": "images/ST25-02.full.webp",
-        "v": "20261120081906",
-        "source": "ST25-02.png@20261120081906"
-       }
+       "file": "images/ST25-02.webp",
+       "v": "20261120081906",
+       "source": "ST25-02.png@20261120081906"
       },
       {
        "key": "ST25-02_P1",
-       "thumb": {
-        "file": "images/ST25-02_P1.webp",
-        "v": "20261127171546",
-        "source": "ST25-02_P1.png@20261127171546"
-       },
-       "full": {
-        "file": "images/ST25-02_P1.full.webp",
-        "v": "20261127171546",
-        "source": "ST25-02_P1.png@20261127171546"
-       }
+       "file": "images/ST25-02_P1.webp",
+       "v": "20261127171546",
+       "source": "ST25-02_P1.png@20261127171546"
       }
      ]
     },
@@ -5179,29 +4003,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "ST25-03",
-       "thumb": {
-        "file": "images/ST25-03.webp",
-        "v": "20261120081420",
-        "source": "ST25-03.png@20261120081420"
-       },
-       "full": {
-        "file": "images/ST25-03.full.webp",
-        "v": "20261120081420",
-        "source": "ST25-03.png@20261120081420"
-       }
+       "file": "images/ST25-03.webp",
+       "v": "20261120081420",
+       "source": "ST25-03.png@20261120081420"
       },
       {
        "key": "ST25-03_P1",
-       "thumb": {
-        "file": "images/ST25-03_P1.webp",
-        "v": "20261127171546",
-        "source": "ST25-03_P1.png@20261127171546"
-       },
-       "full": {
-        "file": "images/ST25-03_P1.full.webp",
-        "v": "20261127171546",
-        "source": "ST25-03_P1.png@20261127171546"
-       }
+       "file": "images/ST25-03_P1.webp",
+       "v": "20261127171546",
+       "source": "ST25-03_P1.png@20261127171546"
       }
      ]
     },
@@ -5244,29 +4054,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "ST25-04",
-       "thumb": {
-        "file": "images/ST25-04.webp",
-        "v": "20261120081421",
-        "source": "ST25-04.png@20261120081421"
-       },
-       "full": {
-        "file": "images/ST25-04.full.webp",
-        "v": "20261120081421",
-        "source": "ST25-04.png@20261120081421"
-       }
+       "file": "images/ST25-04.webp",
+       "v": "20261120081421",
+       "source": "ST25-04.png@20261120081421"
       },
       {
        "key": "ST25-04_P1",
-       "thumb": {
-        "file": "images/ST25-04_P1.webp",
-        "v": "20261127171546",
-        "source": "ST25-04_P1.png@20261127171546"
-       },
-       "full": {
-        "file": "images/ST25-04_P1.full.webp",
-        "v": "20261127171546",
-        "source": "ST25-04_P1.png@20261127171546"
-       }
+       "file": "images/ST25-04_P1.webp",
+       "v": "20261127171546",
+       "source": "ST25-04_P1.png@20261127171546"
       }
      ]
     },
@@ -5309,29 +4105,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "ST25-05",
-       "thumb": {
-        "file": "images/ST25-05.webp",
-        "v": "20261120081907",
-        "source": "ST25-05.png@20261120081907"
-       },
-       "full": {
-        "file": "images/ST25-05.full.webp",
-        "v": "20261120081907",
-        "source": "ST25-05.png@20261120081907"
-       }
+       "file": "images/ST25-05.webp",
+       "v": "20261120081907",
+       "source": "ST25-05.png@20261120081907"
       },
       {
        "key": "ST25-05_P1",
-       "thumb": {
-        "file": "images/ST25-05_P1.webp",
-        "v": "20261127171546",
-        "source": "ST25-05_P1.png@20261127171546"
-       },
-       "full": {
-        "file": "images/ST25-05_P1.full.webp",
-        "v": "20261127171546",
-        "source": "ST25-05_P1.png@20261127171546"
-       }
+       "file": "images/ST25-05_P1.webp",
+       "v": "20261127171546",
+       "source": "ST25-05_P1.png@20261127171546"
       }
      ]
     },
@@ -5368,29 +4150,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "ST25-06",
-       "thumb": {
-        "file": "images/ST25-06.webp",
-        "v": "20261120081906",
-        "source": "ST25-06.png@20261120081906"
-       },
-       "full": {
-        "file": "images/ST25-06.full.webp",
-        "v": "20261120081906",
-        "source": "ST25-06.png@20261120081906"
-       }
+       "file": "images/ST25-06.webp",
+       "v": "20261120081906",
+       "source": "ST25-06.png@20261120081906"
       },
       {
        "key": "ST25-06_P1",
-       "thumb": {
-        "file": "images/ST25-06_P1.webp",
-        "v": "20261127171546",
-        "source": "ST25-06_P1.png@20261127171546"
-       },
-       "full": {
-        "file": "images/ST25-06_P1.full.webp",
-        "v": "20261127171546",
-        "source": "ST25-06_P1.png@20261127171546"
-       }
+       "file": "images/ST25-06_P1.webp",
+       "v": "20261127171546",
+       "source": "ST25-06_P1.png@20261127171546"
       }
      ]
     }
@@ -5448,29 +4216,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "ST26-01",
-       "thumb": {
-        "file": "images/ST26-01.webp",
-        "v": "20261120081907",
-        "source": "ST26-01.png@20261120081907"
-       },
-       "full": {
-        "file": "images/ST26-01.full.webp",
-        "v": "20261120081907",
-        "source": "ST26-01.png@20261120081907"
-       }
+       "file": "images/ST26-01.webp",
+       "v": "20261120081907",
+       "source": "ST26-01.png@20261120081907"
       },
       {
        "key": "ST26-01_P1",
-       "thumb": {
-        "file": "images/ST26-01_P1.webp",
-        "v": "20261127171546",
-        "source": "ST26-01_P1.png@20261127171546"
-       },
-       "full": {
-        "file": "images/ST26-01_P1.full.webp",
-        "v": "20261127171546",
-        "source": "ST26-01_P1.png@20261127171546"
-       }
+       "file": "images/ST26-01_P1.webp",
+       "v": "20261127171546",
+       "source": "ST26-01_P1.png@20261127171546"
       }
      ]
     },
@@ -5513,29 +4267,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "ST26-02",
-       "thumb": {
-        "file": "images/ST26-02.webp",
-        "v": "20261120081908",
-        "source": "ST26-02.png@20261120081908"
-       },
-       "full": {
-        "file": "images/ST26-02.full.webp",
-        "v": "20261120081908",
-        "source": "ST26-02.png@20261120081908"
-       }
+       "file": "images/ST26-02.webp",
+       "v": "20261120081908",
+       "source": "ST26-02.png@20261120081908"
       },
       {
        "key": "ST26-02_P1",
-       "thumb": {
-        "file": "images/ST26-02_P1.webp",
-        "v": "20261127171547",
-        "source": "ST26-02_P1.png@20261127171547"
-       },
-       "full": {
-        "file": "images/ST26-02_P1.full.webp",
-        "v": "20261127171547",
-        "source": "ST26-02_P1.png@20261127171547"
-       }
+       "file": "images/ST26-02_P1.webp",
+       "v": "20261127171547",
+       "source": "ST26-02_P1.png@20261127171547"
       }
      ]
     },
@@ -5578,29 +4318,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "ST26-03",
-       "thumb": {
-        "file": "images/ST26-03.webp",
-        "v": "20261120081435",
-        "source": "ST26-03.png@20261120081435"
-       },
-       "full": {
-        "file": "images/ST26-03.full.webp",
-        "v": "20261120081435",
-        "source": "ST26-03.png@20261120081435"
-       }
+       "file": "images/ST26-03.webp",
+       "v": "20261120081435",
+       "source": "ST26-03.png@20261120081435"
       },
       {
        "key": "ST26-03_P1",
-       "thumb": {
-        "file": "images/ST26-03_P1.webp",
-        "v": "20261127171547",
-        "source": "ST26-03_P1.png@20261127171547"
-       },
-       "full": {
-        "file": "images/ST26-03_P1.full.webp",
-        "v": "20261127171547",
-        "source": "ST26-03_P1.png@20261127171547"
-       }
+       "file": "images/ST26-03_P1.webp",
+       "v": "20261127171547",
+       "source": "ST26-03_P1.png@20261127171547"
       }
      ]
     },
@@ -5643,29 +4369,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "ST26-04",
-       "thumb": {
-        "file": "images/ST26-04.webp",
-        "v": "20261120081438",
-        "source": "ST26-04.png@20261120081438"
-       },
-       "full": {
-        "file": "images/ST26-04.full.webp",
-        "v": "20261120081438",
-        "source": "ST26-04.png@20261120081438"
-       }
+       "file": "images/ST26-04.webp",
+       "v": "20261120081438",
+       "source": "ST26-04.png@20261120081438"
       },
       {
        "key": "ST26-04_P1",
-       "thumb": {
-        "file": "images/ST26-04_P1.webp",
-        "v": "20261127171546",
-        "source": "ST26-04_P1.png@20261127171546"
-       },
-       "full": {
-        "file": "images/ST26-04_P1.full.webp",
-        "v": "20261127171546",
-        "source": "ST26-04_P1.png@20261127171546"
-       }
+       "file": "images/ST26-04_P1.webp",
+       "v": "20261127171546",
+       "source": "ST26-04_P1.png@20261127171546"
       }
      ]
     },
@@ -5704,29 +4416,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "ST26-05",
-       "thumb": {
-        "file": "images/ST26-05.webp",
-        "v": "20261120081736",
-        "source": "ST26-05.png@20261120081736"
-       },
-       "full": {
-        "file": "images/ST26-05.full.webp",
-        "v": "20261120081736",
-        "source": "ST26-05.png@20261120081736"
-       }
+       "file": "images/ST26-05.webp",
+       "v": "20261120081736",
+       "source": "ST26-05.png@20261120081736"
       },
       {
        "key": "ST26-05_P1",
-       "thumb": {
-        "file": "images/ST26-05_P1.webp",
-        "v": "20261127171547",
-        "source": "ST26-05_P1.png@20261127171547"
-       },
-       "full": {
-        "file": "images/ST26-05_P1.full.webp",
-        "v": "20261127171547",
-        "source": "ST26-05_P1.png@20261127171547"
-       }
+       "file": "images/ST26-05_P1.webp",
+       "v": "20261127171547",
+       "source": "ST26-05_P1.png@20261127171547"
       }
      ]
     },
@@ -5763,29 +4461,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "ST26-06",
-       "thumb": {
-        "file": "images/ST26-06.webp",
-        "v": "20261120081908",
-        "source": "ST26-06.png@20261120081908"
-       },
-       "full": {
-        "file": "images/ST26-06.full.webp",
-        "v": "20261120081908",
-        "source": "ST26-06.png@20261120081908"
-       }
+       "file": "images/ST26-06.webp",
+       "v": "20261120081908",
+       "source": "ST26-06.png@20261120081908"
       },
       {
        "key": "ST26-06_P1",
-       "thumb": {
-        "file": "images/ST26-06_P1.webp",
-        "v": "20261127171547",
-        "source": "ST26-06_P1.png@20261127171547"
-       },
-       "full": {
-        "file": "images/ST26-06_P1.full.webp",
-        "v": "20261127171547",
-        "source": "ST26-06_P1.png@20261127171547"
-       }
+       "file": "images/ST26-06_P1.webp",
+       "v": "20261127171547",
+       "source": "ST26-06_P1.png@20261127171547"
       }
      ]
     }
@@ -5849,16 +4533,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-001",
-       "thumb": {
-        "file": "images/BT27-001.webp",
-        "v": "20261120081016",
-        "source": "BT27-001.png@20261120081016"
-       },
-       "full": {
-        "file": "images/BT27-001.full.webp",
-        "v": "20261120081016",
-        "source": "BT27-001.png@20261120081016"
-       }
+       "file": "images/BT27-001.webp",
+       "v": "20261120081016",
+       "source": "BT27-001.png@20261120081016"
       }
      ]
     },
@@ -5893,16 +4570,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-002",
-       "thumb": {
-        "file": "images/BT27-002.webp",
-        "v": "20261120081017",
-        "source": "BT27-002.png@20261120081017"
-       },
-       "full": {
-        "file": "images/BT27-002.full.webp",
-        "v": "20261120081017",
-        "source": "BT27-002.png@20261120081017"
-       }
+       "file": "images/BT27-002.webp",
+       "v": "20261120081017",
+       "source": "BT27-002.png@20261120081017"
       }
      ]
     },
@@ -5937,16 +4607,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-003",
-       "thumb": {
-        "file": "images/BT27-003.webp",
-        "v": "20261120081903",
-        "source": "BT27-003.png@20261120081903"
-       },
-       "full": {
-        "file": "images/BT27-003.full.webp",
-        "v": "20261120081903",
-        "source": "BT27-003.png@20261120081903"
-       }
+       "file": "images/BT27-003.webp",
+       "v": "20261120081903",
+       "source": "BT27-003.png@20261120081903"
       }
      ]
     },
@@ -5981,16 +4644,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-004",
-       "thumb": {
-        "file": "images/BT27-004.webp",
-        "v": "20261120081904",
-        "source": "BT27-004.png@20261120081904"
-       },
-       "full": {
-        "file": "images/BT27-004.full.webp",
-        "v": "20261120081904",
-        "source": "BT27-004.png@20261120081904"
-       }
+       "file": "images/BT27-004.webp",
+       "v": "20261120081904",
+       "source": "BT27-004.png@20261120081904"
       }
      ]
     },
@@ -6024,16 +4680,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-005",
-       "thumb": {
-        "file": "images/BT27-005.webp",
-        "v": "20261120081905",
-        "source": "BT27-005.png@20261120081905"
-       },
-       "full": {
-        "file": "images/BT27-005.full.webp",
-        "v": "20261120081905",
-        "source": "BT27-005.png@20261120081905"
-       }
+       "file": "images/BT27-005.webp",
+       "v": "20261120081905",
+       "source": "BT27-005.png@20261120081905"
       }
      ]
     },
@@ -6076,16 +4725,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-006",
-       "thumb": {
-        "file": "images/BT27-006.webp",
-        "v": "20261120081635",
-        "source": "BT27-006.png@20261120081635"
-       },
-       "full": {
-        "file": "images/BT27-006.full.webp",
-        "v": "20261120081635",
-        "source": "BT27-006.png@20261120081635"
-       }
+       "file": "images/BT27-006.webp",
+       "v": "20261120081635",
+       "source": "BT27-006.png@20261120081635"
       }
      ]
     },
@@ -6131,16 +4773,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-007",
-       "thumb": {
-        "file": "images/BT27-007.webp",
-        "v": "20261120081905",
-        "source": "BT27-007.png@20261120081905"
-       },
-       "full": {
-        "file": "images/BT27-007.full.webp",
-        "v": "20261120081905",
-        "source": "BT27-007.png@20261120081905"
-       }
+       "file": "images/BT27-007.webp",
+       "v": "20261120081905",
+       "source": "BT27-007.png@20261120081905"
       }
      ]
     },
@@ -6185,29 +4820,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-008",
-       "thumb": {
-        "file": "images/BT27-008.webp",
-        "v": "20261120081905",
-        "source": "BT27-008.png@20261120081905"
-       },
-       "full": {
-        "file": "images/BT27-008.full.webp",
-        "v": "20261120081905",
-        "source": "BT27-008.png@20261120081905"
-       }
+       "file": "images/BT27-008.webp",
+       "v": "20261120081905",
+       "source": "BT27-008.png@20261120081905"
       },
       {
        "key": "BT27-008_P1",
-       "thumb": {
-        "file": "images/BT27-008_P1.webp",
-        "v": "20261120081639",
-        "source": "BT27-008_P1.png@20261120081639"
-       },
-       "full": {
-        "file": "images/BT27-008_P1.full.webp",
-        "v": "20261120081639",
-        "source": "BT27-008_P1.png@20261120081639"
-       }
+       "file": "images/BT27-008_P1.webp",
+       "v": "20261120081639",
+       "source": "BT27-008_P1.png@20261120081639"
       }
      ]
     },
@@ -6252,16 +4873,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-009",
-       "thumb": {
-        "file": "images/BT27-009.webp",
-        "v": "20261120081050",
-        "source": "BT27-009.png@20261120081050"
-       },
-       "full": {
-        "file": "images/BT27-009.full.webp",
-        "v": "20261120081050",
-        "source": "BT27-009.png@20261120081050"
-       }
+       "file": "images/BT27-009.webp",
+       "v": "20261120081050",
+       "source": "BT27-009.png@20261120081050"
       }
      ]
     },
@@ -6299,16 +4913,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-010",
-       "thumb": {
-        "file": "images/BT27-010.webp",
-        "v": "20261120081053",
-        "source": "BT27-010.png@20261120081053"
-       },
-       "full": {
-        "file": "images/BT27-010.full.webp",
-        "v": "20261120081053",
-        "source": "BT27-010.png@20261120081053"
-       }
+       "file": "images/BT27-010.webp",
+       "v": "20261120081053",
+       "source": "BT27-010.png@20261120081053"
       }
      ]
     },
@@ -6351,16 +4958,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-011",
-       "thumb": {
-        "file": "images/BT27-011.webp",
-        "v": "20261120081448",
-        "source": "BT27-011.png@20261120081448"
-       },
-       "full": {
-        "file": "images/BT27-011.full.webp",
-        "v": "20261120081448",
-        "source": "BT27-011.png@20261120081448"
-       }
+       "file": "images/BT27-011.webp",
+       "v": "20261120081448",
+       "source": "BT27-011.png@20261120081448"
       }
      ]
     },
@@ -6399,16 +4999,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-012",
-       "thumb": {
-        "file": "images/BT27-012.webp",
-        "v": "20261120081056",
-        "source": "BT27-012.png@20261120081056"
-       },
-       "full": {
-        "file": "images/BT27-012.full.webp",
-        "v": "20261120081056",
-        "source": "BT27-012.png@20261120081056"
-       }
+       "file": "images/BT27-012.webp",
+       "v": "20261120081056",
+       "source": "BT27-012.png@20261120081056"
       }
      ]
     },
@@ -6453,16 +5046,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-013",
-       "thumb": {
-        "file": "images/BT27-013.webp",
-        "v": "20261120081058",
-        "source": "BT27-013.png@20261120081058"
-       },
-       "full": {
-        "file": "images/BT27-013.full.webp",
-        "v": "20261120081058",
-        "source": "BT27-013.png@20261120081058"
-       }
+       "file": "images/BT27-013.webp",
+       "v": "20261120081058",
+       "source": "BT27-013.png@20261120081058"
       }
      ]
     },
@@ -6505,16 +5091,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-014",
-       "thumb": {
-        "file": "images/BT27-014.webp",
-        "v": "20261120081636",
-        "source": "BT27-014.png@20261120081636"
-       },
-       "full": {
-        "file": "images/BT27-014.full.webp",
-        "v": "20261120081636",
-        "source": "BT27-014.png@20261120081636"
-       }
+       "file": "images/BT27-014.webp",
+       "v": "20261120081636",
+       "source": "BT27-014.png@20261120081636"
       }
      ]
     },
@@ -6563,29 +5142,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-015",
-       "thumb": {
-        "file": "images/BT27-015.webp",
-        "v": "20261120081643",
-        "source": "BT27-015.png@20261120081643"
-       },
-       "full": {
-        "file": "images/BT27-015.full.webp",
-        "v": "20261120081643",
-        "source": "BT27-015.png@20261120081643"
-       }
+       "file": "images/BT27-015.webp",
+       "v": "20261120081643",
+       "source": "BT27-015.png@20261120081643"
       },
       {
        "key": "BT27-015_P1",
-       "thumb": {
-        "file": "images/BT27-015_P1.webp",
-        "v": "20261120081110",
-        "source": "BT27-015_P1.png@20261120081110"
-       },
-       "full": {
-        "file": "images/BT27-015_P1.full.webp",
-        "v": "20261120081110",
-        "source": "BT27-015_P1.png@20261120081110"
-       }
+       "file": "images/BT27-015_P1.webp",
+       "v": "20261120081110",
+       "source": "BT27-015_P1.png@20261120081110"
       }
      ]
     },
@@ -6630,42 +5195,21 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-016",
-       "thumb": {
-        "file": "images/BT27-016.webp",
-        "v": "20261120081442",
-        "source": "BT27-016.png@20261120081442"
-       },
-       "full": {
-        "file": "images/BT27-016.full.webp",
-        "v": "20261120081442",
-        "source": "BT27-016.png@20261120081442"
-       }
+       "file": "images/BT27-016.webp",
+       "v": "20261120081442",
+       "source": "BT27-016.png@20261120081442"
       },
       {
        "key": "BT27-016_P1",
-       "thumb": {
-        "file": "images/BT27-016_P1.webp",
-        "v": "20261120081114",
-        "source": "BT27-016_P1.png@20261120081114"
-       },
-       "full": {
-        "file": "images/BT27-016_P1.full.webp",
-        "v": "20261120081114",
-        "source": "BT27-016_P1.png@20261120081114"
-       }
+       "file": "images/BT27-016_P1.webp",
+       "v": "20261120081114",
+       "source": "BT27-016_P1.png@20261120081114"
       },
       {
        "key": "BT27-016_P2",
-       "thumb": {
-        "file": "images/BT27-016_P2.webp",
-        "v": "20261120081117",
-        "source": "BT27-016_P2.png@20261120081117"
-       },
-       "full": {
-        "file": "images/BT27-016_P2.full.webp",
-        "v": "20261120081117",
-        "source": "BT27-016_P2.png@20261120081117"
-       }
+       "file": "images/BT27-016_P2.webp",
+       "v": "20261120081117",
+       "source": "BT27-016_P2.png@20261120081117"
       }
      ]
     },
@@ -6706,16 +5250,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-017",
-       "thumb": {
-        "file": "images/BT27-017.webp",
-        "v": "20261120081118",
-        "source": "BT27-017.png@20261120081118"
-       },
-       "full": {
-        "file": "images/BT27-017.full.webp",
-        "v": "20261120081118",
-        "source": "BT27-017.png@20261120081118"
-       }
+       "file": "images/BT27-017.webp",
+       "v": "20261120081118",
+       "source": "BT27-017.png@20261120081118"
       }
      ]
     },
@@ -6758,29 +5295,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-018",
-       "thumb": {
-        "file": "images/BT27-018.webp",
-        "v": "20261120081636",
-        "source": "BT27-018.png@20261120081636"
-       },
-       "full": {
-        "file": "images/BT27-018.full.webp",
-        "v": "20261120081636",
-        "source": "BT27-018.png@20261120081636"
-       }
+       "file": "images/BT27-018.webp",
+       "v": "20261120081636",
+       "source": "BT27-018.png@20261120081636"
       },
       {
        "key": "BT27-018_P1",
-       "thumb": {
-        "file": "images/BT27-018_P1.webp",
-        "v": "20261120081738",
-        "source": "BT27-018_P1.png@20261120081738"
-       },
-       "full": {
-        "file": "images/BT27-018_P1.full.webp",
-        "v": "20261120081738",
-        "source": "BT27-018_P1.png@20261120081738"
-       }
+       "file": "images/BT27-018_P1.webp",
+       "v": "20261120081738",
+       "source": "BT27-018_P1.png@20261120081738"
       }
      ]
     },
@@ -6823,16 +5346,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-019",
-       "thumb": {
-        "file": "images/BT27-019.webp",
-        "v": "20261120081119",
-        "source": "BT27-019.png@20261120081119"
-       },
-       "full": {
-        "file": "images/BT27-019.full.webp",
-        "v": "20261120081119",
-        "source": "BT27-019.png@20261120081119"
-       }
+       "file": "images/BT27-019.webp",
+       "v": "20261120081119",
+       "source": "BT27-019.png@20261120081119"
       }
      ]
     },
@@ -6879,16 +5395,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-020",
-       "thumb": {
-        "file": "images/BT27-020.webp",
-        "v": "20261120081121",
-        "source": "BT27-020.png@20261120081121"
-       },
-       "full": {
-        "file": "images/BT27-020.full.webp",
-        "v": "20261120081121",
-        "source": "BT27-020.png@20261120081121"
-       }
+       "file": "images/BT27-020.webp",
+       "v": "20261120081121",
+       "source": "BT27-020.png@20261120081121"
       }
      ]
     },
@@ -6933,16 +5442,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-021",
-       "thumb": {
-        "file": "images/BT27-021.webp",
-        "v": "20261120081122",
-        "source": "BT27-021.png@20261120081122"
-       },
-       "full": {
-        "file": "images/BT27-021.full.webp",
-        "v": "20261120081122",
-        "source": "BT27-021.png@20261120081122"
-       }
+       "file": "images/BT27-021.webp",
+       "v": "20261120081122",
+       "source": "BT27-021.png@20261120081122"
       }
      ]
     },
@@ -6985,16 +5487,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-022",
-       "thumb": {
-        "file": "images/BT27-022.webp",
-        "v": "20261120081640",
-        "source": "BT27-022.png@20261120081640"
-       },
-       "full": {
-        "file": "images/BT27-022.full.webp",
-        "v": "20261120081640",
-        "source": "BT27-022.png@20261120081640"
-       }
+       "file": "images/BT27-022.webp",
+       "v": "20261120081640",
+       "source": "BT27-022.png@20261120081640"
       }
      ]
     },
@@ -7038,16 +5533,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-023",
-       "thumb": {
-        "file": "images/BT27-023.webp",
-        "v": "20261120081124",
-        "source": "BT27-023.png@20261120081124"
-       },
-       "full": {
-        "file": "images/BT27-023.full.webp",
-        "v": "20261120081124",
-        "source": "BT27-023.png@20261120081124"
-       }
+       "file": "images/BT27-023.webp",
+       "v": "20261120081124",
+       "source": "BT27-023.png@20261120081124"
       }
      ]
     },
@@ -7090,16 +5578,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-024",
-       "thumb": {
-        "file": "images/BT27-024.webp",
-        "v": "20261120081125",
-        "source": "BT27-024.png@20261120081125"
-       },
-       "full": {
-        "file": "images/BT27-024.full.webp",
-        "v": "20261120081125",
-        "source": "BT27-024.png@20261120081125"
-       }
+       "file": "images/BT27-024.webp",
+       "v": "20261120081125",
+       "source": "BT27-024.png@20261120081125"
       }
      ]
     },
@@ -7146,16 +5627,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-025",
-       "thumb": {
-        "file": "images/BT27-025.webp",
-        "v": "20261120081125",
-        "source": "BT27-025.png@20261120081125"
-       },
-       "full": {
-        "file": "images/BT27-025.full.webp",
-        "v": "20261120081125",
-        "source": "BT27-025.png@20261120081125"
-       }
+       "file": "images/BT27-025.webp",
+       "v": "20261120081125",
+       "source": "BT27-025.png@20261120081125"
       }
      ]
     },
@@ -7196,16 +5670,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-026",
-       "thumb": {
-        "file": "images/BT27-026.webp",
-        "v": "20261120081126",
-        "source": "BT27-026.png@20261120081126"
-       },
-       "full": {
-        "file": "images/BT27-026.full.webp",
-        "v": "20261120081126",
-        "source": "BT27-026.png@20261120081126"
-       }
+       "file": "images/BT27-026.webp",
+       "v": "20261120081126",
+       "source": "BT27-026.png@20261120081126"
       }
      ]
     },
@@ -7248,16 +5715,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-027",
-       "thumb": {
-        "file": "images/BT27-027.webp",
-        "v": "20261120081640",
-        "source": "BT27-027.png@20261120081640"
-       },
-       "full": {
-        "file": "images/BT27-027.full.webp",
-        "v": "20261120081640",
-        "source": "BT27-027.png@20261120081640"
-       }
+       "file": "images/BT27-027.webp",
+       "v": "20261120081640",
+       "source": "BT27-027.png@20261120081640"
       }
      ]
     },
@@ -7304,16 +5764,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-028",
-       "thumb": {
-        "file": "images/BT27-028.webp",
-        "v": "20261120081127",
-        "source": "BT27-028.png@20261120081127"
-       },
-       "full": {
-        "file": "images/BT27-028.full.webp",
-        "v": "20261120081127",
-        "source": "BT27-028.png@20261120081127"
-       }
+       "file": "images/BT27-028.webp",
+       "v": "20261120081127",
+       "source": "BT27-028.png@20261120081127"
       }
      ]
     },
@@ -7356,16 +5809,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-029",
-       "thumb": {
-        "file": "images/BT27-029.webp",
-        "v": "20261120081641",
-        "source": "BT27-029.png@20261120081641"
-       },
-       "full": {
-        "file": "images/BT27-029.full.webp",
-        "v": "20261120081641",
-        "source": "BT27-029.png@20261120081641"
-       }
+       "file": "images/BT27-029.webp",
+       "v": "20261120081641",
+       "source": "BT27-029.png@20261120081641"
       }
      ]
     },
@@ -7408,16 +5854,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-030",
-       "thumb": {
-        "file": "images/BT27-030.webp",
-        "v": "20261120081129",
-        "source": "BT27-030.png@20261120081129"
-       },
-       "full": {
-        "file": "images/BT27-030.full.webp",
-        "v": "20261120081129",
-        "source": "BT27-030.png@20261120081129"
-       }
+       "file": "images/BT27-030.webp",
+       "v": "20261120081129",
+       "source": "BT27-030.png@20261120081129"
       }
      ]
     },
@@ -7460,16 +5899,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-031",
-       "thumb": {
-        "file": "images/BT27-031.webp",
-        "v": "20261120081130",
-        "source": "BT27-031.png@20261120081130"
-       },
-       "full": {
-        "file": "images/BT27-031.full.webp",
-        "v": "20261120081130",
-        "source": "BT27-031.png@20261120081130"
-       }
+       "file": "images/BT27-031.webp",
+       "v": "20261120081130",
+       "source": "BT27-031.png@20261120081130"
       }
      ]
     },
@@ -7513,29 +5945,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-032",
-       "thumb": {
-        "file": "images/BT27-032.webp",
-        "v": "20261120081645",
-        "source": "BT27-032.png@20261120081645"
-       },
-       "full": {
-        "file": "images/BT27-032.full.webp",
-        "v": "20261120081645",
-        "source": "BT27-032.png@20261120081645"
-       }
+       "file": "images/BT27-032.webp",
+       "v": "20261120081645",
+       "source": "BT27-032.png@20261120081645"
       },
       {
        "key": "BT27-032_P1",
-       "thumb": {
-        "file": "images/BT27-032_P1.webp",
-        "v": "20261120081641",
-        "source": "BT27-032_P1.png@20261120081641"
-       },
-       "full": {
-        "file": "images/BT27-032_P1.full.webp",
-        "v": "20261120081641",
-        "source": "BT27-032_P1.png@20261120081641"
-       }
+       "file": "images/BT27-032_P1.webp",
+       "v": "20261120081641",
+       "source": "BT27-032_P1.png@20261120081641"
       }
      ]
     },
@@ -7574,29 +5992,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-033",
-       "thumb": {
-        "file": "images/BT27-033.webp",
-        "v": "20261120081909",
-        "source": "BT27-033.png@20261120081909"
-       },
-       "full": {
-        "file": "images/BT27-033.full.webp",
-        "v": "20261120081909",
-        "source": "BT27-033.png@20261120081909"
-       }
+       "file": "images/BT27-033.webp",
+       "v": "20261120081909",
+       "source": "BT27-033.png@20261120081909"
       },
       {
        "key": "BT27-033_P1",
-       "thumb": {
-        "file": "images/BT27-033_P1.webp",
-        "v": "20261120081738",
-        "source": "BT27-033_P1.png@20261120081738"
-       },
-       "full": {
-        "file": "images/BT27-033_P1.full.webp",
-        "v": "20261120081738",
-        "source": "BT27-033_P1.png@20261120081738"
-       }
+       "file": "images/BT27-033_P1.webp",
+       "v": "20261120081738",
+       "source": "BT27-033_P1.png@20261120081738"
       }
      ]
     },
@@ -7642,29 +6046,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-034",
-       "thumb": {
-        "file": "images/BT27-034.webp",
-        "v": "20261120081442",
-        "source": "BT27-034.png@20261120081442"
-       },
-       "full": {
-        "file": "images/BT27-034.full.webp",
-        "v": "20261120081442",
-        "source": "BT27-034.png@20261120081442"
-       }
+       "file": "images/BT27-034.webp",
+       "v": "20261120081442",
+       "source": "BT27-034.png@20261120081442"
       },
       {
        "key": "BT27-034_P1",
-       "thumb": {
-        "file": "images/BT27-034_P1.webp",
-        "v": "20261120081131",
-        "source": "BT27-034_P1.png@20261120081131"
-       },
-       "full": {
-        "file": "images/BT27-034_P1.full.webp",
-        "v": "20261120081131",
-        "source": "BT27-034_P1.png@20261120081131"
-       }
+       "file": "images/BT27-034_P1.webp",
+       "v": "20261120081131",
+       "source": "BT27-034_P1.png@20261120081131"
       }
      ]
     },
@@ -7708,42 +6098,21 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-035",
-       "thumb": {
-        "file": "images/BT27-035.webp",
-        "v": "20261120081643",
-        "source": "BT27-035.png@20261120081643"
-       },
-       "full": {
-        "file": "images/BT27-035.full.webp",
-        "v": "20261120081643",
-        "source": "BT27-035.png@20261120081643"
-       }
+       "file": "images/BT27-035.webp",
+       "v": "20261120081643",
+       "source": "BT27-035.png@20261120081643"
       },
       {
        "key": "BT27-035_P1",
-       "thumb": {
-        "file": "images/BT27-035_P1.webp",
-        "v": "20261120081449",
-        "source": "BT27-035_P1.png@20261120081449"
-       },
-       "full": {
-        "file": "images/BT27-035_P1.full.webp",
-        "v": "20261120081449",
-        "source": "BT27-035_P1.png@20261120081449"
-       }
+       "file": "images/BT27-035_P1.webp",
+       "v": "20261120081449",
+       "source": "BT27-035_P1.png@20261120081449"
       },
       {
        "key": "BT27-035_P2",
-       "thumb": {
-        "file": "images/BT27-035_P2.webp",
-        "v": "20261120081132",
-        "source": "BT27-035_P2.png@20261120081132"
-       },
-       "full": {
-        "file": "images/BT27-035_P2.full.webp",
-        "v": "20261120081132",
-        "source": "BT27-035_P2.png@20261120081132"
-       }
+       "file": "images/BT27-035_P2.webp",
+       "v": "20261120081132",
+       "source": "BT27-035_P2.png@20261120081132"
       }
      ]
     },
@@ -7787,16 +6156,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-036",
-       "thumb": {
-        "file": "images/BT27-036.webp",
-        "v": "20261120081133",
-        "source": "BT27-036.png@20261120081133"
-       },
-       "full": {
-        "file": "images/BT27-036.full.webp",
-        "v": "20261120081133",
-        "source": "BT27-036.png@20261120081133"
-       }
+       "file": "images/BT27-036.webp",
+       "v": "20261120081133",
+       "source": "BT27-036.png@20261120081133"
       }
      ]
     },
@@ -7841,16 +6203,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-037",
-       "thumb": {
-        "file": "images/BT27-037.webp",
-        "v": "20261120081135",
-        "source": "BT27-037.png@20261120081135"
-       },
-       "full": {
-        "file": "images/BT27-037.full.webp",
-        "v": "20261120081135",
-        "source": "BT27-037.png@20261120081135"
-       }
+       "file": "images/BT27-037.webp",
+       "v": "20261120081135",
+       "source": "BT27-037.png@20261120081135"
       }
      ]
     },
@@ -7891,16 +6246,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-038",
-       "thumb": {
-        "file": "images/BT27-038.webp",
-        "v": "20261120081138",
-        "source": "BT27-038.png@20261120081138"
-       },
-       "full": {
-        "file": "images/BT27-038.full.webp",
-        "v": "20261120081138",
-        "source": "BT27-038.png@20261120081138"
-       }
+       "file": "images/BT27-038.webp",
+       "v": "20261120081138",
+       "source": "BT27-038.png@20261120081138"
       }
      ]
     },
@@ -7944,16 +6292,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-039",
-       "thumb": {
-        "file": "images/BT27-039.webp",
-        "v": "20261120081142",
-        "source": "BT27-039.png@20261120081142"
-       },
-       "full": {
-        "file": "images/BT27-039.full.webp",
-        "v": "20261120081142",
-        "source": "BT27-039.png@20261120081142"
-       }
+       "file": "images/BT27-039.webp",
+       "v": "20261120081142",
+       "source": "BT27-039.png@20261120081142"
       }
      ]
     },
@@ -8000,16 +6341,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-040",
-       "thumb": {
-        "file": "images/BT27-040.webp",
-        "v": "20261120081143",
-        "source": "BT27-040.png@20261120081143"
-       },
-       "full": {
-        "file": "images/BT27-040.full.webp",
-        "v": "20261120081143",
-        "source": "BT27-040.png@20261120081143"
-       }
+       "file": "images/BT27-040.webp",
+       "v": "20261120081143",
+       "source": "BT27-040.png@20261120081143"
       }
      ]
     },
@@ -8053,16 +6387,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-041",
-       "thumb": {
-        "file": "images/BT27-041.webp",
-        "v": "20261120081145",
-        "source": "BT27-041.png@20261120081145"
-       },
-       "full": {
-        "file": "images/BT27-041.full.webp",
-        "v": "20261120081145",
-        "source": "BT27-041.png@20261120081145"
-       }
+       "file": "images/BT27-041.webp",
+       "v": "20261120081145",
+       "source": "BT27-041.png@20261120081145"
       }
      ]
     },
@@ -8106,16 +6433,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-042",
-       "thumb": {
-        "file": "images/BT27-042.webp",
-        "v": "20261120081148",
-        "source": "BT27-042.png@20261120081148"
-       },
-       "full": {
-        "file": "images/BT27-042.full.webp",
-        "v": "20261120081148",
-        "source": "BT27-042.png@20261120081148"
-       }
+       "file": "images/BT27-042.webp",
+       "v": "20261120081148",
+       "source": "BT27-042.png@20261120081148"
       }
      ]
     },
@@ -8159,29 +6479,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-043",
-       "thumb": {
-        "file": "images/BT27-043.webp",
-        "v": "20261120081441",
-        "source": "BT27-043.png@20261120081441"
-       },
-       "full": {
-        "file": "images/BT27-043.full.webp",
-        "v": "20261120081441",
-        "source": "BT27-043.png@20261120081441"
-       }
+       "file": "images/BT27-043.webp",
+       "v": "20261120081441",
+       "source": "BT27-043.png@20261120081441"
       },
       {
        "key": "BT27-043_P1",
-       "thumb": {
-        "file": "images/BT27-043_P1.webp",
-        "v": "20261120081150",
-        "source": "BT27-043_P1.png@20261120081150"
-       },
-       "full": {
-        "file": "images/BT27-043_P1.full.webp",
-        "v": "20261120081150",
-        "source": "BT27-043_P1.png@20261120081150"
-       }
+       "file": "images/BT27-043_P1.webp",
+       "v": "20261120081150",
+       "source": "BT27-043_P1.png@20261120081150"
       }
      ]
     },
@@ -8225,29 +6531,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-044",
-       "thumb": {
-        "file": "images/BT27-044.webp",
-        "v": "20261120081150",
-        "source": "BT27-044.png@20261120081150"
-       },
-       "full": {
-        "file": "images/BT27-044.full.webp",
-        "v": "20261120081150",
-        "source": "BT27-044.png@20261120081150"
-       }
+       "file": "images/BT27-044.webp",
+       "v": "20261120081150",
+       "source": "BT27-044.png@20261120081150"
       },
       {
        "key": "BT27-044_P1",
-       "thumb": {
-        "file": "images/BT27-044_P1.webp",
-        "v": "20261120081150",
-        "source": "BT27-044_P1.png@20261120081150"
-       },
-       "full": {
-        "file": "images/BT27-044_P1.full.webp",
-        "v": "20261120081150",
-        "source": "BT27-044_P1.png@20261120081150"
-       }
+       "file": "images/BT27-044_P1.webp",
+       "v": "20261120081150",
+       "source": "BT27-044_P1.png@20261120081150"
       }
      ]
     },
@@ -8295,16 +6587,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-045",
-       "thumb": {
-        "file": "images/BT27-045.webp",
-        "v": "20261120081151",
-        "source": "BT27-045.png@20261120081151"
-       },
-       "full": {
-        "file": "images/BT27-045.full.webp",
-        "v": "20261120081151",
-        "source": "BT27-045.png@20261120081151"
-       }
+       "file": "images/BT27-045.webp",
+       "v": "20261120081151",
+       "source": "BT27-045.png@20261120081151"
       }
      ]
     },
@@ -8348,16 +6633,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-046",
-       "thumb": {
-        "file": "images/BT27-046.webp",
-        "v": "20261120081152",
-        "source": "BT27-046.png@20261120081152"
-       },
-       "full": {
-        "file": "images/BT27-046.full.webp",
-        "v": "20261120081152",
-        "source": "BT27-046.png@20261120081152"
-       }
+       "file": "images/BT27-046.webp",
+       "v": "20261120081152",
+       "source": "BT27-046.png@20261120081152"
       }
      ]
     },
@@ -8401,16 +6679,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-047",
-       "thumb": {
-        "file": "images/BT27-047.webp",
-        "v": "20261120081154",
-        "source": "BT27-047.png@20261120081154"
-       },
-       "full": {
-        "file": "images/BT27-047.full.webp",
-        "v": "20261120081154",
-        "source": "BT27-047.png@20261120081154"
-       }
+       "file": "images/BT27-047.webp",
+       "v": "20261120081154",
+       "source": "BT27-047.png@20261120081154"
       }
      ]
     },
@@ -8455,16 +6726,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-048",
-       "thumb": {
-        "file": "images/BT27-048.webp",
-        "v": "20261120081155",
-        "source": "BT27-048.png@20261120081155"
-       },
-       "full": {
-        "file": "images/BT27-048.full.webp",
-        "v": "20261120081155",
-        "source": "BT27-048.png@20261120081155"
-       }
+       "file": "images/BT27-048.webp",
+       "v": "20261120081155",
+       "source": "BT27-048.png@20261120081155"
       }
      ]
     },
@@ -8512,16 +6776,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-049",
-       "thumb": {
-        "file": "images/BT27-049.webp",
-        "v": "20261120081155",
-        "source": "BT27-049.png@20261120081155"
-       },
-       "full": {
-        "file": "images/BT27-049.full.webp",
-        "v": "20261120081155",
-        "source": "BT27-049.png@20261120081155"
-       }
+       "file": "images/BT27-049.webp",
+       "v": "20261120081155",
+       "source": "BT27-049.png@20261120081155"
       }
      ]
     },
@@ -8565,16 +6822,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-050",
-       "thumb": {
-        "file": "images/BT27-050.webp",
-        "v": "20261120081645",
-        "source": "BT27-050.png@20261120081645"
-       },
-       "full": {
-        "file": "images/BT27-050.full.webp",
-        "v": "20261120081645",
-        "source": "BT27-050.png@20261120081645"
-       }
+       "file": "images/BT27-050.webp",
+       "v": "20261120081645",
+       "source": "BT27-050.png@20261120081645"
       }
      ]
     },
@@ -8622,16 +6872,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-051",
-       "thumb": {
-        "file": "images/BT27-051.webp",
-        "v": "20261120081156",
-        "source": "BT27-051.png@20261120081156"
-       },
-       "full": {
-        "file": "images/BT27-051.full.webp",
-        "v": "20261120081156",
-        "source": "BT27-051.png@20261120081156"
-       }
+       "file": "images/BT27-051.webp",
+       "v": "20261120081156",
+       "source": "BT27-051.png@20261120081156"
       }
      ]
     },
@@ -8676,42 +6919,21 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-052",
-       "thumb": {
-        "file": "images/BT27-052.webp",
-        "v": "20261120081445",
-        "source": "BT27-052.png@20261120081445"
-       },
-       "full": {
-        "file": "images/BT27-052.full.webp",
-        "v": "20261120081445",
-        "source": "BT27-052.png@20261120081445"
-       }
+       "file": "images/BT27-052.webp",
+       "v": "20261120081445",
+       "source": "BT27-052.png@20261120081445"
       },
       {
        "key": "BT27-052_P1",
-       "thumb": {
-        "file": "images/BT27-052_P1.webp",
-        "v": "20261120081156",
-        "source": "BT27-052_P1.png@20261120081156"
-       },
-       "full": {
-        "file": "images/BT27-052_P1.full.webp",
-        "v": "20261120081156",
-        "source": "BT27-052_P1.png@20261120081156"
-       }
+       "file": "images/BT27-052_P1.webp",
+       "v": "20261120081156",
+       "source": "BT27-052_P1.png@20261120081156"
       },
       {
        "key": "BT27-052_P2",
-       "thumb": {
-        "file": "images/BT27-052_P2.webp",
-        "v": "20261120081157",
-        "source": "BT27-052_P2.png@20261120081157"
-       },
-       "full": {
-        "file": "images/BT27-052_P2.full.webp",
-        "v": "20261120081157",
-        "source": "BT27-052_P2.png@20261120081157"
-       }
+       "file": "images/BT27-052_P2.webp",
+       "v": "20261120081157",
+       "source": "BT27-052_P2.png@20261120081157"
       }
      ]
     },
@@ -8752,29 +6974,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-053",
-       "thumb": {
-        "file": "images/BT27-053.webp",
-        "v": "20261120081449",
-        "source": "BT27-053.png@20261120081449"
-       },
-       "full": {
-        "file": "images/BT27-053.full.webp",
-        "v": "20261120081449",
-        "source": "BT27-053.png@20261120081449"
-       }
+       "file": "images/BT27-053.webp",
+       "v": "20261120081449",
+       "source": "BT27-053.png@20261120081449"
       },
       {
        "key": "BT27-053_P1",
-       "thumb": {
-        "file": "images/BT27-053_P1.webp",
-        "v": "20261120081157",
-        "source": "BT27-053_P1.png@20261120081157"
-       },
-       "full": {
-        "file": "images/BT27-053_P1.full.webp",
-        "v": "20261120081157",
-        "source": "BT27-053_P1.png@20261120081157"
-       }
+       "file": "images/BT27-053_P1.webp",
+       "v": "20261120081157",
+       "source": "BT27-053_P1.png@20261120081157"
       }
      ]
     },
@@ -8814,16 +7022,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-054",
-       "thumb": {
-        "file": "images/BT27-054.webp",
-        "v": "20261120081158",
-        "source": "BT27-054.png@20261120081158"
-       },
-       "full": {
-        "file": "images/BT27-054.full.webp",
-        "v": "20261120081158",
-        "source": "BT27-054.png@20261120081158"
-       }
+       "file": "images/BT27-054.webp",
+       "v": "20261120081158",
+       "source": "BT27-054.png@20261120081158"
       }
      ]
     },
@@ -8864,16 +7065,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-055",
-       "thumb": {
-        "file": "images/BT27-055.webp",
-        "v": "20261120081159",
-        "source": "BT27-055.png@20261120081159"
-       },
-       "full": {
-        "file": "images/BT27-055.full.webp",
-        "v": "20261120081159",
-        "source": "BT27-055.png@20261120081159"
-       }
+       "file": "images/BT27-055.webp",
+       "v": "20261120081159",
+       "source": "BT27-055.png@20261120081159"
       }
      ]
     },
@@ -8917,29 +7111,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-056",
-       "thumb": {
-        "file": "images/BT27-056.webp",
-        "v": "20261120081200",
-        "source": "BT27-056.png@20261120081200"
-       },
-       "full": {
-        "file": "images/BT27-056.full.webp",
-        "v": "20261120081200",
-        "source": "BT27-056.png@20261120081200"
-       }
+       "file": "images/BT27-056.webp",
+       "v": "20261120081200",
+       "source": "BT27-056.png@20261120081200"
       },
       {
        "key": "BT27-056_P1",
-       "thumb": {
-        "file": "images/BT27-056_P1.webp",
-        "v": "20261120081200",
-        "source": "BT27-056_P1.png@20261120081200"
-       },
-       "full": {
-        "file": "images/BT27-056_P1.full.webp",
-        "v": "20261120081200",
-        "source": "BT27-056_P1.png@20261120081200"
-       }
+       "file": "images/BT27-056_P1.webp",
+       "v": "20261120081200",
+       "source": "BT27-056_P1.png@20261120081200"
       }
      ]
     },
@@ -8983,16 +7163,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-057",
-       "thumb": {
-        "file": "images/BT27-057.webp",
-        "v": "20261120081201",
-        "source": "BT27-057.png@20261120081201"
-       },
-       "full": {
-        "file": "images/BT27-057.full.webp",
-        "v": "20261120081201",
-        "source": "BT27-057.png@20261120081201"
-       }
+       "file": "images/BT27-057.webp",
+       "v": "20261120081201",
+       "source": "BT27-057.png@20261120081201"
       }
      ]
     },
@@ -9036,16 +7209,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-058",
-       "thumb": {
-        "file": "images/BT27-058.webp",
-        "v": "20261120081905",
-        "source": "BT27-058.png@20261120081905"
-       },
-       "full": {
-        "file": "images/BT27-058.full.webp",
-        "v": "20261120081905",
-        "source": "BT27-058.png@20261120081905"
-       }
+       "file": "images/BT27-058.webp",
+       "v": "20261120081905",
+       "source": "BT27-058.png@20261120081905"
       }
      ]
     },
@@ -9083,16 +7249,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-059",
-       "thumb": {
-        "file": "images/BT27-059.webp",
-        "v": "20261120081905",
-        "source": "BT27-059.png@20261120081905"
-       },
-       "full": {
-        "file": "images/BT27-059.full.webp",
-        "v": "20261120081905",
-        "source": "BT27-059.png@20261120081905"
-       }
+       "file": "images/BT27-059.webp",
+       "v": "20261120081905",
+       "source": "BT27-059.png@20261120081905"
       }
      ]
     },
@@ -9139,16 +7298,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-060",
-       "thumb": {
-        "file": "images/BT27-060.webp",
-        "v": "20261120081905",
-        "source": "BT27-060.png@20261120081905"
-       },
-       "full": {
-        "file": "images/BT27-060.full.webp",
-        "v": "20261120081905",
-        "source": "BT27-060.png@20261120081905"
-       }
+       "file": "images/BT27-060.webp",
+       "v": "20261120081905",
+       "source": "BT27-060.png@20261120081905"
       }
      ]
     },
@@ -9192,16 +7344,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-061",
-       "thumb": {
-        "file": "images/BT27-061.webp",
-        "v": "20261120081905",
-        "source": "BT27-061.png@20261120081905"
-       },
-       "full": {
-        "file": "images/BT27-061.full.webp",
-        "v": "20261120081905",
-        "source": "BT27-061.png@20261120081905"
-       }
+       "file": "images/BT27-061.webp",
+       "v": "20261120081905",
+       "source": "BT27-061.png@20261120081905"
       }
      ]
     },
@@ -9239,16 +7384,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-062",
-       "thumb": {
-        "file": "images/BT27-062.webp",
-        "v": "20261120081906",
-        "source": "BT27-062.png@20261120081906"
-       },
-       "full": {
-        "file": "images/BT27-062.full.webp",
-        "v": "20261120081906",
-        "source": "BT27-062.png@20261120081906"
-       }
+       "file": "images/BT27-062.webp",
+       "v": "20261120081906",
+       "source": "BT27-062.png@20261120081906"
       }
      ]
     },
@@ -9286,16 +7424,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-063",
-       "thumb": {
-        "file": "images/BT27-063.webp",
-        "v": "20261120081906",
-        "source": "BT27-063.png@20261120081906"
-       },
-       "full": {
-        "file": "images/BT27-063.full.webp",
-        "v": "20261120081906",
-        "source": "BT27-063.png@20261120081906"
-       }
+       "file": "images/BT27-063.webp",
+       "v": "20261120081906",
+       "source": "BT27-063.png@20261120081906"
       }
      ]
     },
@@ -9339,16 +7470,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-064",
-       "thumb": {
-        "file": "images/BT27-064.webp",
-        "v": "20261120081210",
-        "source": "BT27-064.png@20261120081210"
-       },
-       "full": {
-        "file": "images/BT27-064.full.webp",
-        "v": "20261120081210",
-        "source": "BT27-064.png@20261120081210"
-       }
+       "file": "images/BT27-064.webp",
+       "v": "20261120081210",
+       "source": "BT27-064.png@20261120081210"
       }
      ]
     },
@@ -9392,16 +7516,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-065",
-       "thumb": {
-        "file": "images/BT27-065.webp",
-        "v": "20261120081906",
-        "source": "BT27-065.png@20261120081906"
-       },
-       "full": {
-        "file": "images/BT27-065.full.webp",
-        "v": "20261120081906",
-        "source": "BT27-065.png@20261120081906"
-       }
+       "file": "images/BT27-065.webp",
+       "v": "20261120081906",
+       "source": "BT27-065.png@20261120081906"
       }
      ]
     },
@@ -9445,16 +7562,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-066",
-       "thumb": {
-        "file": "images/BT27-066.webp",
-        "v": "20261120081906",
-        "source": "BT27-066.png@20261120081906"
-       },
-       "full": {
-        "file": "images/BT27-066.full.webp",
-        "v": "20261120081906",
-        "source": "BT27-066.png@20261120081906"
-       }
+       "file": "images/BT27-066.webp",
+       "v": "20261120081906",
+       "source": "BT27-066.png@20261120081906"
       }
      ]
     },
@@ -9499,29 +7609,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-067",
-       "thumb": {
-        "file": "images/BT27-067.webp",
-        "v": "20261120081445",
-        "source": "BT27-067.png@20261120081445"
-       },
-       "full": {
-        "file": "images/BT27-067.full.webp",
-        "v": "20261120081445",
-        "source": "BT27-067.png@20261120081445"
-       }
+       "file": "images/BT27-067.webp",
+       "v": "20261120081445",
+       "source": "BT27-067.png@20261120081445"
       },
       {
        "key": "BT27-067_P1",
-       "thumb": {
-        "file": "images/BT27-067_P1.webp",
-        "v": "20261120081218",
-        "source": "BT27-067_P1.png@20261120081218"
-       },
-       "full": {
-        "file": "images/BT27-067_P1.full.webp",
-        "v": "20261120081218",
-        "source": "BT27-067_P1.png@20261120081218"
-       }
+       "file": "images/BT27-067_P1.webp",
+       "v": "20261120081218",
+       "source": "BT27-067_P1.png@20261120081218"
       }
      ]
     },
@@ -9566,29 +7662,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-068",
-       "thumb": {
-        "file": "images/BT27-068.webp",
-        "v": "20261120081442",
-        "source": "BT27-068.png@20261120081442"
-       },
-       "full": {
-        "file": "images/BT27-068.full.webp",
-        "v": "20261120081442",
-        "source": "BT27-068.png@20261120081442"
-       }
+       "file": "images/BT27-068.webp",
+       "v": "20261120081442",
+       "source": "BT27-068.png@20261120081442"
       },
       {
        "key": "BT27-068_P1",
-       "thumb": {
-        "file": "images/BT27-068_P1.webp",
-        "v": "20261120081219",
-        "source": "BT27-068_P1.png@20261120081219"
-       },
-       "full": {
-        "file": "images/BT27-068_P1.full.webp",
-        "v": "20261120081219",
-        "source": "BT27-068_P1.png@20261120081219"
-       }
+       "file": "images/BT27-068_P1.webp",
+       "v": "20261120081219",
+       "source": "BT27-068_P1.png@20261120081219"
       }
      ]
     },
@@ -9632,16 +7714,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-069",
-       "thumb": {
-        "file": "images/BT27-069.webp",
-        "v": "20261120081226",
-        "source": "BT27-069.png@20261120081226"
-       },
-       "full": {
-        "file": "images/BT27-069.full.webp",
-        "v": "20261120081226",
-        "source": "BT27-069.png@20261120081226"
-       }
+       "file": "images/BT27-069.webp",
+       "v": "20261120081226",
+       "source": "BT27-069.png@20261120081226"
       }
      ]
     },
@@ -9685,29 +7760,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-070",
-       "thumb": {
-        "file": "images/BT27-070.webp",
-        "v": "20261120081440",
-        "source": "BT27-070.png@20261120081440"
-       },
-       "full": {
-        "file": "images/BT27-070.full.webp",
-        "v": "20261120081440",
-        "source": "BT27-070.png@20261120081440"
-       }
+       "file": "images/BT27-070.webp",
+       "v": "20261120081440",
+       "source": "BT27-070.png@20261120081440"
       },
       {
        "key": "BT27-070_P1",
-       "thumb": {
-        "file": "images/BT27-070_P1.webp",
-        "v": "20261120081220",
-        "source": "BT27-070_P1.png@20261120081220"
-       },
-       "full": {
-        "file": "images/BT27-070_P1.full.webp",
-        "v": "20261120081220",
-        "source": "BT27-070_P1.png@20261120081220"
-       }
+       "file": "images/BT27-070_P1.webp",
+       "v": "20261120081220",
+       "source": "BT27-070_P1.png@20261120081220"
       }
      ]
     },
@@ -9748,16 +7809,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-071",
-       "thumb": {
-        "file": "images/BT27-071.webp",
-        "v": "20261120081235",
-        "source": "BT27-071.png@20261120081235"
-       },
-       "full": {
-        "file": "images/BT27-071.full.webp",
-        "v": "20261120081235",
-        "source": "BT27-071.png@20261120081235"
-       }
+       "file": "images/BT27-071.webp",
+       "v": "20261120081235",
+       "source": "BT27-071.png@20261120081235"
       }
      ]
     },
@@ -9796,16 +7850,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-072",
-       "thumb": {
-        "file": "images/BT27-072.webp",
-        "v": "20261120081241",
-        "source": "BT27-072.png@20261120081241"
-       },
-       "full": {
-        "file": "images/BT27-072.full.webp",
-        "v": "20261120081241",
-        "source": "BT27-072.png@20261120081241"
-       }
+       "file": "images/BT27-072.webp",
+       "v": "20261120081241",
+       "source": "BT27-072.png@20261120081241"
       }
      ]
     },
@@ -9849,29 +7896,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-073",
-       "thumb": {
-        "file": "images/BT27-073.webp",
-        "v": "20261120081247",
-        "source": "BT27-073.png@20261120081247"
-       },
-       "full": {
-        "file": "images/BT27-073.full.webp",
-        "v": "20261120081247",
-        "source": "BT27-073.png@20261120081247"
-       }
+       "file": "images/BT27-073.webp",
+       "v": "20261120081247",
+       "source": "BT27-073.png@20261120081247"
       },
       {
        "key": "BT27-073_P1",
-       "thumb": {
-        "file": "images/BT27-073_P1.webp",
-        "v": "20261120081257",
-        "source": "BT27-073_P1.png@20261120081257"
-       },
-       "full": {
-        "file": "images/BT27-073_P1.full.webp",
-        "v": "20261120081257",
-        "source": "BT27-073_P1.png@20261120081257"
-       }
+       "file": "images/BT27-073_P1.webp",
+       "v": "20261120081257",
+       "source": "BT27-073_P1.png@20261120081257"
       }
      ]
     },
@@ -9914,16 +7947,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-074",
-       "thumb": {
-        "file": "images/BT27-074.webp",
-        "v": "20261120081301",
-        "source": "BT27-074.png@20261120081301"
-       },
-       "full": {
-        "file": "images/BT27-074.full.webp",
-        "v": "20261120081301",
-        "source": "BT27-074.png@20261120081301"
-       }
+       "file": "images/BT27-074.webp",
+       "v": "20261120081301",
+       "source": "BT27-074.png@20261120081301"
       }
      ]
     },
@@ -9956,16 +7982,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-075",
-       "thumb": {
-        "file": "images/BT27-075.webp",
-        "v": "20261120081248",
-        "source": "BT27-075.png@20261120081248"
-       },
-       "full": {
-        "file": "images/BT27-075.full.webp",
-        "v": "20261120081248",
-        "source": "BT27-075.png@20261120081248"
-       }
+       "file": "images/BT27-075.webp",
+       "v": "20261120081248",
+       "source": "BT27-075.png@20261120081248"
       }
      ]
     },
@@ -9998,16 +8017,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-076",
-       "thumb": {
-        "file": "images/BT27-076.webp",
-        "v": "20261120081250",
-        "source": "BT27-076.png@20261120081250"
-       },
-       "full": {
-        "file": "images/BT27-076.full.webp",
-        "v": "20261120081250",
-        "source": "BT27-076.png@20261120081250"
-       }
+       "file": "images/BT27-076.webp",
+       "v": "20261120081250",
+       "source": "BT27-076.png@20261120081250"
       }
      ]
     },
@@ -10051,16 +8063,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-077",
-       "thumb": {
-        "file": "images/BT27-077.webp",
-        "v": "20261120081308",
-        "source": "BT27-077.png@20261120081308"
-       },
-       "full": {
-        "file": "images/BT27-077.full.webp",
-        "v": "20261120081308",
-        "source": "BT27-077.png@20261120081308"
-       }
+       "file": "images/BT27-077.webp",
+       "v": "20261120081308",
+       "source": "BT27-077.png@20261120081308"
       }
      ]
     },
@@ -10103,16 +8108,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-078",
-       "thumb": {
-        "file": "images/BT27-078.webp",
-        "v": "20261120081314",
-        "source": "BT27-078.png@20261120081314"
-       },
-       "full": {
-        "file": "images/BT27-078.full.webp",
-        "v": "20261120081314",
-        "source": "BT27-078.png@20261120081314"
-       }
+       "file": "images/BT27-078.webp",
+       "v": "20261120081314",
+       "source": "BT27-078.png@20261120081314"
       }
      ]
     },
@@ -10145,16 +8143,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-079",
-       "thumb": {
-        "file": "images/BT27-079.webp",
-        "v": "20261120081318",
-        "source": "BT27-079.png@20261120081318"
-       },
-       "full": {
-        "file": "images/BT27-079.full.webp",
-        "v": "20261120081318",
-        "source": "BT27-079.png@20261120081318"
-       }
+       "file": "images/BT27-079.webp",
+       "v": "20261120081318",
+       "source": "BT27-079.png@20261120081318"
       }
      ]
     },
@@ -10198,16 +8189,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-080",
-       "thumb": {
-        "file": "images/BT27-080.webp",
-        "v": "20261120081319",
-        "source": "BT27-080.png@20261120081319"
-       },
-       "full": {
-        "file": "images/BT27-080.full.webp",
-        "v": "20261120081319",
-        "source": "BT27-080.png@20261120081319"
-       }
+       "file": "images/BT27-080.webp",
+       "v": "20261120081319",
+       "source": "BT27-080.png@20261120081319"
       }
      ]
     },
@@ -10250,16 +8234,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-081",
-       "thumb": {
-        "file": "images/BT27-081.webp",
-        "v": "20261120081319",
-        "source": "BT27-081.png@20261120081319"
-       },
-       "full": {
-        "file": "images/BT27-081.full.webp",
-        "v": "20261120081319",
-        "source": "BT27-081.png@20261120081319"
-       }
+       "file": "images/BT27-081.webp",
+       "v": "20261120081319",
+       "source": "BT27-081.png@20261120081319"
       }
      ]
     },
@@ -10304,29 +8281,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-082",
-       "thumb": {
-        "file": "images/BT27-082.webp",
-        "v": "20261120081446",
-        "source": "BT27-082.png@20261120081446"
-       },
-       "full": {
-        "file": "images/BT27-082.full.webp",
-        "v": "20261120081446",
-        "source": "BT27-082.png@20261120081446"
-       }
+       "file": "images/BT27-082.webp",
+       "v": "20261120081446",
+       "source": "BT27-082.png@20261120081446"
       },
       {
        "key": "BT27-082_P1",
-       "thumb": {
-        "file": "images/BT27-082_P1.webp",
-        "v": "20261120081323",
-        "source": "BT27-082_P1.png@20261120081323"
-       },
-       "full": {
-        "file": "images/BT27-082_P1.full.webp",
-        "v": "20261120081323",
-        "source": "BT27-082_P1.png@20261120081323"
-       }
+       "file": "images/BT27-082_P1.webp",
+       "v": "20261120081323",
+       "source": "BT27-082_P1.png@20261120081323"
       }
      ]
     },
@@ -10374,29 +8337,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-083",
-       "thumb": {
-        "file": "images/BT27-083.webp",
-        "v": "20261120081327",
-        "source": "BT27-083.png@20261120081327"
-       },
-       "full": {
-        "file": "images/BT27-083.full.webp",
-        "v": "20261120081327",
-        "source": "BT27-083.png@20261120081327"
-       }
+       "file": "images/BT27-083.webp",
+       "v": "20261120081327",
+       "source": "BT27-083.png@20261120081327"
       },
       {
        "key": "BT27-083_P1",
-       "thumb": {
-        "file": "images/BT27-083_P1.webp",
-        "v": "20261120081643",
-        "source": "BT27-083_P1.png@20261120081643"
-       },
-       "full": {
-        "file": "images/BT27-083_P1.full.webp",
-        "v": "20261120081643",
-        "source": "BT27-083_P1.png@20261120081643"
-       }
+       "file": "images/BT27-083_P1.webp",
+       "v": "20261120081643",
+       "source": "BT27-083_P1.png@20261120081643"
       }
      ]
     },
@@ -10441,29 +8390,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-084",
-       "thumb": {
-        "file": "images/BT27-084.webp",
-        "v": "20261120081439",
-        "source": "BT27-084.png@20261120081439"
-       },
-       "full": {
-        "file": "images/BT27-084.full.webp",
-        "v": "20261120081439",
-        "source": "BT27-084.png@20261120081439"
-       }
+       "file": "images/BT27-084.webp",
+       "v": "20261120081439",
+       "source": "BT27-084.png@20261120081439"
       },
       {
        "key": "BT27-084_P1",
-       "thumb": {
-        "file": "images/BT27-084_P1.webp",
-        "v": "20261120081333",
-        "source": "BT27-084_P1.png@20261120081333"
-       },
-       "full": {
-        "file": "images/BT27-084_P1.full.webp",
-        "v": "20261120081333",
-        "source": "BT27-084_P1.png@20261120081333"
-       }
+       "file": "images/BT27-084_P1.webp",
+       "v": "20261120081333",
+       "source": "BT27-084_P1.png@20261120081333"
       }
      ]
     },
@@ -10507,42 +8442,21 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-085",
-       "thumb": {
-        "file": "images/BT27-085.webp",
-        "v": "20261120081624",
-        "source": "BT27-085.png@20261120081624"
-       },
-       "full": {
-        "file": "images/BT27-085.full.webp",
-        "v": "20261120081624",
-        "source": "BT27-085.png@20261120081624"
-       }
+       "file": "images/BT27-085.webp",
+       "v": "20261120081624",
+       "source": "BT27-085.png@20261120081624"
       },
       {
        "key": "BT27-085_P1",
-       "thumb": {
-        "file": "images/BT27-085_P1.webp",
-        "v": "20261120081340",
-        "source": "BT27-085_P1.png@20261120081340"
-       },
-       "full": {
-        "file": "images/BT27-085_P1.full.webp",
-        "v": "20261120081340",
-        "source": "BT27-085_P1.png@20261120081340"
-       }
+       "file": "images/BT27-085_P1.webp",
+       "v": "20261120081340",
+       "source": "BT27-085_P1.png@20261120081340"
       },
       {
        "key": "BT27-085_P2",
-       "thumb": {
-        "file": "images/BT27-085_P2.webp",
-        "v": "20261120081346",
-        "source": "BT27-085_P2.png@20261120081346"
-       },
-       "full": {
-        "file": "images/BT27-085_P2.full.webp",
-        "v": "20261120081346",
-        "source": "BT27-085_P2.png@20261120081346"
-       }
+       "file": "images/BT27-085_P2.webp",
+       "v": "20261120081346",
+       "source": "BT27-085_P2.png@20261120081346"
       }
      ]
     },
@@ -10579,29 +8493,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-086",
-       "thumb": {
-        "file": "images/BT27-086.webp",
-        "v": "20261120081637",
-        "source": "BT27-086.png@20261120081637"
-       },
-       "full": {
-        "file": "images/BT27-086.full.webp",
-        "v": "20261120081637",
-        "source": "BT27-086.png@20261120081637"
-       }
+       "file": "images/BT27-086.webp",
+       "v": "20261120081637",
+       "source": "BT27-086.png@20261120081637"
       },
       {
        "key": "BT27-086_P1",
-       "thumb": {
-        "file": "images/BT27-086_P1.webp",
-        "v": "20261120081644",
-        "source": "BT27-086_P1.png@20261120081644"
-       },
-       "full": {
-        "file": "images/BT27-086_P1.full.webp",
-        "v": "20261120081644",
-        "source": "BT27-086_P1.png@20261120081644"
-       }
+       "file": "images/BT27-086_P1.webp",
+       "v": "20261120081644",
+       "source": "BT27-086_P1.png@20261120081644"
       }
      ]
     },
@@ -10638,16 +8538,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-087",
-       "thumb": {
-        "file": "images/BT27-087.webp",
-        "v": "20261120081348",
-        "source": "BT27-087.png@20261120081348"
-       },
-       "full": {
-        "file": "images/BT27-087.full.webp",
-        "v": "20261120081348",
-        "source": "BT27-087.png@20261120081348"
-       }
+       "file": "images/BT27-087.webp",
+       "v": "20261120081348",
+       "source": "BT27-087.png@20261120081348"
       }
      ]
     },
@@ -10684,29 +8577,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-088",
-       "thumb": {
-        "file": "images/BT27-088.webp",
-        "v": "20261120081637",
-        "source": "BT27-088.png@20261120081637"
-       },
-       "full": {
-        "file": "images/BT27-088.full.webp",
-        "v": "20261120081637",
-        "source": "BT27-088.png@20261120081637"
-       }
+       "file": "images/BT27-088.webp",
+       "v": "20261120081637",
+       "source": "BT27-088.png@20261120081637"
       },
       {
        "key": "BT27-088_P1",
-       "thumb": {
-        "file": "images/BT27-088_P1.webp",
-        "v": "20261120081644",
-        "source": "BT27-088_P1.png@20261120081644"
-       },
-       "full": {
-        "file": "images/BT27-088_P1.full.webp",
-        "v": "20261120081644",
-        "source": "BT27-088_P1.png@20261120081644"
-       }
+       "file": "images/BT27-088_P1.webp",
+       "v": "20261120081644",
+       "source": "BT27-088_P1.png@20261120081644"
       }
      ]
     },
@@ -10743,16 +8622,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-089",
-       "thumb": {
-        "file": "images/BT27-089.webp",
-        "v": "20261120081446",
-        "source": "BT27-089.png@20261120081446"
-       },
-       "full": {
-        "file": "images/BT27-089.full.webp",
-        "v": "20261120081446",
-        "source": "BT27-089.png@20261120081446"
-       }
+       "file": "images/BT27-089.webp",
+       "v": "20261120081446",
+       "source": "BT27-089.png@20261120081446"
       }
      ]
     },
@@ -10790,16 +8662,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-090",
-       "thumb": {
-        "file": "images/BT27-090.webp",
-        "v": "20261120081631",
-        "source": "BT27-090.png@20261120081631"
-       },
-       "full": {
-        "file": "images/BT27-090.full.webp",
-        "v": "20261120081631",
-        "source": "BT27-090.png@20261120081631"
-       }
+       "file": "images/BT27-090.webp",
+       "v": "20261120081631",
+       "source": "BT27-090.png@20261120081631"
       }
      ]
     },
@@ -10837,16 +8702,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-091",
-       "thumb": {
-        "file": "images/BT27-091.webp",
-        "v": "20261120081447",
-        "source": "BT27-091.png@20261120081447"
-       },
-       "full": {
-        "file": "images/BT27-091.full.webp",
-        "v": "20261120081447",
-        "source": "BT27-091.png@20261120081447"
-       }
+       "file": "images/BT27-091.webp",
+       "v": "20261120081447",
+       "source": "BT27-091.png@20261120081447"
       }
      ]
     },
@@ -10885,16 +8743,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-092",
-       "thumb": {
-        "file": "images/BT27-092.webp",
-        "v": "20261120081639",
-        "source": "BT27-092.png@20261120081639"
-       },
-       "full": {
-        "file": "images/BT27-092.full.webp",
-        "v": "20261120081639",
-        "source": "BT27-092.png@20261120081639"
-       }
+       "file": "images/BT27-092.webp",
+       "v": "20261120081639",
+       "source": "BT27-092.png@20261120081639"
       }
      ]
     },
@@ -10932,16 +8783,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-093",
-       "thumb": {
-        "file": "images/BT27-093.webp",
-        "v": "20261120081349",
-        "source": "BT27-093.png@20261120081349"
-       },
-       "full": {
-        "file": "images/BT27-093.full.webp",
-        "v": "20261120081349",
-        "source": "BT27-093.png@20261120081349"
-       }
+       "file": "images/BT27-093.webp",
+       "v": "20261120081349",
+       "source": "BT27-093.png@20261120081349"
       }
      ]
     },
@@ -10979,16 +8823,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-094",
-       "thumb": {
-        "file": "images/BT27-094.webp",
-        "v": "20261120081447",
-        "source": "BT27-094.png@20261120081447"
-       },
-       "full": {
-        "file": "images/BT27-094.full.webp",
-        "v": "20261120081447",
-        "source": "BT27-094.png@20261120081447"
-       }
+       "file": "images/BT27-094.webp",
+       "v": "20261120081447",
+       "source": "BT27-094.png@20261120081447"
       }
      ]
     },
@@ -11026,16 +8863,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-095",
-       "thumb": {
-        "file": "images/BT27-095.webp",
-        "v": "20261120081350",
-        "source": "BT27-095.png@20261120081350"
-       },
-       "full": {
-        "file": "images/BT27-095.full.webp",
-        "v": "20261120081350",
-        "source": "BT27-095.png@20261120081350"
-       }
+       "file": "images/BT27-095.webp",
+       "v": "20261120081350",
+       "source": "BT27-095.png@20261120081350"
       }
      ]
     },
@@ -11072,16 +8902,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-096",
-       "thumb": {
-        "file": "images/BT27-096.webp",
-        "v": "20261120081633",
-        "source": "BT27-096.png@20261120081633"
-       },
-       "full": {
-        "file": "images/BT27-096.full.webp",
-        "v": "20261120081633",
-        "source": "BT27-096.png@20261120081633"
-       }
+       "file": "images/BT27-096.webp",
+       "v": "20261120081633",
+       "source": "BT27-096.png@20261120081633"
       }
      ]
     },
@@ -11119,16 +8942,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-097",
-       "thumb": {
-        "file": "images/BT27-097.webp",
-        "v": "20261120081448",
-        "source": "BT27-097.png@20261120081448"
-       },
-       "full": {
-        "file": "images/BT27-097.full.webp",
-        "v": "20261120081448",
-        "source": "BT27-097.png@20261120081448"
-       }
+       "file": "images/BT27-097.webp",
+       "v": "20261120081448",
+       "source": "BT27-097.png@20261120081448"
       }
      ]
     },
@@ -11165,16 +8981,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-098",
-       "thumb": {
-        "file": "images/BT27-098.webp",
-        "v": "20261120081639",
-        "source": "BT27-098.png@20261120081639"
-       },
-       "full": {
-        "file": "images/BT27-098.full.webp",
-        "v": "20261120081639",
-        "source": "BT27-098.png@20261120081639"
-       }
+       "file": "images/BT27-098.webp",
+       "v": "20261120081639",
+       "source": "BT27-098.png@20261120081639"
       }
      ]
     },
@@ -11212,16 +9021,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-099",
-       "thumb": {
-        "file": "images/BT27-099.webp",
-        "v": "20261120081645",
-        "source": "BT27-099.png@20261120081645"
-       },
-       "full": {
-        "file": "images/BT27-099.full.webp",
-        "v": "20261120081645",
-        "source": "BT27-099.png@20261120081645"
-       }
+       "file": "images/BT27-099.webp",
+       "v": "20261120081645",
+       "source": "BT27-099.png@20261120081645"
       }
      ]
     },
@@ -11259,16 +9061,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-100",
-       "thumb": {
-        "file": "images/BT27-100.webp",
-        "v": "20261120081645",
-        "source": "BT27-100.png@20261120081645"
-       },
-       "full": {
-        "file": "images/BT27-100.full.webp",
-        "v": "20261120081645",
-        "source": "BT27-100.png@20261120081645"
-       }
+       "file": "images/BT27-100.webp",
+       "v": "20261120081645",
+       "source": "BT27-100.png@20261120081645"
       }
      ]
     },
@@ -11305,16 +9100,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-101",
-       "thumb": {
-        "file": "images/BT27-101.webp",
-        "v": "20261120081357",
-        "source": "BT27-101.png@20261120081357"
-       },
-       "full": {
-        "file": "images/BT27-101.full.webp",
-        "v": "20261120081357",
-        "source": "BT27-101.png@20261120081357"
-       }
+       "file": "images/BT27-101.webp",
+       "v": "20261120081357",
+       "source": "BT27-101.png@20261120081357"
       }
      ]
     },
@@ -11351,16 +9139,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-102",
-       "thumb": {
-        "file": "images/BT27-102.webp",
-        "v": "20261120081409",
-        "source": "BT27-102.png@20261120081409"
-       },
-       "full": {
-        "file": "images/BT27-102.full.webp",
-        "v": "20261120081409",
-        "source": "BT27-102.png@20261120081409"
-       }
+       "file": "images/BT27-102.webp",
+       "v": "20261120081409",
+       "source": "BT27-102.png@20261120081409"
       }
      ]
     },
@@ -11407,42 +9188,21 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-103",
-       "thumb": {
-        "file": "images/BT27-103.webp",
-        "v": "20261120081439",
-        "source": "BT27-103.png@20261120081439"
-       },
-       "full": {
-        "file": "images/BT27-103.full.webp",
-        "v": "20261120081439",
-        "source": "BT27-103.png@20261120081439"
-       }
+       "file": "images/BT27-103.webp",
+       "v": "20261120081439",
+       "source": "BT27-103.png@20261120081439"
       },
       {
        "key": "BT27-103_P1",
-       "thumb": {
-        "file": "images/BT27-103_P1.webp",
-        "v": "20261120081414",
-        "source": "BT27-103_P1.png@20261120081414"
-       },
-       "full": {
-        "file": "images/BT27-103_P1.full.webp",
-        "v": "20261120081414",
-        "source": "BT27-103_P1.png@20261120081414"
-       }
+       "file": "images/BT27-103_P1.webp",
+       "v": "20261120081414",
+       "source": "BT27-103_P1.png@20261120081414"
       },
       {
        "key": "BT27-103_P2",
-       "thumb": {
-        "file": "images/BT27-103_P2.webp",
-        "v": "20261120081017",
-        "source": "BT27-103_P2.png@20261120081017"
-       },
-       "full": {
-        "file": "images/BT27-103_P2.full.webp",
-        "v": "20261120081017",
-        "source": "BT27-103_P2.png@20261120081017"
-       }
+       "file": "images/BT27-103_P2.webp",
+       "v": "20261120081017",
+       "source": "BT27-103_P2.png@20261120081017"
       }
      ]
     },
@@ -11479,42 +9239,21 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT27-104",
-       "thumb": {
-        "file": "images/BT27-104.webp",
-        "v": "20261120081443",
-        "source": "BT27-104.png@20261120081443"
-       },
-       "full": {
-        "file": "images/BT27-104.full.webp",
-        "v": "20261120081443",
-        "source": "BT27-104.png@20261120081443"
-       }
+       "file": "images/BT27-104.webp",
+       "v": "20261120081443",
+       "source": "BT27-104.png@20261120081443"
       },
       {
        "key": "BT27-104_P1",
-       "thumb": {
-        "file": "images/BT27-104_P1.webp",
-        "v": "20261120081443",
-        "source": "BT27-104_P1.png@20261120081443"
-       },
-       "full": {
-        "file": "images/BT27-104_P1.full.webp",
-        "v": "20261120081443",
-        "source": "BT27-104_P1.png@20261120081443"
-       }
+       "file": "images/BT27-104_P1.webp",
+       "v": "20261120081443",
+       "source": "BT27-104_P1.png@20261120081443"
       },
       {
        "key": "BT27-104_P2",
-       "thumb": {
-        "file": "images/BT27-104_P2.webp",
-        "v": "20261120081444",
-        "source": "BT27-104_P2.png@20261120081444"
-       },
-       "full": {
-        "file": "images/BT27-104_P2.full.webp",
-        "v": "20261120081444",
-        "source": "BT27-104_P2.png@20261120081444"
-       }
+       "file": "images/BT27-104_P2.webp",
+       "v": "20261120081444",
+       "source": "BT27-104_P2.png@20261120081444"
       }
      ]
     }
@@ -11580,16 +9319,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX14-001",
-       "thumb": {
-        "file": "images/EX14-001.webp",
-        "v": "20261214080417",
-        "source": "EX14-001-Sample.png@20261214080417"
-       },
-       "full": {
-        "file": "images/EX14-001.full.webp",
-        "v": "20261214080417",
-        "source": "EX14-001-Sample.png@20261214080417"
-       }
+       "file": "images/EX14-001.webp",
+       "v": "20261214080417",
+       "source": "EX14-001-Sample.png@20261214080417"
       }
      ]
     },
@@ -11636,16 +9368,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX14-005",
-       "thumb": {
-        "file": "images/EX14-005.webp",
-        "v": "20261215080655",
-        "source": "EX14-005-Sample.png@20261215080655"
-       },
-       "full": {
-        "file": "images/EX14-005.full.webp",
-        "v": "20261215080655",
-        "source": "EX14-005-Sample.png@20261215080655"
-       }
+       "file": "images/EX14-005.webp",
+       "v": "20261215080655",
+       "source": "EX14-005-Sample.png@20261215080655"
       }
      ]
     },
@@ -11684,16 +9409,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX14-007",
-       "thumb": {
-        "file": "images/EX14-007.webp",
-        "v": "20261215145718",
-        "source": "EX14-007.png@20261215145718"
-       },
-       "full": {
-        "file": "images/EX14-007.full.webp",
-        "v": "20261215145718",
-        "source": "EX14-007.png@20261215145718"
-       }
+       "file": "images/EX14-007.webp",
+       "v": "20261215145718",
+       "source": "EX14-007.png@20261215145718"
       }
      ]
     },
@@ -11728,16 +9446,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX14-008",
-       "thumb": {
-        "file": "images/EX14-008.webp",
-        "v": "20261215145717",
-        "source": "EX14-008.png@20261215145717"
-       },
-       "full": {
-        "file": "images/EX14-008.full.webp",
-        "v": "20261215145717",
-        "source": "EX14-008.png@20261215145717"
-       }
+       "file": "images/EX14-008.webp",
+       "v": "20261215145717",
+       "source": "EX14-008.png@20261215145717"
       }
      ]
     },
@@ -11781,16 +9492,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX14-009",
-       "thumb": {
-        "file": "images/EX14-009.webp",
-        "v": "20261214080426",
-        "source": "EX14-009-Sample.png@20261214080426"
-       },
-       "full": {
-        "file": "images/EX14-009.full.webp",
-        "v": "20261214080426",
-        "source": "EX14-009-Sample.png@20261214080426"
-       }
+       "file": "images/EX14-009.webp",
+       "v": "20261214080426",
+       "source": "EX14-009-Sample.png@20261214080426"
       }
      ]
     },
@@ -11834,16 +9538,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX14-010",
-       "thumb": {
-        "file": "images/EX14-010.webp",
-        "v": "20261214080433",
-        "source": "EX14-010-Sample.png@20261214080433"
-       },
-       "full": {
-        "file": "images/EX14-010.full.webp",
-        "v": "20261214080433",
-        "source": "EX14-010-Sample.png@20261214080433"
-       }
+       "file": "images/EX14-010.webp",
+       "v": "20261214080433",
+       "source": "EX14-010-Sample.png@20261214080433"
       }
      ]
     },
@@ -11891,16 +9588,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX14-011",
-       "thumb": {
-        "file": "images/EX14-011.webp",
-        "v": "20261214080458",
-        "source": "EX14-011-Sample.png@20261214080458"
-       },
-       "full": {
-        "file": "images/EX14-011.full.webp",
-        "v": "20261214080458",
-        "source": "EX14-011-Sample.png@20261214080458"
-       }
+       "file": "images/EX14-011.webp",
+       "v": "20261214080458",
+       "source": "EX14-011-Sample.png@20261214080458"
       }
      ]
     },
@@ -11944,16 +9634,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX14-012",
-       "thumb": {
-        "file": "images/EX14-012.webp",
-        "v": "20261015132226",
-        "source": "EX14-012-Sample.png@20261015132226"
-       },
-       "full": {
-        "file": "images/EX14-012.full.webp",
-        "v": "20261015132226",
-        "source": "EX14-012-Sample.png@20261015132226"
-       }
+       "file": "images/EX14-012.webp",
+       "v": "20261015132226",
+       "source": "EX14-012-Sample.png@20261015132226"
       }
      ]
     },
@@ -12000,16 +9683,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX14-014",
-       "thumb": {
-        "file": "images/EX14-014.webp",
-        "v": "20261215145719",
-        "source": "EX14-014.png@20261215145719"
-       },
-       "full": {
-        "file": "images/EX14-014.full.webp",
-        "v": "20261215145719",
-        "source": "EX14-014.png@20261215145719"
-       }
+       "file": "images/EX14-014.webp",
+       "v": "20261215145719",
+       "source": "EX14-014.png@20261215145719"
       }
      ]
     },
@@ -12056,16 +9732,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX14-016",
-       "thumb": {
-        "file": "images/EX14-016.webp",
-        "v": "20261215145718",
-        "source": "EX14-016.png@20261215145718"
-       },
-       "full": {
-        "file": "images/EX14-016.full.webp",
-        "v": "20261215145718",
-        "source": "EX14-016.png@20261215145718"
-       }
+       "file": "images/EX14-016.webp",
+       "v": "20261215145718",
+       "source": "EX14-016.png@20261215145718"
       }
      ]
     },
@@ -12112,16 +9781,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX14-018",
-       "thumb": {
-        "file": "images/EX14-018.webp",
-        "v": "20261215145719",
-        "source": "EX14-018.png@20261215145719"
-       },
-       "full": {
-        "file": "images/EX14-018.full.webp",
-        "v": "20261215145719",
-        "source": "EX14-018.png@20261215145719"
-       }
+       "file": "images/EX14-018.webp",
+       "v": "20261215145719",
+       "source": "EX14-018.png@20261215145719"
       }
      ]
     },
@@ -12214,16 +9876,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX14-037",
-       "thumb": {
-        "file": "images/EX14-037.webp",
-        "v": "20261215145719",
-        "source": "EX14-037.png@20261215145719"
-       },
-       "full": {
-        "file": "images/EX14-037.full.webp",
-        "v": "20261215145719",
-        "source": "EX14-037.png@20261215145719"
-       }
+       "file": "images/EX14-037.webp",
+       "v": "20261215145719",
+       "source": "EX14-037.png@20261215145719"
       }
      ]
     },
@@ -12268,16 +9923,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX14-040",
-       "thumb": {
-        "file": "images/EX14-040.webp",
-        "v": "20261215080710",
-        "source": "EX14-040-Sample.png@20261215080710"
-       },
-       "full": {
-        "file": "images/EX14-040.full.webp",
-        "v": "20261215080710",
-        "source": "EX14-040-Sample.png@20261215080710"
-       }
+       "file": "images/EX14-040.webp",
+       "v": "20261215080710",
+       "source": "EX14-040-Sample.png@20261215080710"
       }
      ]
     },
@@ -12319,16 +9967,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX14-042",
-       "thumb": {
-        "file": "images/EX14-042.webp",
-        "v": "20261215145719",
-        "source": "EX14-042.png@20261215145719"
-       },
-       "full": {
-        "file": "images/EX14-042.full.webp",
-        "v": "20261215145719",
-        "source": "EX14-042.png@20261215145719"
-       }
+       "file": "images/EX14-042.webp",
+       "v": "20261215145719",
+       "source": "EX14-042.png@20261215145719"
       }
      ]
     },
@@ -12367,16 +10008,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX14-043",
-       "thumb": {
-        "file": "images/EX14-043.webp",
-        "v": "20261215145719",
-        "source": "EX14-043.png@20261215145719"
-       },
-       "full": {
-        "file": "images/EX14-043.full.webp",
-        "v": "20261215145719",
-        "source": "EX14-043.png@20261215145719"
-       }
+       "file": "images/EX14-043.webp",
+       "v": "20261215145719",
+       "source": "EX14-043.png@20261215145719"
       }
      ]
     },
@@ -12428,16 +10062,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX14-047",
-       "thumb": {
-        "file": "images/EX14-047.webp",
-        "v": "20261215080803",
-        "source": "EX14-047-Sample.png@20261215080803"
-       },
-       "full": {
-        "file": "images/EX14-047.full.webp",
-        "v": "20261215080803",
-        "source": "EX14-047-Sample.png@20261215080803"
-       }
+       "file": "images/EX14-047.webp",
+       "v": "20261215080803",
+       "source": "EX14-047-Sample.png@20261215080803"
       }
      ]
     },
@@ -12476,16 +10103,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX14-048",
-       "thumb": {
-        "file": "images/EX14-048.webp",
-        "v": "20261215145719",
-        "source": "EX14-048.png@20261215145719"
-       },
-       "full": {
-        "file": "images/EX14-048.full.webp",
-        "v": "20261215145719",
-        "source": "EX14-048.png@20261215145719"
-       }
+       "file": "images/EX14-048.webp",
+       "v": "20261215145719",
+       "source": "EX14-048.png@20261215145719"
       }
      ]
     },
@@ -12540,16 +10160,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX14-051",
-       "thumb": {
-        "file": "images/EX14-051.webp",
-        "v": "20261212111559",
-        "source": "EX14-051-Sample.png@20261212111559"
-       },
-       "full": {
-        "file": "images/EX14-051.full.webp",
-        "v": "20261212111559",
-        "source": "EX14-051-Sample.png@20261212111559"
-       }
+       "file": "images/EX14-051.webp",
+       "v": "20261212111559",
+       "source": "EX14-051-Sample.png@20261212111559"
       }
      ]
     },
@@ -12601,16 +10214,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX14-053",
-       "thumb": {
-        "file": "images/EX14-053.webp",
-        "v": "20261215145719",
-        "source": "EX14-053-Sample.png@20261215145719"
-       },
-       "full": {
-        "file": "images/EX14-053.full.webp",
-        "v": "20261215145719",
-        "source": "EX14-053-Sample.png@20261215145719"
-       }
+       "file": "images/EX14-053.webp",
+       "v": "20261215145719",
+       "source": "EX14-053-Sample.png@20261215145719"
       }
      ]
     },
@@ -12655,16 +10261,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX14-054",
-       "thumb": {
-        "file": "images/EX14-054.webp",
-        "v": "20261015132229",
-        "source": "EX14-054-Sample.png@20261015132229"
-       },
-       "full": {
-        "file": "images/EX14-054.full.webp",
-        "v": "20261015132229",
-        "source": "EX14-054-Sample.png@20261015132229"
-       }
+       "file": "images/EX14-054.webp",
+       "v": "20261015132229",
+       "source": "EX14-054-Sample.png@20261015132229"
       }
      ]
     },
@@ -12705,16 +10304,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX14-055",
-       "thumb": {
-        "file": "images/EX14-055.webp",
-        "v": "20261215145718",
-        "source": "EX14-055.png@20261215145718"
-       },
-       "full": {
-        "file": "images/EX14-055.full.webp",
-        "v": "20261215145718",
-        "source": "EX14-055.png@20261215145718"
-       }
+       "file": "images/EX14-055.webp",
+       "v": "20261215145718",
+       "source": "EX14-055.png@20261215145718"
       }
      ]
     },
@@ -12765,16 +10357,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX14-058",
-       "thumb": {
-        "file": "images/EX14-058.webp",
-        "v": "20261215145719",
-        "source": "EX14-058.png@20261215145719"
-       },
-       "full": {
-        "file": "images/EX14-058.full.webp",
-        "v": "20261215145719",
-        "source": "EX14-058.png@20261215145719"
-       }
+       "file": "images/EX14-058.webp",
+       "v": "20261215145719",
+       "source": "EX14-058.png@20261215145719"
       }
      ]
     },
@@ -12829,16 +10414,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX14-063",
-       "thumb": {
-        "file": "images/EX14-063.webp",
-        "v": "20261201114817",
-        "source": "EX14-063-Sample.png@20261201114817"
-       },
-       "full": {
-        "file": "images/EX14-063.full.webp",
-        "v": "20261201114817",
-        "source": "EX14-063-Sample.png@20261201114817"
-       }
+       "file": "images/EX14-063.webp",
+       "v": "20261201114817",
+       "source": "EX14-063-Sample.png@20261201114817"
       }
      ]
     },
@@ -12883,29 +10461,15 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX14-066",
-       "thumb": {
-        "file": "images/EX14-066.webp",
-        "v": "20261214124612",
-        "source": "EX14-066-Sample.png@20261214124612"
-       },
-       "full": {
-        "file": "images/EX14-066.full.webp",
-        "v": "20261214124612",
-        "source": "EX14-066-Sample.png@20261214124612"
-       }
+       "file": "images/EX14-066.webp",
+       "v": "20261214124612",
+       "source": "EX14-066-Sample.png@20261214124612"
       },
       {
        "key": "EX14-066_P1",
-       "thumb": {
-        "file": "images/EX14-066_P1.webp",
-        "v": "20261214124603",
-        "source": "EX14-066_P1-Sample.png@20261214124603"
-       },
-       "full": {
-        "file": "images/EX14-066_P1.full.webp",
-        "v": "20261214124603",
-        "source": "EX14-066_P1-Sample.png@20261214124603"
-       }
+       "file": "images/EX14-066_P1.webp",
+       "v": "20261214124603",
+       "source": "EX14-066_P1-Sample.png@20261214124603"
       }
      ]
     },
@@ -12951,16 +10515,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX14-070",
-       "thumb": {
-        "file": "images/EX14-070.webp",
-        "v": "20261215145719",
-        "source": "EX14-070.png@20261215145719"
-       },
-       "full": {
-        "file": "images/EX14-070.full.webp",
-        "v": "20261215145719",
-        "source": "EX14-070.png@20261215145719"
-       }
+       "file": "images/EX14-070.webp",
+       "v": "20261215145719",
+       "source": "EX14-070.png@20261215145719"
       }
      ]
     },
@@ -13027,16 +10584,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "EX14-077",
-       "thumb": {
-        "file": "images/EX14-077.webp",
-        "v": "20261215145719",
-        "source": "EX14-077.png@20261215145719"
-       },
-       "full": {
-        "file": "images/EX14-077.full.webp",
-        "v": "20261215145719",
-        "source": "EX14-077.png@20261215145719"
-       }
+       "file": "images/EX14-077.webp",
+       "v": "20261215145719",
+       "source": "EX14-077.png@20261215145719"
       }
      ]
     }
@@ -13304,16 +10854,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT28-039",
-       "thumb": {
-        "file": "images/BT28-039.webp",
-        "v": "20261212112421",
-        "source": "BT28-039-Sample.png@20261212112421"
-       },
-       "full": {
-        "file": "images/BT28-039.full.webp",
-        "v": "20261212112421",
-        "source": "BT28-039-Sample.png@20261212112421"
-       }
+       "file": "images/BT28-039.webp",
+       "v": "20261212112421",
+       "source": "BT28-039-Sample.png@20261212112421"
       }
      ]
     },
@@ -13533,16 +11076,9 @@ window.DCG_DATA = {
      "art": [
       {
        "key": "BT28-101",
-       "thumb": {
-        "file": "images/BT28-101.webp",
-        "v": "20261212112622",
-        "source": "BT28-101-Sample.png@20261212112622"
-       },
-       "full": {
-        "file": "images/BT28-101.full.webp",
-        "v": "20261212112622",
-        "source": "BT28-101-Sample.png@20261212112622"
-       }
+       "file": "images/BT28-101.webp",
+       "v": "20261212112622",
+       "source": "BT28-101-Sample.png@20261212112622"
       }
      ]
     },

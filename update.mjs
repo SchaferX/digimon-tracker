@@ -318,10 +318,8 @@ async function saveImages(card, before) {
   const out = [];
   for (const file of card.art) {
     const key = file.name.replace(/(-Sample)?(-J)?\.\w+$/i, '');
-    const old = before?.art?.find((a) => a.key === key);
-    const full = await download(file, `${key}.full`, 720, old?.full);
-    const thumb = await download(file, key, 320, old?.thumb);
-    if (full && thumb) out.push({ key, thumb, full });
+    const img = await download(file, key, 430, before?.art?.find((a) => a.key === key)); // compress.py shrinks it afterwards
+    if (img) out.push({ key, file: img.file, v: img.v, source: img.source });
   }
   return out;
 }
@@ -345,7 +343,7 @@ async function applyManual(sets, had) {
     card.colors ??= [];
     card.traits ??= [];
     card.revealed ??= had.get(n)?.revealed ?? mtime.toISOString();
-    card.art = [{ key: n, thumb: img, full: img }];
+    card.art = [{ key: n, ...img }];
   }
 }
 

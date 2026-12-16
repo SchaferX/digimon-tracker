@@ -153,7 +153,7 @@ function tile(c, compact) {
   const alts = (c.art?.length ?? 0) - 1;
   const fresh = !compact && isNew(c);
   return `<button class="tile ${fresh ? 'fresh' : ''}" data-card="${c.n}" data-n="${c.n}" title="${esc(c.name)}${fresh ? ' (new)' : ''}" style="${colorVars(c)}">
-    <span class="face">${art ? `<img loading="lazy" src="${src(art.thumb)}" alt="${esc(c.name)}">` : `<span class="noart">${esc(c.name)}<br>(no picture yet)</span>`}</span>
+    <span class="face">${art ? `<img loading="lazy" src="${src(art)}" alt="${esc(c.name)}">` : `<span class="noart">${esc(c.name)}<br>(no picture yet)</span>`}</span>
     <span class="cap"><span>${c.n}</span>${compact ? '' : `<span class="extra">${alts > 0 ? `<span class="alts">+${alts} art </span>` : ''}${esc(c.rarity)}</span>`}</span></button>`;
 }
 
@@ -173,8 +173,8 @@ function openCard(n, artIndex = 0) {
   const stats = [['Level', c.level], [c.type === 'Option' ? 'Use cost' : 'Play cost', c.cost], ['Digivolve cost', c.evo], ['DP', c.dp], ['Rarity', c.rarity]].filter(([, v]) => v);
   $('card').innerHTML = `<div class="detail">
     <div class="art">
-      ${art ? `<img src="${src(art.full)}" alt="${esc(c.name)} card">` : '<div class="empty">No picture yet</div>'}
-      ${c.art?.length > 1 ? `<div class="arts">${c.art.map((a, i) => `<button data-art="${i}" aria-pressed="${i === artIndex}" aria-label="Art ${i + 1}"><img src="${src(a.thumb)}" alt=""></button>`).join('')}</div>` : ''}
+      ${art ? `<img src="${src(art)}" alt="${esc(c.name)} card">` : '<div class="empty">No picture yet</div>'}
+      ${c.art?.length > 1 ? `<div class="arts">${c.art.map((a, i) => `<button data-art="${i}" aria-pressed="${i === artIndex}" aria-label="Art ${i + 1}"><img src="${src(a)}" alt=""></button>`).join('')}</div>` : ''}
     </div>
     <div class="info">
       <div class="detail-nav">
