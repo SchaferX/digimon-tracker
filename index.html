@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Digimon Card Game Set Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <div>
+        <h1>Digimon Card Game Set Tracker</h1>
+        <p id="checked" class="muted"></p>
+      </div>
+      <div id="kinds" class="segmented" role="group" aria-label="Show set types"></div>
+    </header>
+
+    <nav class="panel timeline" aria-label="Release timeline"><div id="timeline"></div></nav>
+
+    <section class="panel latest" aria-labelledby="latest-title">
+      <h2 id="latest-title">Latest reveals</h2>
+      <div id="latest"></div>
+    </section>
+
+    <main id="set" class="panel"></main>
+
+    <footer class="muted">
+      Card text and pictures come from the
+      <a href="https://digimoncardgame.fandom.com" target="_blank" rel="noopener">Digimon Card Game wiki</a> (text CC BY-SA).
+      Release dates come from <a href="https://world.digimoncard.com" target="_blank" rel="noopener">Bandai's official site</a> where published.
+      Unofficial fan page. Card images © Akiyoshi Hongo, Toei Animation, Bandai.
+    </footer>
+  </div>
+
+  <dialog id="card" aria-label="Card details"></dialog>
+
+  <script src="data/cards.js"></script>
+  <script src="data/checked.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

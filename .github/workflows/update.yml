@@ -1,0 +1,47 @@
+# Checks for new cards once a day and publishes the site to GitHub Pages.
+# To check right now: Actions tab > Update and publish > Run workflow.
+name: Update and publish
+
+on:
+  schedule:
+    - cron: '17 17 * * *' # 17:17 UTC, which is 1:17 pm at UTC-4
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Check for new cards
+        run: node update.mjs || echo "::warning::The card update failed, publishing the cards already saved."
+      - name: Save new cards
+        run: |
+          git add data/cards.js images
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update cards"
+          git push
+      - name: Collect site files
+        run: mkdir _site && cp -r index.html app.js style.css data images manual _site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v5
