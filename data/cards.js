@@ -1,6 +1,639 @@
 window.DCG_DATA = {
- "changed": "2026-12-16T14:57:53.358Z",
+ "changed": "2026-12-16T15:54:10.361Z",
  "sets": [
+  {
+   "code": "PROMO",
+   "kind": "PROMO",
+   "name": "Promo cards",
+   "date": null,
+   "dateFrom": null,
+   "preRelease": null,
+   "msrp": null,
+   "types": null,
+   "block": null,
+   "rarities": null,
+   "total": null,
+   "totalSure": false,
+   "wiki": "https://digimoncardgame.fandom.com/wiki/Promo_Cards",
+   "official": null,
+   "pack": null,
+   "cards": [
+    {
+     "n": "P-245",
+     "name": "Kakkinmon",
+     "jp": "カッキンモン",
+     "type": "Digi-Egg",
+     "colors": [
+      "Black"
+     ],
+     "rarity": "P",
+     "level": "2",
+     "cost": null,
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "Armor"
+     ],
+     "artist": "naru",
+     "source": {
+      "name": "Official Store Tournament 2026 Vol.4",
+      "dates": "October 1 – December 30, 2026"
+     },
+     "revealed": "2026-08-31T13:46:48Z",
+     "rev": 191988,
+     "pv": 2,
+     "text": [
+      [
+       "Inherited effect",
+       "[End of All Turns] (Once Per Turn) By suspending 1 of your black Digimon with <Blocker>, if your hand has 7 or fewer cards, <Draw 1>"
+      ]
+     ],
+     "art": [
+      {
+       "key": "P-245_P1",
+       "file": "images/P-245_P1.webp",
+       "v": "20260927204135",
+       "source": "P-245_P1.png@20260927204135"
+      }
+     ]
+    },
+    {
+     "n": "P-246",
+     "name": "Motimon",
+     "jp": "モチモン",
+     "type": "Digi-Egg",
+     "colors": [
+      "Black"
+     ],
+     "rarity": "P",
+     "level": "2",
+     "cost": null,
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "Lesser"
+     ],
+     "artist": "Iori Sunakura",
+     "source": {
+      "name": "Official Store Tournament 2026 Vol.4",
+      "dates": "October 1 – December 30, 2026"
+     },
+     "revealed": "2026-08-31T13:46:48Z",
+     "rev": 191989,
+     "pv": 2,
+     "text": [
+      [
+       "Inherited effect",
+       "[Your Turn] (Once Per Turn) When any of your other Digimon with [Sukamon] or [Mamemon] in their names are deleted, this Digimon may digivolve into a Digimon card with [Sukamon], [Etemon] or [Mamemon] in its name in the hand with the cost reduced by 2."
+      ]
+     ],
+     "art": [
+      {
+       "key": "P-246",
+       "file": "images/P-246.webp",
+       "v": "20260927204136",
+       "source": "P-246.png@20260927204136"
+      },
+      {
+       "key": "P-246_P1",
+       "file": "images/P-246_P1.webp",
+       "v": "20260927204136",
+       "source": "P-246_P1.png@20260927204136"
+      }
+     ]
+    },
+    {
+     "n": "P-247",
+     "name": "Nyaromon",
+     "jp": "ニャロモン",
+     "type": "Digi-Egg",
+     "colors": [
+      "Purple"
+     ],
+     "rarity": "P",
+     "level": "2",
+     "cost": null,
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "Lesser",
+      "Titan",
+      "TS"
+     ],
+     "artist": "k.Dra",
+     "source": {
+      "name": "Official Store Tournament 2026 Vol.4",
+      "dates": "October 1 – December 30, 2026"
+     },
+     "revealed": "2026-08-31T13:46:48Z",
+     "rev": 191987,
+     "pv": 2,
+     "text": [
+      [
+       "Inherited effect",
+       "[When Attacking] (Once Per Turn) By trashing 1 [Dark Animal], [Shaman], [Undead] or [TS] trait card from your hand, delete 1 of your opponent's unsuspended level 4 or lower Digimon."
+      ]
+     ],
+     "art": [
+      {
+       "key": "P-247",
+       "file": "images/P-247.webp",
+       "v": "20260927204136",
+       "source": "P-247.png@20260927204136"
+      },
+      {
+       "key": "P-247_P1",
+       "file": "images/P-247_P1.webp",
+       "v": "20260927204136",
+       "source": "P-247_P1.png@20260927204136"
+      }
+     ]
+    },
+    {
+     "n": "P-248",
+     "name": "Veemon",
+     "jp": "ブイモン",
+     "type": "Digimon",
+     "colors": [
+      "Blue",
+      "Red"
+     ],
+     "rarity": "P",
+     "level": "3",
+     "cost": "3",
+     "dp": "2000",
+     "attribute": "Free",
+     "traits": [
+      "Mini Dragon"
+     ],
+     "artist": "poroze",
+     "source": {
+      "name": "Official Store Tournament 2026 Vol.4",
+      "dates": "October 1 – December 30, 2026"
+     },
+     "revealed": "2026-08-31T13:46:46Z",
+     "rev": 191983,
+     "pv": 2,
+     "evo": "1",
+     "text": [
+      [
+       "Digivolve",
+       "[DemiVeemon]: Cost 0"
+      ],
+      [
+       "Effect",
+       "[Start of Your Main Phase] By trashing 1 card with [Veedramon] in its text or the [Armor Form] or [Free] trait from your hand, <Draw 1> and gain 1 memory."
+      ],
+      [
+       "Inherited effect",
+       "[Your Turn] This Digimon gets +2000 DP."
+      ]
+     ],
+     "art": [
+      {
+       "key": "P-248",
+       "file": "images/P-248.webp",
+       "v": "20260927204136",
+       "source": "P-248.png@20260927204136"
+      },
+      {
+       "key": "P-248_P1",
+       "file": "images/P-248_P1.webp",
+       "v": "20260927204136",
+       "source": "P-248_P1.png@20260927204136"
+      }
+     ]
+    },
+    {
+     "n": "P-249",
+     "name": "Strabimon",
+     "jp": "ストラビモン",
+     "type": "Digimon",
+     "colors": [
+      "Yellow"
+     ],
+     "rarity": "P",
+     "level": "3",
+     "cost": "3",
+     "dp": "1000",
+     "attribute": "Variable",
+     "traits": [
+      "Beastkin"
+     ],
+     "artist": "GOSSAN",
+     "source": {
+      "name": "Official Store Tournament 2026 Vol.4",
+      "dates": "October 1 – December 30, 2026"
+     },
+     "revealed": "2026-08-31T13:46:47Z",
+     "rev": 191984,
+     "pv": 2,
+     "evo": "0",
+     "text": [
+      [
+       "Effect",
+       "[Start of Your Main Phase] By placing 1 card with the [Hybrid] trait from your hand or trash as this Digimon’s bottom digivolution card or under any of your Tamers with inherited effects, that Digimon or Tamer may digivolve into a [Hybrid] trait Digimon card in the hand with the cost reduced by 2."
+      ],
+      [
+       "Inherited effect",
+       "[On Deletion] You may play 1 Tamer card with inherited effects from your hand without paying the cost."
+      ]
+     ],
+     "art": [
+      {
+       "key": "P-249",
+       "file": "images/P-249.webp",
+       "v": "20260927204136",
+       "source": "P-249.png@20260927204136"
+      },
+      {
+       "key": "P-249_P1",
+       "file": "images/P-249_P1.webp",
+       "v": "20260927204136",
+       "source": "P-249_P1.png@20260927204136"
+      }
+     ]
+    },
+    {
+     "n": "P-250",
+     "name": "Ogremon (X Antibody)",
+     "jp": "オーガモンX抗体",
+     "type": "Digimon",
+     "colors": [
+      "Purple",
+      "Black"
+     ],
+     "rarity": "P",
+     "level": "4",
+     "cost": "6",
+     "dp": "7000",
+     "attribute": "Virus",
+     "traits": [
+      "Demon",
+      "X Antibody"
+     ],
+     "artist": "GOSSAN",
+     "source": {
+      "name": "Official Store Tournament 2026 Vol.4",
+      "dates": "October 1 – December 30, 2026"
+     },
+     "revealed": "2026-08-31T13:46:48Z",
+     "rev": 191985,
+     "pv": 2,
+     "evo": "3",
+     "text": [
+      [
+       "Digivolve",
+       "[Ogremon]/[Fugamon]/[Hyogamon]: Cost 1"
+      ],
+      [
+       "Effect",
+       "{Trash} [End of Your Turn] If you have 5 or fewer cards in hand, 1 of your [Demon] trait Digimon may digivolve into this card.\n[On Play] [When Digivolving] [When Attacking] (Once Per Turn) By trashing 1 card in your hand, 1 of your [Demon], [Shaman] or [Undead] trait Digimon gains <Blocker> and <Retaliation> until your opponent’s turn ends."
+      ],
+      [
+       "Inherited effect",
+       "[On Deletion] Delete 1 of your opponent's Digimon with a play cost of 6 or less."
+      ]
+     ],
+     "art": [
+      {
+       "key": "P-250",
+       "file": "images/P-250.webp",
+       "v": "20260927204136",
+       "source": "P-250.png@20260927204136"
+      },
+      {
+       "key": "P-250_P1",
+       "file": "images/P-250_P1.webp",
+       "v": "20260927204136",
+       "source": "P-250_P1.png@20260927204136"
+      }
+     ]
+    },
+    {
+     "n": "P-251",
+     "name": "OmniShoutmon (X Antibody) / Flare Rock Soul",
+     "jp": "オメガシャウトモンX抗体",
+     "type": "Dual",
+     "colors": [
+      "Red",
+      "Yellow"
+     ],
+     "rarity": "P",
+     "level": "5",
+     "cost": "4",
+     "dp": "9000",
+     "attribute": "Vaccine",
+     "traits": [
+      "Dragonkin",
+      "X Antibody"
+     ],
+     "artist": "tessy",
+     "source": {
+      "name": "Official Store Tournament 2027 Vol.1",
+      "dates": "January 1 – March 31, 2027"
+     },
+     "revealed": "2026-11-30T09:37:17Z",
+     "rev": 197213,
+     "pv": 2,
+     "evo": "4",
+     "text": [
+      [
+       "Digivolve",
+       "[OmniShoutmon]: Cost 1\nLv.4 w/[Xros Heart] trait: Cost 4"
+      ],
+      [
+       "Rule",
+       "[Rule] Trait: Has [Xros Heart]."
+      ],
+      [
+       "Effect",
+       "<Raid>\n<Armor Purge>\n[When Digivolving] You may play 1 [Xros Heart] trait Tamer card from your hand without paying the cost. Then, if [OmniShoutmon] or [X Antibody] is in this Digimon's digivolution cards, by attacking with this Digimon, it gains <Piercing> and <Security A. +1> for the turn."
+      ],
+      [
+       "Option side",
+       "<Use Req. ([Xros Heart] trait)>\n[Main] Delete 1 of your opponent's highest DP Digimon."
+      ]
+     ],
+     "art": [
+      {
+       "key": "P-251",
+       "file": "images/P-251.webp",
+       "v": "20261207075738",
+       "source": "P-251-Sample.png@20261207075738"
+      },
+      {
+       "key": "P-251_P1",
+       "file": "images/P-251_P1.webp",
+       "v": "20261207075736",
+       "source": "P-251_P1-Sample.png@20261207075736"
+      }
+     ]
+    },
+    {
+     "n": "P-252",
+     "name": "Renamon",
+     "jp": "レナモン",
+     "type": "Digimon",
+     "colors": [
+      "Blue"
+     ],
+     "rarity": "P",
+     "level": "3",
+     "cost": "3",
+     "dp": "2000",
+     "attribute": "Data",
+     "traits": [
+      "Beastkin",
+      "ALYSION"
+     ],
+     "artist": "GOSSAN",
+     "source": {
+      "name": "Official Store Tournament 2027 Vol.1",
+      "dates": "January 1 – March 31, 2027"
+     },
+     "revealed": "2026-11-30T09:37:20Z",
+     "rev": 197243,
+     "pv": 2,
+     "evo": "0",
+     "text": [
+      [
+       "Rule",
+       "[Rule] Trait: Has [Ice-Snow] Type."
+      ],
+      [
+       "Effect",
+       "[Start of Your Main Phase] If you have a Tamer with [Ice-Snow] in its text or the [ALYSION] trait, trash the bottom 2 digivolution cards of 1 of your opponent's Digimon. Then, if your opponent has no Digimon with digivolution cards, gain 1 memory."
+      ],
+      [
+       "Inherited effect",
+       "[When Attacking] If this Digimon has the [Ice-Snow] trait, you may change the attack target to 1 of your opponent's unsuspended Digimon with the fewest digivolution cards."
+      ]
+     ],
+     "art": [
+      {
+       "key": "P-252",
+       "file": "images/P-252.webp",
+       "v": "20261208061117",
+       "source": "P-252-Sample.png@20261208061117"
+      },
+      {
+       "key": "P-252_P1",
+       "file": "images/P-252_P1.webp",
+       "v": "20261208061052",
+       "source": "P-252_P1-Sample.png@20261208061052"
+      }
+     ]
+    },
+    {
+     "n": "P-253",
+     "name": "RizeGreymon (X Antibody) / Sunrise Buster",
+     "jp": "ライズグレイモンX抗体",
+     "type": "Dual",
+     "colors": [
+      "Yellow",
+      "Red"
+     ],
+     "rarity": "P",
+     "level": "5",
+     "cost": "5",
+     "dp": "9000",
+     "attribute": "Vaccine",
+     "traits": [
+      "Cyborg",
+      "X Antibody"
+     ],
+     "artist": "tessy",
+     "source": {
+      "name": "Official Store Tournament 2027 Vol.1",
+      "dates": "January 1 – March 31, 2027"
+     },
+     "revealed": "2026-11-30T09:37:19Z",
+     "rev": 197232,
+     "pv": 2,
+     "evo": "4",
+     "text": [
+      [
+       "Digivolve",
+       "[RizeGreymon]: Cost 1"
+      ],
+      [
+       "Effect",
+       "<Barrier>\n<Decode (Lv.5 or lower w/[Agumon]/[Greymon] in name)>\n[When Digivolving] You may play 1 yellow or red Tamer card from your hand without paying the cost. Then, if [RizeGreymon] or [X Antibody] is in this Digimon's digivolution cards, you may activate 1 [Main] effect on this card's Option side."
+      ],
+      [
+       "Option side",
+       "[Main] 1 of your opponent's Digimon gets -12000 DP for the turn."
+      ]
+     ],
+     "art": [
+      {
+       "key": "P-253",
+       "file": "images/P-253.webp",
+       "v": "20261209060327",
+       "source": "P-253-Sample.png@20261209060327"
+      },
+      {
+       "key": "P-253_P1",
+       "file": "images/P-253_P1.webp",
+       "v": "20261209060329",
+       "source": "P-253_P1-Sample.png@20261209060329"
+      }
+     ]
+    },
+    {
+     "n": "P-254",
+     "name": "Matrix Conversion!",
+     "jp": "マトリクスコンバージョン！！",
+     "type": "Option",
+     "colors": [
+      "Black",
+      "Purple"
+     ],
+     "rarity": "P",
+     "level": null,
+     "cost": "3",
+     "dp": null,
+     "attribute": null,
+     "traits": [],
+     "artist": "Itohiro",
+     "source": {
+      "name": "Official Store Tournament 2027 Vol.1",
+      "dates": "January 1 – March 31, 2027"
+     },
+     "revealed": "2026-11-30T09:37:19Z",
+     "rev": 197238,
+     "pv": 2,
+     "text": [
+      [
+       "Effect",
+       "<Use Req. ([Myotismon]/[Diaboromon] in text)>\n[Main] <Draw 2> and trash 2 cards in your hand. Then, place this card in the battle area.\n[End of Your Turn] <Delay>\n・ By deleting 1 of your [VenomMyotismon] or [Diaboromon], you may play or use 1 card with the same color as the deleted Digimon and [MaloMyotismon] or [Armageddemon] in its name from your trash without paying the cost."
+      ],
+      [
+       "Security effect",
+       "[Security] 1 of your opponent's Digimon can't attack for the turn. Then, add this card to the hand."
+      ]
+     ],
+     "art": [
+      {
+       "key": "P-254",
+       "file": "images/P-254.webp",
+       "v": "20261210064728",
+       "source": "P-254-Sample.png@20261210064728"
+      },
+      {
+       "key": "P-254_P1",
+       "file": "images/P-254_P1.webp",
+       "v": "20261210064725",
+       "source": "P-254_P1-Sample.png@20261210064725"
+      }
+     ]
+    },
+    {
+     "n": "P-255",
+     "name": "Omnimon Incursion",
+     "jp": "オメガモン襲来",
+     "type": "Option",
+     "colors": [
+      "White"
+     ],
+     "rarity": "P",
+     "level": null,
+     "cost": "6",
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "Royal Knight"
+     ],
+     "artist": null,
+     "source": {
+      "name": "Official Store Tournament 2027 Vol.1",
+      "dates": "January 1 – March 31, 2027"
+     },
+     "revealed": "2026-11-30T09:37:19Z",
+     "rev": 197252,
+     "pv": 2,
+     "text": [
+      [
+       "Effect",
+       "[Main] You may play 1 card with [Omnimon] or [Royal Knight] in its text and a play cost of 6 or less from your hand without paying the cost. Then, place this card in the battle area.\n[Opponent's Turn] When any of your [Royal Knight] trait Digimon would leave the battle area other than by your effects, <Delay>\n・ You may play 1 [Omnimon] from your hand or under your [King Drasil_7D6]s on the field without paying the cost."
+      ],
+      [
+       "Security effect",
+       "[Security] 1 of your opponent's Digimon can't attack for the turn. Then, add this card or 1 [Omnimon] from your trash to the hand."
+      ]
+     ],
+     "art": [
+      {
+       "key": "P-255",
+       "file": "images/P-255.webp",
+       "v": "20261211072841",
+       "source": "P-255-Sample.png@20261211072841"
+      },
+      {
+       "key": "P-255_P1",
+       "file": "images/P-255_P1.webp",
+       "v": "20261211072838",
+       "source": "P-255_P1-Sample.png@20261211072838"
+      }
+     ]
+    },
+    {
+     "n": "P-256",
+     "name": "Folder Continent",
+     "jp": "フォルダ大陸",
+     "type": "Option",
+     "colors": [
+      "White"
+     ],
+     "rarity": "P",
+     "level": null,
+     "cost": "2",
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "NSp",
+      "DS",
+      "NSo",
+      "WG",
+      "ME",
+      "VB"
+     ],
+     "artist": null,
+     "source": {
+      "name": "Official Store Tournament 2027 Vol.1",
+      "dates": "January 1 – March 31, 2027"
+     },
+     "revealed": "2026-11-30T09:37:21Z",
+     "rev": 197268,
+     "pv": 2,
+     "text": [
+      [
+       "Effect",
+       "While you have no face-up [Folder Continent] security cards, you can ignore this card's color requirements.\n{Security} [All Turns] All of your level 3 or higher Digimon get +2000 DP.\n[Main] Add your top security card to the hand and place this card face up as the top security card. Then, if it's your turn, you may play 1 [NSp], [DS], [NSo], [WG], [ME] or [VB] trait card from your hand with the cost reduced by 3."
+      ],
+      [
+       "Security effect",
+       "[Security] You may play 1 play cost 5 or lower [NSp], [DS], [NSo], [WG], [ME] or [VB] trait card from your hand or trash without paying the cost."
+      ]
+     ],
+     "art": [
+      {
+       "key": "P-256",
+       "file": "images/P-256.webp",
+       "v": "20261212073738",
+       "source": "P-256-Sample.png@20261212073738"
+      },
+      {
+       "key": "P-256_P1",
+       "file": "images/P-256_P1.webp",
+       "v": "20261212073737",
+       "source": "P-256_P1-Sample.png@20261212073737"
+      }
+     ]
+    }
+   ]
+  },
   {
    "code": "EX-13",
    "kind": "EX",
@@ -3844,6 +4477,1404 @@ window.DCG_DATA = {
        "file": "images/EX13-077_P2.webp",
        "v": "20260918052608",
        "source": "EX13-077_P2.png@20260918052608"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "LM-09",
+   "kind": "LM",
+   "name": "Distancia Cero",
+   "date": "2026-11-27",
+   "dateFrom": "official",
+   "preRelease": null,
+   "msrp": "33 USD per box",
+   "types": 33,
+   "block": null,
+   "rarities": null,
+   "total": 33,
+   "totalSure": true,
+   "wiki": "https://digimoncardgame.fandom.com/wiki/LM-09%3A_LIMITED_CARD_PACK_DISTANCIA_CERO",
+   "official": "https://world.digimoncard.com/products/goods/limited-lm-09.php",
+   "pack": {
+    "file": "images/pack-LM-09.webp",
+    "v": "20260512064017",
+    "source": "LM-09-Booster_Pack-EN.png@20260512064017"
+   },
+   "cards": [
+    {
+     "n": "LM-063",
+     "name": "Endurance Training",
+     "jp": "エンデュランス・トレーニング",
+     "type": "Option",
+     "colors": [
+      "Red",
+      "Purple"
+     ],
+     "rarity": "P",
+     "level": null,
+     "cost": "2",
+     "dp": null,
+     "attribute": null,
+     "traits": [],
+     "artist": "itohiro",
+     "revealed": "2026-05-12T06:51:51Z",
+     "rev": 186020,
+     "pv": 2,
+     "text": [
+      [
+       "Effect",
+       "While you have don't have [Endurance Training] in the battle area, you can ignore this card's color requirements.\n[Main] Reveal the top 2 cards of your deck. Add 1 Red or Purple card among them to the hand. Return the rest to the bottom of deck. Then, place this card in the battle area.\n[Main] <Delay>\n・1 of your Digimon may digivolve into a Red or Purple Digimon card in your hand for its digivolution cost. When it would digivolve by this effect, reduce the cost by 2."
+      ],
+      [
+       "Security effect",
+       "[Security] Reveal the top 2 cards of your deck. Add 1 Red or Purple card among them to the hand. Return the rest to the bottom of deck. Then, place this card in the battle area."
+      ]
+     ],
+     "art": [
+      {
+       "key": "LM-063",
+       "file": "images/LM-063.webp",
+       "v": "20261120080952",
+       "source": "LM-063.png@20261120080952"
+      }
+     ]
+    },
+    {
+     "n": "LM-064",
+     "name": "Bobbing Training",
+     "jp": "ボビング・トレーニング",
+     "type": "Option",
+     "colors": [
+      "Yellow",
+      "Blue"
+     ],
+     "rarity": "P",
+     "level": null,
+     "cost": "2",
+     "dp": null,
+     "attribute": null,
+     "traits": [],
+     "artist": "itohiro",
+     "revealed": "2026-05-12T06:51:52Z",
+     "rev": 186019,
+     "pv": 2,
+     "text": [
+      [
+       "Effect",
+       "While you have don't have [Bobbing Training] in the battle area, you can ignore this card's color requirements.\n[Main] Reveal the top 2 cards of your deck. Add 1 Yellow or Blue card among them to the hand. Return the rest to the bottom of deck. Then, place this card in the battle area.\n[Main] <Delay>\n・1 of your Digimon may digivolve into a Yellow or Blue Digimon card in your hand for its digivolution cost. When it would digivolve by this effect, reduce the cost by 2."
+      ],
+      [
+       "Security effect",
+       "[Security] Reveal the top 2 cards of your deck. Add 1 Yellow or Blue card among them to the hand. Return the rest to the bottom of deck. Then, place this card in the battle area."
+      ]
+     ],
+     "art": [
+      {
+       "key": "LM-064",
+       "file": "images/LM-064.webp",
+       "v": "20261120080953",
+       "source": "LM-064.png@20261120080953"
+      }
+     ]
+    },
+    {
+     "n": "LM-065",
+     "name": "Weight Training",
+     "jp": "ウェイト・トレーニング",
+     "type": "Option",
+     "colors": [
+      "Black",
+      "Green"
+     ],
+     "rarity": "P",
+     "level": null,
+     "cost": "2",
+     "dp": null,
+     "attribute": null,
+     "traits": [],
+     "artist": "itohiro",
+     "revealed": "2026-05-12T06:51:53Z",
+     "rev": 186018,
+     "pv": 2,
+     "text": [
+      [
+       "Effect",
+       "While you have don't have [Weight Training] in the battle area, you can ignore this card's color requirements.\n[Main] Reveal the top 2 cards of your deck. Add 1 Black or Green card among them to the hand. Return the rest to the bottom of deck. Then, place this card in the battle area.\n[Main] <Delay>\n・1 of your Digimon may digivolve into a Black or Green Digimon card in your hand for its digivolution cost. When it would digivolve by this effect, reduce the cost by 2."
+      ],
+      [
+       "Security effect",
+       "[Security] Reveal the top 2 cards of your deck. Add 1 Black or Green card among them to the hand. Return the rest to the bottom of deck. Then, place this card in the battle area."
+      ]
+     ],
+     "art": [
+      {
+       "key": "LM-065",
+       "file": "images/LM-065.webp",
+       "v": "20261120080949",
+       "source": "LM-065.png@20261120080949"
+      }
+     ]
+    },
+    {
+     "n": "LM-066",
+     "name": "Zephagamon / Divine Tempest Ligero",
+     "jp": "ゼファーガモン",
+     "type": "Dual",
+     "colors": [
+      "Green"
+     ],
+     "rarity": "P",
+     "level": "6",
+     "cost": "6",
+     "dp": "13000",
+     "attribute": "Data",
+     "traits": [
+      "Magic Knight",
+      "Vortex Warriors",
+      "LIBERATOR"
+     ],
+     "artist": "Koma",
+     "revealed": "2026-05-12T06:51:53Z",
+     "rev": 186017,
+     "pv": 2,
+     "evo": "4",
+     "text": [
+      [
+       "Digivolve",
+       "Play cost 11 or higher w/[Vortex Warriors] trait: Cost 2"
+      ],
+      [
+       "Rule",
+       "[Rule] Trait: Has [Bird Dragon] Type."
+      ],
+      [
+       "Effect",
+       "<Piercing>\n<Vortex>\n<Blocker>\n[When Digivolving] [When Attacking] (Once Per Turn) You may unsuspend 1 Digimon. Then, this Digimon may battle 1 of your opponent's Digimon.\n[All Turns] (Once Per Turn) When this Digimon would leave the battle area other than by your effects, by suspending 1 Digimon, it doesn't leave."
+      ],
+      [
+       "Option side",
+       "When this card would be used, by suspending 2 Digimon, reduce the cost by 2.\n[Main] 1 of your opponent's Digimon or Tamers can't unsuspend until their turn ends. Then, for every 2 suspended Digimon, return 1 of their Digimon to the bottom of the deck."
+      ]
+     ],
+     "art": [
+      {
+       "key": "LM-066",
+       "file": "images/LM-066.webp",
+       "v": "20261120080954",
+       "source": "LM-066.png@20261120080954"
+      }
+     ]
+    },
+    {
+     "n": "LM-067",
+     "name": "Gundramon / Gewalt Schwärmer",
+     "jp": "ガンドラモン",
+     "type": "Dual",
+     "colors": [
+      "Black"
+     ],
+     "rarity": "P",
+     "level": "6",
+     "cost": "6",
+     "dp": "13000",
+     "attribute": "Virus",
+     "traits": [
+      "Machine",
+      "Three Musketeers",
+      "Titan",
+      "TS"
+     ],
+     "artist": "robomisutya",
+     "revealed": "2026-05-12T06:51:53Z",
+     "rev": 196958,
+     "pv": 2,
+     "evo": "4",
+     "text": [
+      [
+       "Digivolve",
+       "Lv.5 w/[Three Musketeers] in text or w/[TS] trait: Cost 4"
+      ],
+      [
+       "Effect",
+       "<Reboot>\n<Blocker>\n<Fragment (3)>\n[When Digivolving] [Counter] (Once Per Turn) Reveal the top 6 cards of your deck. You may play or use 1 play or use cost 6 or lower [Three Musketeers] text card among them without paying the cost. Return the rest to the bottom of the deck.\n[When Digivolving] [When Attacking] By trashing up to 3 [Three Musketeers] text cards from any of your Digimon's digivolution cards, for each one trashed, delete 1 of your opponent's play cost 7 or lower Digimon."
+      ],
+      [
+       "Option side",
+       "<Use Req. ([Three Musketeers] in text)>\n[Main] <De-Digivolve 3> 3 of your opponent's Digimon. Then, you may place 1 [Three Musketeers] trait card from your hand or trash as any of your Digimon's bottom digivolution card."
+      ]
+     ],
+     "art": [
+      {
+       "key": "LM-067",
+       "file": "images/LM-067.webp",
+       "v": "20261120080955",
+       "source": "LM-067.png@20261120080955"
+      }
+     ]
+    },
+    {
+     "n": "LM-068",
+     "name": "HeavyMetaldramon / Black Sabbath",
+     "jp": "ヘヴィーメタルドラモン",
+     "type": "Dual",
+     "colors": [
+      "Purple",
+      "Red"
+     ],
+     "rarity": "P",
+     "level": "6",
+     "cost": "6",
+     "dp": "13000",
+     "attribute": "Virus",
+     "traits": [
+      "Evil Dragon",
+      "LIBERATOR"
+     ],
+     "artist": "tessy",
+     "revealed": "2026-05-12T06:51:53Z",
+     "rev": 186021,
+     "pv": 2,
+     "evo": "5",
+     "text": [
+      [
+       "Digivolve",
+       "Lv.5 w/[Dark Dragon]/[Evil Dragon] trait: Cost 4"
+      ],
+      [
+       "Effect",
+       "<Security A. +1>\n[When Digivolving] [End of Attack] If your hand has 4 or fewer cards, you may play 1 level 4 or lower Digimon card with the [Evil], [Dark Dragon] or [Evil Dragon] trait from your trash to the field without paying the cost.\n[When Digivolving] [On Deletion] Trash 2 cards in your hand. Then, you may activate 1 [Main] effect on this card's Option side."
+      ],
+      [
+       "Option side",
+       "{Trash} [Your Turn] When one of your [Evil], [Dark Dragon] or [Evil Dragon] trait Digimon attacks, if your hand has 4 or fewer cards, you may use this card with the cost reduced by 3.\n[Main] Delete 1 of your opponent's Digimon with a level as high as the number of cards in your hand or higher."
+      ]
+     ],
+     "art": [
+      {
+       "key": "LM-068",
+       "file": "images/LM-068.webp",
+       "v": "20261120080955",
+       "source": "LM-068.png@20261120080955"
+      }
+     ]
+    },
+    {
+     "n": "BT20-013",
+     "reprint": true,
+     "name": "BaoHuckmon",
+     "jp": "バオハックモン",
+     "type": "Digimon",
+     "colors": [
+      "Red"
+     ],
+     "rarity": "C",
+     "level": "4",
+     "cost": "5",
+     "dp": "5000",
+     "attribute": "Data",
+     "traits": [
+      "Dinosaur"
+     ],
+     "artist": "GOSSAN",
+     "revealed": "2026-11-20T08:09:51Z",
+     "rev": 195292,
+     "pv": 2,
+     "evo": "2",
+     "text": [
+      [
+       "Effect",
+       "[Main] (Once Per Turn) You may play 1 Digimon with [Sistermon] or [Gankoomon] in its name from your hand with the play cost reduced by 2."
+      ],
+      [
+       "Inherited effect",
+       "[Your Turn] All of your Diigmon get +1000 DP."
+      ]
+     ],
+     "art": [
+      {
+       "key": "BT20-013_P1",
+       "file": "images/BT20-013_P1.webp",
+       "v": "20261120080951",
+       "source": "BT20-013_P1.png@20261120080951"
+      }
+     ]
+    },
+    {
+     "n": "BT21-046",
+     "reprint": true,
+     "name": "Dracomon (X Antibody)",
+     "jp": "ドラコモンX抗体",
+     "type": "Digimon",
+     "colors": [
+      "Green",
+      "Blue"
+     ],
+     "rarity": "R",
+     "level": "3",
+     "cost": "4",
+     "dp": "3000",
+     "attribute": "Data",
+     "traits": [
+      "Dragon",
+      "X Antibody"
+     ],
+     "artist": "toriyufu",
+     "revealed": "2026-11-20T08:09:52Z",
+     "rev": 190098,
+     "pv": 2,
+     "evo": "1",
+     "text": [
+      [
+       "Digivolve",
+       "[Dracomon]: Cost 0"
+      ],
+      [
+       "Effect",
+       "[Start of Your Main Phase] [When Digivolving] This Digimon may digivolve into [Coredramon] in the hand without paying the cost."
+      ],
+      [
+       "Inherited effect",
+       "[End of Your Turn] This Digimon and any of your other Digimon may DNA digivolve into a Digimon card in the hand."
+      ]
+     ],
+     "art": [
+      {
+       "key": "BT21-046_P1",
+       "file": "images/BT21-046_P1.webp",
+       "v": "20261120080952",
+       "source": "BT21-046_P1.png@20261120080952"
+      }
+     ]
+    },
+    {
+     "n": "BT22-005",
+     "egg": true,
+     "reprint": true,
+     "name": "Tsumemon",
+     "jp": "ツメモン",
+     "type": "Digi-Egg",
+     "colors": [
+      "Black"
+     ],
+     "rarity": "C",
+     "level": "2",
+     "cost": null,
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "Unidentified",
+      "CS"
+     ],
+     "artist": "koki",
+     "revealed": "2026-11-20T08:09:57Z",
+     "rev": 185971,
+     "pv": 2,
+     "text": [
+      [
+       "Inherited effect",
+       "[Your Turn] (Once Per Turn) When any of your Digimon with the [Unidentified] or [CS] trait are played, <Draw 1>"
+      ]
+     ],
+     "art": [
+      {
+       "key": "BT22-005_P1",
+       "file": "images/BT22-005_P1.webp",
+       "v": "20261120080957",
+       "source": "BT22-005_P1.png@20261120080957"
+      }
+     ]
+    },
+    {
+     "n": "BT23-013",
+     "reprint": true,
+     "name": "Jesmon",
+     "jp": "ジエスモン",
+     "type": "Digimon",
+     "colors": [
+      "Red"
+     ],
+     "rarity": "SR",
+     "level": "6",
+     "cost": "12",
+     "dp": "12000",
+     "attribute": "Data",
+     "traits": [
+      "Holy Warrior",
+      "Royal Knight",
+      "CS"
+     ],
+     "artist": "Moyasi",
+     "revealed": "2026-11-20T08:09:57Z",
+     "rev": 196768,
+     "pv": 2,
+     "evo": "4",
+     "text": [
+      [
+       "Digivolve",
+       "[SaviorHuckmon]/Lv.5 w/[CS] trait: Cost 3\nWhile opponent has a 10000 DP or higher Digimon, [Huckmon]: Cost 5"
+      ],
+      [
+       "Effect",
+       "<Rush>\n<Alliance>\n[When Digivolving] [When Attacking] You may play 1 [Atho, René & Por] Token or, from your hand or trash, 1 Digimon card with [Sistermon] in its name without paying the cost. This effect can't play cards with the same names as any of your Digimon.\n[Your Turn] (Once Per Turn) When any of your other Digimon are played, this Digimon may attack."
+      ]
+     ],
+     "art": [
+      {
+       "key": "BT23-013_P2",
+       "file": "images/BT23-013_P2.webp",
+       "v": "20261120080957",
+       "source": "BT23-013_P2.png@20261120080957"
+      }
+     ]
+    },
+    {
+     "n": "BT23-092",
+     "reprint": true,
+     "name": "Ice Archery",
+     "jp": "アイスアーチェリー",
+     "type": "Option",
+     "colors": [
+      "Blue"
+     ],
+     "rarity": "C",
+     "level": null,
+     "cost": "5",
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "CS"
+     ],
+     "artist": "poroze",
+     "revealed": "2026-11-20T08:09:57Z",
+     "rev": 187847,
+     "pv": 2,
+     "text": [
+      [
+       "Effect",
+       "While you have a Digimon or Tamer with the [CS] trait on the field, you can ignore this card's color requirements.\n[Main] Until your opponent's turn ends, 1 of their Digimon and 1 of their Tamers can't suspend. Then, place this card in the battle area.\n[Your Turn] When one of your [CS] trait Digimon attacks, <Delay>\n・Until your opponent's turn ends, 1 of their Digimon and 1 of their Tamers can't suspend."
+      ],
+      [
+       "Security effect",
+       "[Security] Until your opponent's turn ends, 1 of their Digimon and 1 of their Tamers can't suspend. Then, place this card in the battle area."
+      ]
+     ],
+     "art": [
+      {
+       "key": "BT23-092_P1",
+       "file": "images/BT23-092_P1.webp",
+       "v": "20261120080957",
+       "source": "BT23-092_P1.png@20261120080957"
+      }
+     ]
+    },
+    {
+     "n": "BT23-099",
+     "reprint": true,
+     "name": "The Sistermon Sisters Training Gym",
+     "jp": "シスタモン姉妹のトレーニングジム",
+     "type": "Option",
+     "colors": [
+      "White"
+     ],
+     "rarity": "U",
+     "level": null,
+     "cost": "2",
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "CS"
+     ],
+     "artist": "Tsunemi Aosa",
+     "revealed": "2026-11-20T08:09:59Z",
+     "rev": 190847,
+     "pv": 2,
+     "text": [
+      [
+       "Effect",
+       "While you have a Digimon with [Huckmon] in its name the field, you can ignore this card's color requirements.\n[Main] <Draw 1> Then, place this card in the battle area.\n[Your Turn] When any of your Digimon digivolve into a Digimon with [Huckmon] or [Jesmon] in its name, <Delay>\n・You may play 1 card with [Sistermon] in its name from your hand or trash without paying the cost."
+      ],
+      [
+       "Security effect",
+       "[Security] You may play 1 card with [Sistermon] in its name from your hand or trash without paying the cost. Then, place this card in the battle area."
+      ]
+     ],
+     "art": [
+      {
+       "key": "BT23-099_P1",
+       "file": "images/BT23-099_P1.webp",
+       "v": "20261120080959",
+       "source": "BT23-099_P1.png@20261120080959"
+      }
+     ]
+    },
+    {
+     "n": "BT24-018",
+     "reprint": true,
+     "name": "Styracomon",
+     "jp": "スティラコモン",
+     "type": "Digimon",
+     "colors": [
+      "Red"
+     ],
+     "rarity": "SR",
+     "level": "7",
+     "cost": "14",
+     "dp": "14000",
+     "attribute": "Data",
+     "traits": [
+      "Dragonkin",
+      "LIBERATOR"
+     ],
+     "artist": "Spareribs",
+     "revealed": "2026-11-20T08:10:00Z",
+     "rev": 187848,
+     "pv": 2,
+     "evo": "4",
+     "text": [
+      [
+       "Digivolve",
+       "While you have [Owen Dreadnought], [Lamiamon]: Cost 6"
+      ],
+      [
+       "Effect",
+       "<Progress>\n<Piercing>\n<Blocker>\n<Armor Purge>\n[When Digivolving] You may trash any 1 of your opponent's security cards. Then, this Digimon may unsuspend.\n[All Turns] (Once Per Turn) When your opponent's security stack is removed from, you may delete 1 of their Digimon.\n[All Turns] (Once Per Turn) When any of your [Reptile] or [Dragonkin] trait Digimon would leave the battle area, by deleting 1 of your opponent's lowest DP Digimon, they don't leave."
+      ]
+     ],
+     "art": [
+      {
+       "key": "BT24-018_P2",
+       "file": "images/BT24-018_P2.webp",
+       "v": "20261120081000",
+       "source": "BT24-018_P2.png@20261120081000"
+      }
+     ]
+    },
+    {
+     "n": "BT24-085",
+     "reprint": true,
+     "name": "Dan Yuki & Kanan Yuki",
+     "jp": "結城ダン＆結城カナン",
+     "type": "Tamer",
+     "colors": [
+      "Green",
+      "Red"
+     ],
+     "rarity": "SR",
+     "level": null,
+     "cost": "4",
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "ADAMAS",
+      "TS"
+     ],
+     "artist": "Tonamikanji",
+     "revealed": "2026-11-20T08:09:45Z",
+     "rev": 187849,
+     "pv": 2,
+     "text": [
+      [
+       "Effect",
+       "[Start of Your Main Phase] If you have 4 or less memory, gain 1 memory.\n[End of Your Turn] By suspending this Tamer, you may use 1 [TS] trait Option card with as high or lower a use cost as your opponent's memory from your hand without paying the cost. Then, 1 of your Digimon with the [TS] trait may attack."
+      ],
+      [
+       "Security effect",
+       "[Security] Play this card without paying the cost."
+      ]
+     ],
+     "art": [
+      {
+       "key": "BT24-085_P3",
+       "file": "images/BT24-085_P3.webp",
+       "v": "20261120080945",
+       "source": "BT24-085_P3.png@20261120080945"
+      }
+     ]
+    },
+    {
+     "n": "EX5-058",
+     "reprint": true,
+     "name": "Octomon",
+     "jp": "オクタモン",
+     "type": "Digimon",
+     "colors": [
+      "Purple"
+     ],
+     "rarity": "U",
+     "level": "4",
+     "cost": "5",
+     "dp": "5000",
+     "attribute": "Virus",
+     "traits": [
+      "Mollusk"
+     ],
+     "artist": "GOSSAN",
+     "revealed": "2026-11-20T08:10:02Z",
+     "rev": 194930,
+     "pv": 2,
+     "evo": "2",
+     "text": [
+      [
+       "Effect",
+       "[On Play] [When Digivolving] If there are 4 or more total Digimon, play 1 [Fujitsumon] Token suspended to your battle area. If there are 3 or fewer, play it suspended to your opponent's battle area."
+      ],
+      [
+       "Inherited effect",
+       "[All Turns] (Once Per Turn) When an effect plays an opponent's Digimon, gain 1 memory."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX5-058_P1",
+       "file": "images/EX5-058_P1.webp",
+       "v": "20261120081002",
+       "source": "EX5-058_P1.png@20261120081002"
+      }
+     ]
+    },
+    {
+     "n": "EX5-063",
+     "reprint": true,
+     "name": "Leviamon",
+     "jp": "リヴァイアモン",
+     "type": "Digimon",
+     "colors": [
+      "Purple"
+     ],
+     "rarity": "SR",
+     "level": "6",
+     "cost": "13",
+     "dp": "13000",
+     "attribute": "Virus",
+     "traits": [
+      "Demon Lord",
+      "Seven Great Demon Lords"
+     ],
+     "artist": "Hisashi Fujiwara",
+     "revealed": "2026-11-20T08:10:03Z",
+     "rev": 185972,
+     "pv": 2,
+     "evo": "5",
+     "text": [
+      [
+       "Effect",
+       "<Security A. +1>\n[On Play] [When Digivolving] If your opponent has as many or more total Digimon and Tamers as you, delete 1 of your opponent's highest level Digimon. Then, delete 1 of your opponent's lowest level Digimon.\n[All Turns] When an opponent's Digimon is deleted, gain 1 memory for each Digimon deleted."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX5-063_P3",
+       "file": "images/EX5-063_P3.webp",
+       "v": "20261120081003",
+       "source": "EX5-063_P3.png@20261120081003"
+      }
+     ]
+    },
+    {
+     "n": "EX7-051",
+     "reprint": true,
+     "name": "Sparrowmon",
+     "jp": "スパロウモン",
+     "type": "Digimon",
+     "colors": [
+      "Purple"
+     ],
+     "rarity": "R",
+     "level": "3",
+     "cost": "3",
+     "dp": "1000",
+     "attribute": "Data",
+     "traits": [
+      "Avian"
+     ],
+     "artist": "Takase",
+     "revealed": "2026-11-20T08:10:04Z",
+     "rev": 191806,
+     "pv": 2,
+     "evo": "0",
+     "text": [
+      [
+       "Digivolve",
+       "Lv.2 w/[Three Musketeers] in text: Cost 0"
+      ],
+      [
+       "Effect",
+       "[Start of Your Main Phase] By placing 1 Option card with the [Three Musketeers] trait from your hand or trash as 1 of your Digimon's bottom digivolution card, <Draw 1>"
+      ],
+      [
+       "Inherited effect",
+       "<Retaliation>"
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX7-051_P1",
+       "file": "images/EX7-051_P1.webp",
+       "v": "20261120081004",
+       "source": "EX7-051_P1.png@20261120081004"
+      }
+     ]
+    },
+    {
+     "n": "EX7-073",
+     "reprint": true,
+     "name": "BeelStarmon (X Antibody)",
+     "jp": "ベルスターモンX抗体",
+     "type": "Digimon",
+     "colors": [
+      "Purple"
+     ],
+     "rarity": "SEC",
+     "level": "6",
+     "cost": "12",
+     "dp": "12000",
+     "attribute": "Virus",
+     "traits": [
+      "Wizard",
+      "Three Musketeers",
+      "X Antibody"
+     ],
+     "artist": "k.Dra",
+     "revealed": "2026-11-20T08:10:04Z",
+     "rev": 187095,
+     "pv": 2,
+     "evo": "4",
+     "text": [
+      [
+       "Digivolve",
+       "Lv.6 w/[Three Musketeers] trait w/o [X Antibody] trait: Cost 1"
+      ],
+      [
+       "Effect",
+       "[When Digivolving] You may use 1 Option card with [Three Musketeers] in its text from your hand without paying the cost.\n[When Digivolving] [When Attacking] By trashing 2 cards with the [Three Musketeers] trait in this Digimon's digivolution cards, delete 1 of your opponent's Digimon with the highest level and trash the top card of your opponent's security stack."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX7-073_P3",
+       "file": "images/EX7-073_P3.webp",
+       "v": "20261120081004",
+       "source": "EX7-073_P3.png@20261120081004"
+      }
+     ]
+    },
+    {
+     "n": "P-229",
+     "reprint": true,
+     "name": "Unique Emblem: Narrative Ronde",
+     "jp": "ユニークエンブレム：御伽の輪舞",
+     "type": "Option",
+     "colors": [
+      "Yellow"
+     ],
+     "rarity": "P",
+     "level": null,
+     "cost": "2",
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "LIBERATOR"
+     ],
+     "artist": "Tonamikanji",
+     "revealed": "2026-11-20T08:10:05Z",
+     "rev": 187846,
+     "pv": 2,
+     "text": [
+      [
+       "Effect",
+       "[Main] Reveal the top 3 cards of your deck. Add 1 [Puppet] trait Digimon card and 1 [LIBERATOR] trait card among them to the hand. Return the rest to the bottom of the deck. Then, place this card in the battle area.\n[Your Turn] When any of your [Mirai Kinosaki]s are played, <Delay>\n・1 of your Digimon may digivolve into a level 6 or lower [LIBERATOR] trait card in the hand with the digivolution cost reduced by 3."
+      ],
+      [
+       "Security effect",
+       "[Security] Activate this card's [Main] effects."
+      ]
+     ],
+     "art": [
+      {
+       "key": "P-229_P1",
+       "file": "images/P-229_P1.webp",
+       "v": "20261120081005",
+       "source": "P-229_P1.png@20261120081005"
+      }
+     ]
+    },
+    {
+     "n": "P-232",
+     "reprint": true,
+     "name": "Unique Emblem: Melting Recital",
+     "jp": "ユニークエンブレム：融心の独奏",
+     "type": "Option",
+     "colors": [
+      "Purple"
+     ],
+     "rarity": "P",
+     "level": null,
+     "cost": "2",
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "LIBERATOR"
+     ],
+     "artist": "Tonamikanji",
+     "revealed": "2026-11-20T08:10:05Z",
+     "rev": 187850,
+     "pv": 2,
+     "text": [
+      [
+       "Effect",
+       "[Main] Reveal the top 3 cards of your deck. Add 1 [Evil], [Dark Dragon] or [Evil Dragon] trait Digimon card and 1 [LIBERATOR] trait card among them to the hand. Return the rest to the bottom of the deck. Then, place this card in the battle area.\n[Your Turn] When any of your [Yuuki]s are played, <Delay>\n・1 of your Digimon may digivolve into a level 6 or lower [LIBERATOR] trait card in the hand or trash with the digivolution cost reduced by 3."
+      ],
+      [
+       "Security effect",
+       "[Security] Activate this card's [Main] effects."
+      ]
+     ],
+     "art": [
+      {
+       "key": "P-232_P1",
+       "file": "images/P-232_P1.webp",
+       "v": "20261120081005",
+       "source": "P-232_P1.png@20261120081005"
+      }
+     ]
+    },
+    {
+     "n": "P-233",
+     "reprint": true,
+     "name": "Eri Karan",
+     "jp": "花嵐エリ",
+     "type": "Tamer",
+     "colors": [
+      "Blue"
+     ],
+     "rarity": "P",
+     "level": null,
+     "cost": "3",
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "App Driver",
+      "Appmon"
+     ],
+     "artist": null,
+     "revealed": "2026-11-20T08:10:06Z",
+     "rev": 187827,
+     "pv": 2,
+     "text": [
+      [
+       "Effect",
+       "[On Play] Reveal the top 3 cards of your deck. Add 1 [Game] trait card and 1 [Invincible], [Life] or [Entertainment] trait card among them to the hand. Return the rest to the bottom of the deck.\n[Your Turn] When any of your Digimon get linked to a [Game], [Life] or [Entertainment] trait card, by suspending this Tamer, gain 1 memory."
+      ],
+      [
+       "Security effect",
+       "[Security] Play this card without paying the cost."
+      ]
+     ],
+     "art": [
+      {
+       "key": "P-233_P2",
+       "file": "images/P-233_P2.webp",
+       "v": "20261120081006",
+       "source": "P-233_P2.png@20261120081006"
+      }
+     ]
+    },
+    {
+     "n": "P-234",
+     "reprint": true,
+     "name": "Yujin Ozora",
+     "jp": "大空勇仁",
+     "type": "Tamer",
+     "colors": [
+      "Black"
+     ],
+     "rarity": "P",
+     "level": null,
+     "cost": "3",
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "App Driver",
+      "Appmon",
+      "Leviathan"
+     ],
+     "artist": null,
+     "revealed": "2026-11-20T08:10:07Z",
+     "rev": 187828,
+     "pv": 2,
+     "text": [
+      [
+       "Effect",
+       "[On Play] Reveal the top 4 cards of your deck. Add 1 [System], [Navi], [Tool] or [Leviathan] trait card among them to the hand. Return the rest to the bottom of the deck.\n[Your Turn] When effects trash any of your Digimon's link cards, by suspending this Tamer, you may link 1 [System], [Navi], [Tool] or [Leviathan] trait card from your hand with the cost reduced by 2."
+      ]
+     ],
+     "art": [
+      {
+       "key": "P-234_P2",
+       "file": "images/P-234_P2.webp",
+       "v": "20261120081007",
+       "source": "P-234_P2.png@20261120081007"
+      }
+     ]
+    },
+    {
+     "n": "P-235",
+     "reprint": true,
+     "name": "Digital Accident Tactics Squad",
+     "jp": "Digital Accident Tactics Squad",
+     "type": "Option",
+     "colors": [
+      "Yellow"
+     ],
+     "rarity": "P",
+     "level": null,
+     "cost": "3",
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "DATA SQUAD"
+     ],
+     "artist": null,
+     "revealed": "2026-11-20T08:10:08Z",
+     "rev": 187829,
+     "pv": 2,
+     "text": [
+      [
+       "Effect",
+       "<Use Req. ([DATA SQUAD] trait)>\n[Main] Reveal the top 3 cards of your deck. Add 1 card with the [DATA SQUAD] trait among them to the hand. Return the rest to the bottom of the deck. Then, place this card in the battle area.\n[Main] <Delay>\n・Gain 2 memory."
+      ],
+      [
+       "Security effect",
+       "[Security] Place this card in the battle area."
+      ]
+     ],
+     "art": [
+      {
+       "key": "P-235_P2",
+       "file": "images/P-235_P2.webp",
+       "v": "20261120081008",
+       "source": "P-235_P2.png@20261120081008"
+      }
+     ]
+    },
+    {
+     "n": "P-236",
+     "reprint": true,
+     "name": "Glowing Dawn",
+     "jp": "Glowing Dawn",
+     "type": "Option",
+     "colors": [
+      "Green"
+     ],
+     "rarity": "P",
+     "level": null,
+     "cost": "3",
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "Glowing Dawn",
+      "BEATBREAK"
+     ],
+     "artist": null,
+     "revealed": "2026-11-20T08:10:09Z",
+     "rev": 187830,
+     "pv": 2,
+     "text": [
+      [
+       "Effect",
+       "<Use Req. ([Glowing Dawn] trait)>\n[Main] Reveal the top 3 cards of your deck. Add 1 card with the [Glowing Dawn] trait among them to the hand. Return the rest to the bottom of the deck. Then, place this card in the battle area.\n[Main] <Delay>\n・Gain 2 memory."
+      ],
+      [
+       "Security effect",
+       "[Security] Place this card in the battle area."
+      ]
+     ],
+     "art": [
+      {
+       "key": "P-236_P2",
+       "file": "images/P-236_P2.webp",
+       "v": "20261120081009",
+       "source": "P-236_P2.png@20261120081009"
+      }
+     ]
+    },
+    {
+     "n": "P-237",
+     "reprint": true,
+     "name": "Unique Emblem: Machina's Ascension",
+     "jp": "ユニークエンブレム：偽神の天昇",
+     "type": "Option",
+     "colors": [
+      "Green",
+      "Black"
+     ],
+     "rarity": "P",
+     "level": null,
+     "cost": "3",
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "LIBERATOR"
+     ],
+     "artist": "Tonamikanji",
+     "revealed": "2026-11-20T08:10:09Z",
+     "rev": 187831,
+     "pv": 2,
+     "text": [
+      [
+       "Effect",
+       "<Use Req. ([Maquinamon] in text)>\n[Main] You may play 1 [Maquinamon] or [Unchained] from your hand or trash without paying the cost. Then, place this card in the battle area.\n[All Turns] When any of your [Unchained] are played, <Delay>\n・1 of your Digimon may digivolve into a level 6 or lower Digimon card with [Maquinamon] in its text in the hand without paying the cost."
+      ],
+      [
+       "Security effect",
+       "[Security] Activate this card's [Main] effects."
+      ]
+     ],
+     "art": [
+      {
+       "key": "P-237_P2",
+       "file": "images/P-237_P2.webp",
+       "v": "20261120081009",
+       "source": "P-237_P2.png@20261120081009"
+      }
+     ]
+    },
+    {
+     "n": "P-238",
+     "reprint": true,
+     "name": "Destruction Cannon",
+     "jp": "デストロイキャノン",
+     "type": "Option",
+     "colors": [
+      "Purple"
+     ],
+     "rarity": "P",
+     "level": null,
+     "cost": "5",
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "CS"
+     ],
+     "artist": "poroze",
+     "revealed": "2026-11-20T08:10:09Z",
+     "rev": 187832,
+     "pv": 2,
+     "text": [
+      [
+       "Effect",
+       "<Use Req. ([CS] trait)>\n[Main] Delete 1 of your opponent’s level 6 or lower Digimon. Then, place this card in the battle area.\n[Your Turn] When one of your [CS] trait Digimon attacks, <Delay>\n・Delete 1 of your opponent’s level 6 or lower Digimon."
+      ],
+      [
+       "Security effect",
+       "[Security] Delete 1 of your opponent’s level 6 or lower Digimon. Then, place this card in the battle area."
+      ]
+     ],
+     "art": [
+      {
+       "key": "P-238_P2",
+       "file": "images/P-238_P2.webp",
+       "v": "20261120081009",
+       "source": "P-238_P2.png@20261120081009"
+      }
+     ]
+    },
+    {
+     "n": "P-239",
+     "reprint": true,
+     "name": "DemiDevimon",
+     "jp": "ピコデビモン",
+     "type": "Digimon",
+     "colors": [
+      "Purple"
+     ],
+     "rarity": "P",
+     "level": "3",
+     "cost": "4",
+     "dp": "3000",
+     "attribute": "Virus",
+     "traits": [
+      "Evil"
+     ],
+     "artist": "Kuromori maya",
+     "revealed": "2026-11-20T08:10:11Z",
+     "rev": 188028,
+     "pv": 2,
+     "evo": "0",
+     "text": [
+      [
+       "Effect",
+       "<Blocker>\n[On Deletion] By placing this Digimon card as the bottom digivolution card of 1 of your Digimon with [Myotismon] in its text, that Digimon may digivolve into a Digimon card with [Myotismon] in its name in your hand without paying the cost."
+      ],
+      [
+       "Inherited effect",
+       "[On Deletion] By trashing 1 card in your hand, delete 1 of your opponent's level 4 or lower Digimon."
+      ]
+     ],
+     "art": [
+      {
+       "key": "P-239_P2",
+       "file": "images/P-239_P2.webp",
+       "v": "20261120081011",
+       "source": "P-239_P2.png@20261120081011"
+      }
+     ]
+    },
+    {
+     "n": "P-240",
+     "reprint": true,
+     "name": "Arcturusmon",
+     "jp": "アルクトゥルスモン",
+     "type": "Digimon",
+     "colors": [
+      "Purple",
+      "Black"
+     ],
+     "rarity": "P",
+     "level": "6",
+     "cost": "13",
+     "dp": "13000",
+     "attribute": "Virus",
+     "traits": [
+      "Dragonkin",
+      "VB"
+     ],
+     "artist": "Moyasi",
+     "revealed": "2026-11-20T08:10:10Z",
+     "rev": 190104,
+     "pv": 2,
+     "evo": "5",
+     "text": [
+      [
+       "Assembly",
+       "[Assembly -6] Lv.5 × Lv.4 × Lv.3, all w/[Gammamon] in text or w/[VB] trait"
+      ],
+      [
+       "Effect",
+       "<Collision>\n<Piercing>\n<Reboot>\n<Blocker>\n[On Play] [When Digivolving] <De-Digivolve 3> 1 of your opponent's Digimon. Then, by placing 2 cards with [Gammamon] in its text or the [VB] trait from your trash as this Digimon's bottom digivolution cards, give 1 of your opponent's Digimon \"[Start of Your Main Phase] This Digimon attacks.\" until their turn ends.\n[On Deletion] You may play 1 [Proximamon] from your hand or trash without paying the cost."
+      ],
+      [
+       "Inherited effect",
+       "[Opponent's Turn] (Once Per Turn) When one of your opponent's Digimon attacks, you may change the attack target to this Digimon."
+      ]
+     ],
+     "art": [
+      {
+       "key": "P-240_P2",
+       "file": "images/P-240_P2.webp",
+       "v": "20261120081010",
+       "source": "P-240_P2.png@20261120081010"
+      }
+     ]
+    },
+    {
+     "n": "P-241",
+     "reprint": true,
+     "name": "Yujin Ozora",
+     "jp": "大空勇仁",
+     "type": "Tamer",
+     "colors": [
+      "Green"
+     ],
+     "rarity": "P",
+     "level": null,
+     "cost": "4",
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "App Driver",
+      "Appmon"
+     ],
+     "artist": null,
+     "revealed": "2026-11-20T08:10:11Z",
+     "rev": 194385,
+     "pv": 2,
+     "text": [
+      [
+       "Rule",
+       "[Rule] Trait: Has [Leviathan]."
+      ],
+      [
+       "Effect",
+       "[Start of Your Turn] If you have 2 or less memory, set it to 3.\n[Your Turn] When any of your Digimon get linked, by suspending this Tamer, 1 of your Digimon with the [Appmon] trait gains <Vortex> and +3000 DP for the turn. Then, 1 of your Digimon may app fuse into a Digimon card in the hand."
+      ],
+      [
+       "Security effect",
+       "[Security] Play this card without paying the cost."
+      ]
+     ],
+     "art": [
+      {
+       "key": "P-241_P2",
+       "file": "images/P-241_P2.webp",
+       "v": "20261120081011",
+       "source": "P-241_P2.png@20261120081011"
+      }
+     ]
+    },
+    {
+     "n": "P-242",
+     "reprint": true,
+     "name": "Rei Katsura",
+     "jp": "桂レイ",
+     "type": "Tamer",
+     "colors": [
+      "Purple"
+     ],
+     "rarity": "P",
+     "level": null,
+     "cost": "4",
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "App Driver",
+      "Appmon"
+     ],
+     "artist": null,
+     "revealed": "2026-11-20T08:10:01Z",
+     "rev": 188031,
+     "pv": 2,
+     "text": [
+      [
+       "Effect",
+       "[Start of Your Main Phase] By trashing 1 [System], [Life (App Name)] or [Transmutation (App Name)] trait card from your hand, <Draw 1> and gain 1 memory.\n[Main] By suspending this Tamer, you may link 1 [System], [Life (App Name)] or [Transmutation (App Name)] trait card from your trash to 1 of your Digimon with the cost reduced by 1."
+      ],
+      [
+       "Security effect",
+       "[Security] Play this card without paying the cost."
+      ]
+     ],
+     "art": [
+      {
+       "key": "P-242_P2",
+       "file": "images/P-242_P2.webp",
+       "v": "20261120081001",
+       "source": "P-242_P2.png@20261120081001"
+      }
+     ]
+    },
+    {
+     "n": "P-243",
+     "reprint": true,
+     "name": "Digiseabass",
+     "jp": "デジカル",
+     "type": "Option",
+     "colors": [
+      "Black"
+     ],
+     "rarity": "P",
+     "level": null,
+     "cost": "3",
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "DM"
+     ],
+     "artist": null,
+     "revealed": "2026-11-20T08:10:13Z",
+     "rev": 188032,
+     "pv": 2,
+     "text": [
+      [
+       "Effect",
+       "<Use Req. ([DM] trait)>\n[Main] By trashing 1 card in your hand, <Draw 2> Then, place this card in the battle area.\n[Start of Your Turn] If your opponent has a Digimon, <Delay>\n・By returning 1 [DM] trait Digimon card from trash to the top of your deck, you may play 1 play cost of 3 or lower [DM] trait card from your trash without paying the cost."
+      ],
+      [
+       "Security effect",
+       "[Security] You may play 1 play cost of 3 or lower [DM] trait card from your hand or trash without paying the cost."
+      ]
+     ],
+     "art": [
+      {
+       "key": "P-243_P2",
+       "file": "images/P-243_P2.webp",
+       "v": "20261120081013",
+       "source": "P-243_P2.png@20261120081013"
+      }
+     ]
+    },
+    {
+     "n": "P-244",
+     "reprint": true,
+     "name": "Unique Emblem: Ragnarok Attainer",
+     "jp": "ユニークエンブレム：終焉の到達者",
+     "type": "Option",
+     "colors": [
+      "Black"
+     ],
+     "rarity": "P",
+     "level": null,
+     "cost": "3",
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "LIBERATOR"
+     ],
+     "artist": "Tonamikanji",
+     "revealed": "2026-11-20T08:10:14Z",
+     "rev": 188033,
+     "pv": 2,
+     "text": [
+      [
+       "Effect",
+       "[Main] You may play 1 [Vemmon] or [Zenith] from your hand or trash without paying the cost. Then, place this card in the battle area.\n[All Turns] When effects place [Vemmon] as any of your Digimon's digivolution cards, <Delay>\n・1 of your Digimon with [Vemmon] in its text may digivolve into a Digimon card with [Vemmon] in its text in the hand or trash with the cost reduced by 3."
+      ],
+      [
+       "Security effect",
+       "[Security] Activate this card's [Main] effects."
+      ]
+     ],
+     "art": [
+      {
+       "key": "P-244_P2",
+       "file": "images/P-244_P2.webp",
+       "v": "20261120081014",
+       "source": "P-244_P2.png@20261120081014"
+      }
+     ]
+    },
+    {
+     "n": "ST22-13",
+     "reprint": true,
+     "name": "GrandGalemon",
+     "jp": "グランゲイルモン",
+     "type": "Digimon",
+     "colors": [
+      "Green"
+     ],
+     "rarity": "SR",
+     "level": "5",
+     "cost": "7",
+     "dp": "7000",
+     "attribute": "Data",
+     "traits": [
+      "Bird Dragon",
+      "Vortex Warriors",
+      "LIBERATOR"
+     ],
+     "artist": "E X tiger",
+     "revealed": "2026-11-20T08:10:06Z",
+     "rev": 187842,
+     "pv": 2,
+     "evo": "3",
+     "text": [
+      [
+       "Effect",
+       "<Fortitude>\n<Vortex>\n[On Play] [When Digivolving] [When Attacking] You may suspend 1 Digimon. Then, this Digimon gains +3000 DP for the turn."
+      ],
+      [
+       "Inherited effect",
+       "[When Attacking] (Once Per Turn) If your opponent has no unsuspended Digimon, this Digimon with the [Vortex Warriors] trait may unsuspend."
+      ]
+     ],
+     "art": [
+      {
+       "key": "ST22-13_P1",
+       "file": "images/ST22-13_P1.webp",
+       "v": "20261120081006",
+       "source": "ST22-13_P1.png@20261120081006"
       }
      ]
     }
