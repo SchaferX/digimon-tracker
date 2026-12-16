@@ -1,5 +1,5 @@
 window.DCG_DATA = {
- "changed": "2026-12-16T15:56:53.259Z",
+ "changed": "2026-12-16T23:26:26.146Z",
  "sets": [
   {
    "code": "PROMO",
@@ -10251,7 +10251,7 @@ window.DCG_DATA = {
      ],
      "artist": "Moyasi",
      "revealed": "2026-10-25T06:23:53Z",
-     "rev": 195734,
+     "rev": 197490,
      "pv": 2,
      "evo": "3",
      "text": [
@@ -12252,7 +12252,7 @@ window.DCG_DATA = {
      ],
      "artist": "GOSSAN",
      "revealed": "2026-12-16T06:21:52Z",
-     "rev": 197480,
+     "rev": 197489,
      "pv": 2,
      "evo": "3",
      "text": [
