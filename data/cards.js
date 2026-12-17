@@ -1,5 +1,5 @@
 window.DCG_DATA = {
- "changed": "2026-12-16T23:26:26.146Z",
+ "changed": "2026-12-17T01:41:48.211Z",
  "sets": [
   {
    "code": "PROMO",
@@ -41,7 +41,7 @@ window.DCG_DATA = {
      },
      "revealed": "2026-08-31T13:46:48Z",
      "rev": 191988,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Inherited effect",
@@ -86,7 +86,7 @@ window.DCG_DATA = {
      },
      "revealed": "2026-08-31T13:46:48Z",
      "rev": 191989,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Inherited effect",
@@ -133,7 +133,7 @@ window.DCG_DATA = {
      },
      "revealed": "2026-08-31T13:46:48Z",
      "rev": 191987,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Inherited effect",
@@ -179,8 +179,14 @@ window.DCG_DATA = {
      },
      "revealed": "2026-08-31T13:46:46Z",
      "rev": 191983,
-     "pv": 2,
+     "pv": 3,
      "evo": "1",
+     "evoFrom": [
+      [
+       "1",
+       "Lv.2 Blue or Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -233,8 +239,17 @@ window.DCG_DATA = {
      },
      "revealed": "2026-08-31T13:46:47Z",
      "rev": 191984,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Yellow or Blue"
+      ]
+     ],
+     "form": [
+      "Hybrid"
+     ],
      "text": [
       [
        "Effect",
@@ -285,8 +300,14 @@ window.DCG_DATA = {
      },
      "revealed": "2026-08-31T13:46:48Z",
      "rev": 191985,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.3 Purple or Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -341,8 +362,14 @@ window.DCG_DATA = {
      },
      "revealed": "2026-11-30T09:37:17Z",
      "rev": 197213,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.4 Red or Yellow"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -355,6 +382,10 @@ window.DCG_DATA = {
       [
        "Effect",
        "<Raid>\n<Armor Purge>\n[When Digivolving] You may play 1 [Xros Heart] trait Tamer card from your hand without paying the cost. Then, if [OmniShoutmon] or [X Antibody] is in this Digimon's digivolution cards, by attacking with this Digimon, it gains <Piercing> and <Security A. +1> for the turn."
+      ],
+      [
+       "Option color requirement",
+       "Red"
       ],
       [
        "Option side",
@@ -400,8 +431,14 @@ window.DCG_DATA = {
      },
      "revealed": "2026-11-30T09:37:20Z",
      "rev": 197243,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Blue"
+      ]
+     ],
      "text": [
       [
        "Rule",
@@ -456,8 +493,14 @@ window.DCG_DATA = {
      },
      "revealed": "2026-11-30T09:37:19Z",
      "rev": 197232,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.4 Yellow or Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -466,6 +509,10 @@ window.DCG_DATA = {
       [
        "Effect",
        "<Barrier>\n<Decode (Lv.5 or lower w/[Agumon]/[Greymon] in name)>\n[When Digivolving] You may play 1 yellow or red Tamer card from your hand without paying the cost. Then, if [RizeGreymon] or [X Antibody] is in this Digimon's digivolution cards, you may activate 1 [Main] effect on this card's Option side."
+      ],
+      [
+       "Option color requirement",
+       "Yellow"
       ],
       [
        "Option side",
@@ -509,7 +556,7 @@ window.DCG_DATA = {
      },
      "revealed": "2026-11-30T09:37:19Z",
      "rev": 197238,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -558,7 +605,7 @@ window.DCG_DATA = {
      },
      "revealed": "2026-11-30T09:37:19Z",
      "rev": 197252,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -612,7 +659,7 @@ window.DCG_DATA = {
      },
      "revealed": "2026-11-30T09:37:21Z",
      "rev": 197268,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -686,7 +733,7 @@ window.DCG_DATA = {
      "artist": "tyuga",
      "revealed": "2026-09-01T06:23:51Z",
      "rev": 192666,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Inherited effect",
@@ -728,7 +775,7 @@ window.DCG_DATA = {
      "artist": "Tonamikanji",
      "revealed": "2026-09-10T05:54:49Z",
      "rev": 192667,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Rule",
@@ -775,7 +822,7 @@ window.DCG_DATA = {
      "artist": "SENNSU",
      "revealed": "2026-09-06T07:08:00Z",
      "rev": 192668,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Inherited effect",
@@ -815,7 +862,7 @@ window.DCG_DATA = {
      "artist": "naru",
      "revealed": "2026-09-14T12:34:05Z",
      "rev": 192669,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Inherited effect",
@@ -857,7 +904,7 @@ window.DCG_DATA = {
      "artist": "koki",
      "revealed": "2026-09-07T12:54:23Z",
      "rev": 192670,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Inherited effect",
@@ -901,7 +948,7 @@ window.DCG_DATA = {
      "artist": "Spareribs",
      "revealed": "2026-09-02T05:32:45Z",
      "rev": 192671,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Inherited effect",
@@ -942,8 +989,14 @@ window.DCG_DATA = {
      "artist": "tyuga",
      "revealed": "2026-09-01T06:23:42Z",
      "rev": 192672,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Red"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -988,8 +1041,14 @@ window.DCG_DATA = {
      "artist": "Souichirou Gunjima",
      "revealed": "2026-09-07T12:52:55Z",
      "rev": 192673,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -1039,8 +1098,14 @@ window.DCG_DATA = {
      "artist": "NAOKI AKAMINE",
      "revealed": "2026-09-03T06:03:23Z",
      "rev": 192674,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Red"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -1085,8 +1150,14 @@ window.DCG_DATA = {
      "artist": "tyuga",
      "revealed": "2026-09-01T06:23:30Z",
      "rev": 192675,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Red"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -1132,8 +1203,14 @@ window.DCG_DATA = {
      "artist": "NAOKI AKAMINE",
      "revealed": "2026-09-03T06:03:42Z",
      "rev": 192676,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -1183,8 +1260,14 @@ window.DCG_DATA = {
      "artist": "NAOKI AKAMINE",
      "revealed": "2026-09-03T06:04:08Z",
      "rev": 192677,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -1233,8 +1316,14 @@ window.DCG_DATA = {
      "artist": "tyuga",
      "revealed": "2026-09-01T06:23:18Z",
      "rev": 192678,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Red"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -1281,8 +1370,14 @@ window.DCG_DATA = {
      "artist": "NAOKI AKAMINE",
      "revealed": "2026-09-03T12:30:37Z",
      "rev": 196800,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.5 Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -1338,8 +1433,14 @@ window.DCG_DATA = {
      "artist": "tyuga",
      "revealed": "2026-09-01T12:30:33Z",
      "rev": 196801,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.5 Red"
+      ]
+     ],
      "text": [
       [
        "Assembly",
@@ -1400,8 +1501,14 @@ window.DCG_DATA = {
      "artist": "toriyufu",
      "revealed": "2026-09-12T06:02:12Z",
      "rev": 196802,
-     "pv": 2,
+     "pv": 3,
      "evo": "5",
+     "evoFrom": [
+      [
+       "5",
+       "Lv.6 Red or Blue"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -1463,8 +1570,14 @@ window.DCG_DATA = {
      "artist": "Tonamikanji",
      "revealed": "2026-09-10T05:54:37Z",
      "rev": 196829,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Blue"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -1514,8 +1627,14 @@ window.DCG_DATA = {
      "artist": "SENNSU",
      "revealed": "2026-09-08T05:11:56Z",
      "rev": 192683,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.3 Blue or Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -1565,8 +1684,14 @@ window.DCG_DATA = {
      "artist": "Tonamikanji",
      "revealed": "2026-09-10T05:54:19Z",
      "rev": 192684,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Blue"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -1617,8 +1742,17 @@ window.DCG_DATA = {
      "artist": "Souichirou Gunjima",
      "revealed": "2026-08-27T12:32:01Z",
      "rev": 196803,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.3 Blue or Yellow"
+      ]
+     ],
+     "form": [
+      "Armor Form"
+     ],
      "text": [
       [
        "Digivolve",
@@ -1684,8 +1818,14 @@ window.DCG_DATA = {
      "artist": "BIRU YAMAGUCHI",
      "revealed": "2026-09-08T05:12:26Z",
      "rev": 192686,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.4 Blue or Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -1735,8 +1875,14 @@ window.DCG_DATA = {
      "artist": "Tonamikanji",
      "revealed": "2026-09-10T05:54:29Z",
      "rev": 192687,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Blue"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -1787,8 +1933,14 @@ window.DCG_DATA = {
      "artist": "Tonamikanji",
      "revealed": "2026-09-10T12:45:37Z",
      "rev": 196804,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.5 Blue"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -1844,8 +1996,14 @@ window.DCG_DATA = {
      "artist": "Moyasi",
      "revealed": "2026-09-08T06:03:29Z",
      "rev": 192689,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Blue or Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -1892,8 +2050,14 @@ window.DCG_DATA = {
      "artist": "k.Dra",
      "revealed": "2026-09-14T05:29:50Z",
      "rev": 194390,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Yellow"
+      ]
+     ],
      "text": [
       [
        "Rule",
@@ -1943,8 +2107,14 @@ window.DCG_DATA = {
      "artist": "SENNSU",
      "revealed": "2026-09-06T07:08:10Z",
      "rev": 196830,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Yellow"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -1993,8 +2163,14 @@ window.DCG_DATA = {
      "artist": "GOSSAN",
      "revealed": "2026-09-09T05:08:46Z",
      "rev": 192692,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Yellow or Black"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -2039,8 +2215,14 @@ window.DCG_DATA = {
      "artist": "GOSSAN",
      "revealed": "2026-09-09T05:08:20Z",
      "rev": 192693,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Yellow or Black"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -2087,8 +2269,17 @@ window.DCG_DATA = {
      "artist": "k.Dra",
      "revealed": "2026-09-14T05:30:03Z",
      "rev": 192694,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.3 Yellow or Red"
+      ]
+     ],
+     "form": [
+      "Armor Form"
+     ],
      "text": [
       [
        "Digivolve",
@@ -2142,8 +2333,14 @@ window.DCG_DATA = {
      "artist": "SENNSU",
      "revealed": "2026-09-06T07:08:19Z",
      "rev": 192695,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Yellow"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -2192,8 +2389,14 @@ window.DCG_DATA = {
      "artist": "GOSSAN",
      "revealed": "2026-09-09T05:08:01Z",
      "rev": 192696,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Yellow or Black"
+      ]
+     ],
      "text": [
       [
        "Assembly",
@@ -2237,8 +2440,14 @@ window.DCG_DATA = {
      "artist": "SENNSU",
      "revealed": "2026-09-06T07:24:18Z",
      "rev": 192697,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Yellow"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -2282,8 +2491,14 @@ window.DCG_DATA = {
      "artist": "k.Dra",
      "revealed": "2026-09-14T05:30:16Z",
      "rev": 192698,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.4 Yellow or Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -2333,8 +2548,14 @@ window.DCG_DATA = {
      "artist": "Moyasi",
      "revealed": "2026-09-13T19:21:26Z",
      "rev": 192699,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.4 Yellow"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -2383,8 +2604,14 @@ window.DCG_DATA = {
      "artist": "GOSSAN",
      "revealed": "2026-09-09T06:13:57Z",
      "rev": 192700,
-     "pv": 2,
+     "pv": 3,
      "evo": "5",
+     "evoFrom": [
+      [
+       "5",
+       "Lv.5 Yellow or Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -2431,8 +2658,14 @@ window.DCG_DATA = {
      "artist": "SENNSU",
      "revealed": "2026-09-06T12:31:58Z",
      "rev": 196805,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.5 Yellow"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -2489,8 +2722,14 @@ window.DCG_DATA = {
      "artist": "k.Dra",
      "revealed": "2026-09-14T06:27:30Z",
      "rev": 196806,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Yellow or Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -2545,8 +2784,14 @@ window.DCG_DATA = {
      "artist": "Kazumasa Yasukuni",
      "revealed": "2026-09-07T05:51:17Z",
      "rev": 192703,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Green"
+      ]
+     ],
      "text": [
       [
        "Rule",
@@ -2554,7 +2799,7 @@ window.DCG_DATA = {
       ],
       [
        "Effect",
-       "[On Play] Reveal the top 3 cards of your deck. Add 1 card with [Leopardmon] in its text and 1 Digimon card with &#91;Beast], &#91;Animal] or &#91;Sovereign], other than [Sea Animal], in any of its traits among them to the hand. Return the rest to the bottom of the deck."
+       "[On Play] Reveal the top 3 cards of your deck. Add 1 card with [Leopardmon] in its text and 1 Digimon card with [Beast], [Animal] or [Sovereign], other than [Sea Animal], in any of its traits among them to the hand. Return the rest to the bottom of the deck."
       ],
       [
        "Inherited effect",
@@ -2596,8 +2841,14 @@ window.DCG_DATA = {
      "artist": "SENNSU",
      "revealed": "2026-09-08T05:12:50Z",
      "rev": 192704,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.3 Green or Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -2646,8 +2897,14 @@ window.DCG_DATA = {
      "artist": "Kazumasa Yasukuni",
      "revealed": "2026-09-07T05:52:30Z",
      "rev": 192705,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Green"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -2693,8 +2950,14 @@ window.DCG_DATA = {
      "artist": "BIRU YAMAGUCHI",
      "revealed": "2026-09-08T05:13:31Z",
      "rev": 192706,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.4 Green or Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -2743,12 +3006,18 @@ window.DCG_DATA = {
      "artist": "Kazumasa Yasukuni",
      "revealed": "2026-09-07T05:52:01Z",
      "rev": 192707,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Green"
+      ]
+     ],
      "text": [
       [
        "Effect",
-       "<Alliance>\n[When Digivolving] [When Attacking] (Once Per Turn) You may play 1 play cost 4 or lower Digimon card with &#91;Beast], &#91;Animal] or &#91;Sovereign], other than [Sea Animal], in any of its traits from your hand without paying the cost."
+       "<Alliance>\n[When Digivolving] [When Attacking] (Once Per Turn) You may play 1 play cost 4 or lower Digimon card with [Beast], [Animal] or [Sovereign], other than [Sea Animal], in any of its traits from your hand without paying the cost."
       ],
       [
        "Inherited effect",
@@ -2784,8 +3053,14 @@ window.DCG_DATA = {
      "artist": "Kazumasa Yasukuni",
      "revealed": "2026-09-07T06:05:54Z",
      "rev": 196807,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.5 Green"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -2841,8 +3116,14 @@ window.DCG_DATA = {
      "artist": "Moyasi",
      "revealed": "2026-09-08T06:03:40Z",
      "rev": 192709,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Green or Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -2892,8 +3173,14 @@ window.DCG_DATA = {
      "artist": "IWAO",
      "revealed": "2026-09-08T12:31:47Z",
      "rev": 196808,
-     "pv": 2,
+     "pv": 3,
      "evo": "5",
+     "evoFrom": [
+      [
+       "5",
+       "Lv.6 Green or Red or Blue"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -2944,8 +3231,14 @@ window.DCG_DATA = {
      "artist": "koki",
      "revealed": "2026-09-04T05:11:23Z",
      "rev": 192711,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Black"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -2990,8 +3283,14 @@ window.DCG_DATA = {
      "artist": "GOSSAN",
      "revealed": "2026-09-05T12:48:46Z",
      "rev": 196832,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Black"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -3036,8 +3335,14 @@ window.DCG_DATA = {
      "artist": "Souichirou Gunjima",
      "revealed": "2026-09-05T06:01:33Z",
      "rev": 192713,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Black"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -3085,8 +3390,14 @@ window.DCG_DATA = {
      "artist": "Spareribs",
      "revealed": "2026-09-15T05:03:04Z",
      "rev": 192714,
-     "pv": 2,
+     "pv": 3,
      "evo": "1",
+     "evoFrom": [
+      [
+       "1",
+       "Lv.2 Black or Yellow"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -3135,8 +3446,14 @@ window.DCG_DATA = {
      "artist": "kaz",
      "revealed": "2026-09-13T19:20:49Z",
      "rev": 192715,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Black"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -3181,8 +3498,14 @@ window.DCG_DATA = {
      "artist": "GOSSAN",
      "revealed": "2026-09-05T12:48:58Z",
      "rev": 192716,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Black"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -3227,8 +3550,14 @@ window.DCG_DATA = {
      "artist": "Moyasi",
      "revealed": "2026-09-05T06:01:49Z",
      "rev": 192717,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Black"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -3273,8 +3602,14 @@ window.DCG_DATA = {
      "artist": "koki",
      "revealed": "2026-09-04T05:11:43Z",
      "rev": 192718,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Black or Yellow"
+      ]
+     ],
      "text": [
       [
        "Rule",
@@ -3323,8 +3658,14 @@ window.DCG_DATA = {
      "artist": "kaz",
      "revealed": "2026-09-13T19:21:06Z",
      "rev": 192719,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Black or Yellow"
+      ]
+     ],
      "text": [
       [
        "Rule",
@@ -3376,8 +3717,14 @@ window.DCG_DATA = {
      "artist": "Spareribs",
      "revealed": "2026-09-15T05:03:17Z",
      "rev": 192720,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.3 Black or Yellow"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -3426,8 +3773,14 @@ window.DCG_DATA = {
      "artist": "GOSSAN",
      "revealed": "2026-09-05T12:49:09Z",
      "rev": 192721,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Black"
+      ]
+     ],
      "text": [
       [
        "Rule",
@@ -3479,8 +3832,14 @@ window.DCG_DATA = {
      "artist": "Spareribs",
      "revealed": "2026-09-15T05:03:33Z",
      "rev": 195413,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.4 Black or Yellow"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -3529,8 +3888,14 @@ window.DCG_DATA = {
      "artist": "BIRU YAMAGUCHI",
      "revealed": "2026-09-05T06:02:21Z",
      "rev": 192723,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -3573,8 +3938,14 @@ window.DCG_DATA = {
      "artist": "koki",
      "revealed": "2026-09-04T05:12:06Z",
      "rev": 192724,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Black"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -3617,8 +3988,14 @@ window.DCG_DATA = {
      "artist": "Spareribs",
      "revealed": "2026-09-15T06:01:17Z",
      "rev": 197210,
-     "pv": 2,
+     "pv": 3,
      "evo": "5",
+     "evoFrom": [
+      [
+       "5",
+       "Lv.5 Black or Yellow"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -3681,8 +4058,14 @@ window.DCG_DATA = {
      "artist": "kaz",
      "revealed": "2026-09-10T12:45:40Z",
      "rev": 196810,
-     "pv": 2,
+     "pv": 3,
      "evo": "5",
+     "evoFrom": [
+      [
+       "5",
+       "Lv.5 Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -3738,8 +4121,14 @@ window.DCG_DATA = {
      "artist": "GOSSAN",
      "revealed": "2026-09-06T07:07:20Z",
      "rev": 196811,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.5 Black"
+      ]
+     ],
      "text": [
       [
        "Assembly",
@@ -3790,8 +4179,14 @@ window.DCG_DATA = {
      "artist": "koki",
      "revealed": "2026-09-04T06:09:08Z",
      "rev": 192728,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.5 Black"
+      ]
+     ],
      "text": [
       [
        "Assembly",
@@ -3839,8 +4234,14 @@ window.DCG_DATA = {
      "artist": "Nakano Haito",
      "revealed": "2026-09-05T05:07:35Z",
      "rev": 196812,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Purple or Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -3892,7 +4293,7 @@ window.DCG_DATA = {
      "artist": "Tsunemi Aosa",
      "revealed": "2026-09-02T06:02:16Z",
      "rev": 192730,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Digivolve",
@@ -3901,6 +4302,10 @@ window.DCG_DATA = {
       [
        "Effect",
        "<Decode ([Sistermon Blanc])>\n<Guard>"
+      ],
+      [
+       "Option color requirement",
+       "White"
       ],
       [
        "Option side",
@@ -3936,7 +4341,7 @@ window.DCG_DATA = {
      "artist": "Tsunemi Aosa",
      "revealed": "2026-09-02T06:02:11Z",
      "rev": 197322,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Digivolve",
@@ -3949,6 +4354,10 @@ window.DCG_DATA = {
       [
        "Effect",
        "<Decode ([Sistermon Noir]/[Sistermon Ciel])>\n[When Digivolving] Delete 1 of your opponent's Digimon with a play cost of 4 or less."
+      ],
+      [
+       "Option color requirement",
+       "White"
       ],
       [
        "Option side",
@@ -3990,7 +4399,7 @@ window.DCG_DATA = {
      "artist": "Nakano Haito",
      "revealed": "2026-09-11T12:48:44Z",
      "rev": 192732,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -4033,7 +4442,7 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-09-01T06:24:17Z",
      "rev": 192733,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -4078,7 +4487,7 @@ window.DCG_DATA = {
      "artist": "Murakami Hisashi",
      "revealed": "2026-09-10T06:02:21Z",
      "rev": 195414,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -4122,7 +4531,7 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-09-11T05:38:47Z",
      "rev": 192735,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -4167,7 +4576,7 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-09-06T07:07:51Z",
      "rev": 192736,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -4212,7 +4621,7 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-09-02T05:32:59Z",
      "rev": 192737,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -4258,7 +4667,7 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-09-13T06:03:15Z",
      "rev": 192738,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -4298,7 +4707,7 @@ window.DCG_DATA = {
      "artist": "Takase",
      "revealed": "2026-09-05T05:06:51Z",
      "rev": 192739,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -4341,7 +4750,7 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-09-02T13:15:18Z",
      "rev": 192740,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -4388,8 +4797,14 @@ window.DCG_DATA = {
      "artist": "k.Dra",
      "revealed": "2026-09-10T12:45:40Z",
      "rev": 196848,
-     "pv": 2,
+     "pv": 3,
      "evo": "6",
+     "evoFrom": [
+      [
+       "6",
+       "Lv.6 Blue or Green"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -4449,8 +4864,14 @@ window.DCG_DATA = {
      "artist": "k.Dra",
      "revealed": "2026-09-12T13:30:38Z",
      "rev": 192742,
-     "pv": 2,
+     "pv": 3,
      "evo": "6",
+     "evoFrom": [
+      [
+       "6",
+       "Lv.6 any color"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -4527,7 +4948,7 @@ window.DCG_DATA = {
      "artist": "itohiro",
      "revealed": "2026-05-12T06:51:51Z",
      "rev": 186020,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -4565,7 +4986,7 @@ window.DCG_DATA = {
      "artist": "itohiro",
      "revealed": "2026-05-12T06:51:52Z",
      "rev": 186019,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -4603,7 +5024,7 @@ window.DCG_DATA = {
      "artist": "itohiro",
      "revealed": "2026-05-12T06:51:53Z",
      "rev": 186018,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -4644,8 +5065,14 @@ window.DCG_DATA = {
      "artist": "Koma",
      "revealed": "2026-05-12T06:51:53Z",
      "rev": 186017,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Green"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -4658,6 +5085,10 @@ window.DCG_DATA = {
       [
        "Effect",
        "<Piercing>\n<Vortex>\n<Blocker>\n[When Digivolving] [When Attacking] (Once Per Turn) You may unsuspend 1 Digimon. Then, this Digimon may battle 1 of your opponent's Digimon.\n[All Turns] (Once Per Turn) When this Digimon would leave the battle area other than by your effects, by suspending 1 Digimon, it doesn't leave."
+      ],
+      [
+       "Option color requirement",
+       "Green"
       ],
       [
        "Option side",
@@ -4695,8 +5126,14 @@ window.DCG_DATA = {
      "artist": "robomisutya",
      "revealed": "2026-05-12T06:51:53Z",
      "rev": 196958,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -4705,6 +5142,10 @@ window.DCG_DATA = {
       [
        "Effect",
        "<Reboot>\n<Blocker>\n<Fragment (3)>\n[When Digivolving] [Counter] (Once Per Turn) Reveal the top 6 cards of your deck. You may play or use 1 play or use cost 6 or lower [Three Musketeers] text card among them without paying the cost. Return the rest to the bottom of the deck.\n[When Digivolving] [When Attacking] By trashing up to 3 [Three Musketeers] text cards from any of your Digimon's digivolution cards, for each one trashed, delete 1 of your opponent's play cost 7 or lower Digimon."
+      ],
+      [
+       "Option color requirement",
+       "Black"
       ],
       [
        "Option side",
@@ -4741,8 +5182,14 @@ window.DCG_DATA = {
      "artist": "tessy",
      "revealed": "2026-05-12T06:51:53Z",
      "rev": 186021,
-     "pv": 2,
+     "pv": 3,
      "evo": "5",
+     "evoFrom": [
+      [
+       "5",
+       "Lv.5 Purple or Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -4751,6 +5198,10 @@ window.DCG_DATA = {
       [
        "Effect",
        "<Security A. +1>\n[When Digivolving] [End of Attack] If your hand has 4 or fewer cards, you may play 1 level 4 or lower Digimon card with the [Evil], [Dark Dragon] or [Evil Dragon] trait from your trash to the field without paying the cost.\n[When Digivolving] [On Deletion] Trash 2 cards in your hand. Then, you may activate 1 [Main] effect on this card's Option side."
+      ],
+      [
+       "Option color requirement",
+       "Purple"
       ],
       [
        "Option side",
@@ -4786,8 +5237,14 @@ window.DCG_DATA = {
      "artist": "GOSSAN",
      "revealed": "2026-11-20T08:09:51Z",
      "rev": 195292,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Red"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -4829,8 +5286,14 @@ window.DCG_DATA = {
      "artist": "toriyufu",
      "revealed": "2026-11-20T08:09:52Z",
      "rev": 190098,
-     "pv": 2,
+     "pv": 3,
      "evo": "1",
+     "evoFrom": [
+      [
+       "1",
+       "Lv.2 Green or Blue"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -4876,7 +5339,7 @@ window.DCG_DATA = {
      "artist": "koki",
      "revealed": "2026-11-20T08:09:57Z",
      "rev": 185971,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Inherited effect",
@@ -4914,8 +5377,14 @@ window.DCG_DATA = {
      "artist": "Moyasi",
      "revealed": "2026-11-20T08:09:57Z",
      "rev": 196768,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -4955,7 +5424,7 @@ window.DCG_DATA = {
      "artist": "poroze",
      "revealed": "2026-11-20T08:09:57Z",
      "rev": 187847,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -4995,7 +5464,7 @@ window.DCG_DATA = {
      "artist": "Tsunemi Aosa",
      "revealed": "2026-11-20T08:09:59Z",
      "rev": 190847,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -5036,8 +5505,14 @@ window.DCG_DATA = {
      "artist": "Spareribs",
      "revealed": "2026-11-20T08:10:00Z",
      "rev": 187848,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.6 Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -5079,7 +5554,7 @@ window.DCG_DATA = {
      "artist": "Tonamikanji",
      "revealed": "2026-11-20T08:09:45Z",
      "rev": 187849,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -5119,8 +5594,14 @@ window.DCG_DATA = {
      "artist": "GOSSAN",
      "revealed": "2026-11-20T08:10:02Z",
      "rev": 194930,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Purple"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -5161,8 +5642,14 @@ window.DCG_DATA = {
      "artist": "Hisashi Fujiwara",
      "revealed": "2026-11-20T08:10:03Z",
      "rev": 185972,
-     "pv": 2,
+     "pv": 3,
      "evo": "5",
+     "evoFrom": [
+      [
+       "5",
+       "Lv.5 Purple"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -5198,8 +5685,14 @@ window.DCG_DATA = {
      "artist": "Takase",
      "revealed": "2026-11-20T08:10:04Z",
      "rev": 191806,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Purple"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -5245,8 +5738,14 @@ window.DCG_DATA = {
      "artist": "k.Dra",
      "revealed": "2026-11-20T08:10:04Z",
      "rev": 187095,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Purple"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -5286,7 +5785,7 @@ window.DCG_DATA = {
      "artist": "Tonamikanji",
      "revealed": "2026-11-20T08:10:05Z",
      "rev": 187846,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -5326,7 +5825,7 @@ window.DCG_DATA = {
      "artist": "Tonamikanji",
      "revealed": "2026-11-20T08:10:05Z",
      "rev": 187850,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -5367,7 +5866,7 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-11-20T08:10:06Z",
      "rev": 187827,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -5409,7 +5908,7 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-11-20T08:10:07Z",
      "rev": 187828,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -5445,7 +5944,7 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-11-20T08:10:08Z",
      "rev": 187829,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -5486,7 +5985,7 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-11-20T08:10:09Z",
      "rev": 187830,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -5527,7 +6026,7 @@ window.DCG_DATA = {
      "artist": "Tonamikanji",
      "revealed": "2026-11-20T08:10:09Z",
      "rev": 187831,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -5567,7 +6066,7 @@ window.DCG_DATA = {
      "artist": "poroze",
      "revealed": "2026-11-20T08:10:09Z",
      "rev": 187832,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -5607,8 +6106,14 @@ window.DCG_DATA = {
      "artist": "Kuromori maya",
      "revealed": "2026-11-20T08:10:11Z",
      "rev": 188028,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Purple"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -5650,8 +6155,14 @@ window.DCG_DATA = {
      "artist": "Moyasi",
      "revealed": "2026-11-20T08:10:10Z",
      "rev": 190104,
-     "pv": 2,
+     "pv": 3,
      "evo": "5",
+     "evoFrom": [
+      [
+       "5",
+       "Lv.5 Purple or Black"
+      ]
+     ],
      "text": [
       [
        "Assembly",
@@ -5696,7 +6207,7 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-11-20T08:10:11Z",
      "rev": 194385,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Rule",
@@ -5741,7 +6252,7 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-11-20T08:10:01Z",
      "rev": 188031,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -5781,7 +6292,7 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-11-20T08:10:13Z",
      "rev": 188032,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -5821,7 +6332,7 @@ window.DCG_DATA = {
      "artist": "Tonamikanji",
      "revealed": "2026-11-20T08:10:14Z",
      "rev": 188033,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -5863,8 +6374,14 @@ window.DCG_DATA = {
      "artist": "E X tiger",
      "revealed": "2026-11-20T08:10:06Z",
      "rev": 187842,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Green"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -5928,7 +6445,7 @@ window.DCG_DATA = {
      "artist": "KISUKE",
      "revealed": "2026-11-11T00:50:30Z",
      "rev": 195948,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Inherited effect",
@@ -5970,8 +6487,14 @@ window.DCG_DATA = {
      "artist": "tyuga",
      "revealed": "2026-11-11T00:31:16Z",
      "rev": 195626,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -6021,8 +6544,14 @@ window.DCG_DATA = {
      "artist": "tyuga",
      "revealed": "2026-11-11T07:08:29Z",
      "rev": 195627,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -6072,8 +6601,14 @@ window.DCG_DATA = {
      "artist": "tyuga",
      "revealed": "2026-11-11T07:10:32Z",
      "rev": 195628,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -6123,8 +6658,14 @@ window.DCG_DATA = {
      "artist": "tyuga",
      "revealed": "2026-11-11T14:40:13Z",
      "rev": 195629,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.5 Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -6133,6 +6674,10 @@ window.DCG_DATA = {
       [
        "Effect",
        "<Progress>\n<Piercing>\n[When Digivolving] Delete up to 7000 DP total worth of your opponent's Digimon. For every 8000 DP this Digimon has, add 4000 to this DP deletion effect's maximum.\n[Your Turn] For every 8000 DP this Digimon has, it gains <Security A. +1>"
+      ],
+      [
+       "Option color requirement",
+       "Red"
       ],
       [
        "Option side",
@@ -6173,7 +6718,7 @@ window.DCG_DATA = {
      "artist": "tyuga",
      "revealed": "2026-11-11T07:08:56Z",
      "rev": 195630,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -6243,7 +6788,7 @@ window.DCG_DATA = {
      "artist": "poroze",
      "revealed": "2026-11-14T00:57:54Z",
      "rev": 197112,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Inherited effect",
@@ -6285,8 +6830,14 @@ window.DCG_DATA = {
      "artist": "poroze",
      "revealed": "2026-11-14T00:57:52Z",
      "rev": 195640,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Blue"
+      ]
+     ],
      "text": [
       [
        "Rule",
@@ -6336,8 +6887,14 @@ window.DCG_DATA = {
      "artist": "poroze",
      "revealed": "2026-11-14T07:36:44Z",
      "rev": 195641,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Blue"
+      ]
+     ],
      "text": [
       [
        "Rule",
@@ -6387,8 +6944,14 @@ window.DCG_DATA = {
      "artist": "poroze",
      "revealed": "2026-11-14T07:36:36Z",
      "rev": 195642,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Blue"
+      ]
+     ],
      "text": [
       [
        "Rule",
@@ -6438,12 +7001,22 @@ window.DCG_DATA = {
      "artist": "poroze",
      "revealed": "2026-11-14T12:35:54Z",
      "rev": 195643,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.5 Blue"
+      ]
+     ],
      "text": [
       [
        "Effect",
        "<Iceclad>\n<Piercing>\n<Blocker>\n[When Digivolving] Trash any 3 digivolution cards from your opponent's Digimon. Then, if your opponent has no Digimon with digivolution cards, 1 of your [Ice-Snow] trait Digimon may attack without suspending.\n[When Attacking] You may return 1 of your opponent's Digimon with no digivolution cards to the bottom of the deck."
+      ],
+      [
+       "Option color requirement",
+       "Blue"
       ],
       [
        "Option side",
@@ -6484,7 +7057,7 @@ window.DCG_DATA = {
      "artist": "poroze",
      "revealed": "2026-11-14T07:37:11Z",
      "rev": 197111,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -6560,7 +7133,7 @@ window.DCG_DATA = {
      "artist": "NAOKI AKAMINE",
      "revealed": "2026-11-13T06:06:24Z",
      "rev": 195654,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Inherited effect",
@@ -6597,7 +7170,7 @@ window.DCG_DATA = {
      "artist": "Kazumasa Yasukuni",
      "revealed": "2026-10-17T07:06:33Z",
      "rev": 195655,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Inherited effect",
@@ -6634,7 +7207,7 @@ window.DCG_DATA = {
      "artist": "Takeuchi Moto",
      "revealed": "2026-10-19T05:22:52Z",
      "rev": 195656,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Inherited effect",
@@ -6671,7 +7244,7 @@ window.DCG_DATA = {
      "artist": "YAMURETSU",
      "revealed": "2026-10-26T06:12:13Z",
      "rev": 195657,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Inherited effect",
@@ -6707,7 +7280,7 @@ window.DCG_DATA = {
      "artist": "kaz",
      "revealed": "2026-11-12T07:14:14Z",
      "rev": 195658,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Inherited effect",
@@ -6743,8 +7316,14 @@ window.DCG_DATA = {
      "artist": "KISUKE",
      "revealed": "2026-11-15T07:12:12Z",
      "rev": 195659,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -6787,8 +7366,14 @@ window.DCG_DATA = {
      "artist": "Kuromori maya",
      "revealed": "2026-10-31T12:57:31Z",
      "rev": 195660,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Red or Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -6838,8 +7423,14 @@ window.DCG_DATA = {
      "artist": "Murakami Hisashi",
      "revealed": "2026-10-23T07:05:28Z",
      "rev": 195975,
-     "pv": 2,
+     "pv": 3,
      "evo": "1",
+     "evoFrom": [
+      [
+       "1",
+       "Lv.2 Red or Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -6891,8 +7482,14 @@ window.DCG_DATA = {
      "artist": "Murakami Hisashi",
      "revealed": "2026-10-23T07:05:25Z",
      "rev": 195662,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.3 Red or Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -6935,8 +7532,14 @@ window.DCG_DATA = {
      "artist": "BIRU YAMAGUCHI",
      "revealed": "2026-10-31T12:57:28Z",
      "rev": 195663,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Red"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -6976,8 +7579,14 @@ window.DCG_DATA = {
      "artist": "KISUKE",
      "revealed": "2026-11-15T07:12:14Z",
      "rev": 195664,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -7021,8 +7630,14 @@ window.DCG_DATA = {
      "artist": "KISUKE",
      "revealed": "2026-10-31T12:57:27Z",
      "rev": 195665,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.4 Red or Purple"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -7064,8 +7679,14 @@ window.DCG_DATA = {
      "artist": "Murakami Hisashi",
      "revealed": "2026-10-23T07:05:23Z",
      "rev": 195666,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.4 Red or Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -7109,8 +7730,14 @@ window.DCG_DATA = {
      "artist": "KISUKE",
      "revealed": "2026-11-15T07:12:17Z",
      "rev": 195667,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -7156,8 +7783,14 @@ window.DCG_DATA = {
      "artist": "Murakami Hisashi",
      "revealed": "2026-10-23T13:16:50Z",
      "rev": 195668,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Red or Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -7213,8 +7846,14 @@ window.DCG_DATA = {
      "artist": "toriyufu",
      "revealed": "2026-11-13T06:07:25Z",
      "rev": 196775,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.5 Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -7223,6 +7862,10 @@ window.DCG_DATA = {
       [
        "Effect",
        "<Progress>\n<Piercing>\n<Engage>\n[When Digivolving] [When Attacking] (Once Per Turn) This Digimon gets +6000 DP until your opponent's turn ends. Then, by returning 1 of your other Digimon or 1 [Jesmon] or [X Antibody] from this Digimon's digivolution cards to the bottom of the deck, activate 1 [Main] effect on this card's Option side."
+      ],
+      [
+       "Option color requirement",
+       "White"
       ],
       [
        "Option side",
@@ -7272,8 +7915,14 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-11-02T00:36:57Z",
      "rev": 196117,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Red or Purple"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -7313,8 +7962,14 @@ window.DCG_DATA = {
      "artist": "KISUKE",
      "revealed": "2026-11-15T12:33:40Z",
      "rev": 195671,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.5 Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -7364,8 +8019,14 @@ window.DCG_DATA = {
      "artist": "SENNSU",
      "revealed": "2026-11-07T00:34:38Z",
      "rev": 195672,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Blue"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -7409,8 +8070,14 @@ window.DCG_DATA = {
      "artist": "Kazumasa Yasukuni",
      "revealed": "2026-10-17T07:06:26Z",
      "rev": 195673,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Blue"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -7460,8 +8127,14 @@ window.DCG_DATA = {
      "artist": "IWAO",
      "revealed": "2026-10-29T00:37:28Z",
      "rev": 195674,
-     "pv": 2,
+     "pv": 3,
      "evo": "1",
+     "evoFrom": [
+      [
+       "1",
+       "Lv.2 Blue or Red or Green"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -7505,8 +8178,14 @@ window.DCG_DATA = {
      "artist": "banira",
      "revealed": "2026-11-17T00:31:45Z",
      "rev": 195675,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Blue"
+      ]
+     ],
      "text": [
       [
        "Rule",
@@ -7551,8 +8230,14 @@ window.DCG_DATA = {
      "artist": "tessy",
      "revealed": "2026-10-28T14:39:30Z",
      "rev": 195676,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.3 Blue or Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -7596,8 +8281,14 @@ window.DCG_DATA = {
      "artist": "SENNSU",
      "revealed": "2026-11-07T00:34:40Z",
      "rev": 195677,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Blue"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -7641,8 +8332,14 @@ window.DCG_DATA = {
      "artist": "Kazumasa Yasukuni",
      "revealed": "2026-10-17T07:06:17Z",
      "rev": 195678,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Blue"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -7692,8 +8389,17 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-11-02T13:57:52Z",
      "rev": 195679,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.3 Blue or Purple"
+      ]
+     ],
+     "form": [
+      "Armor Form"
+     ],
      "text": [
       [
        "Digivolve",
@@ -7733,8 +8439,14 @@ window.DCG_DATA = {
      "artist": "banira",
      "revealed": "2026-11-17T00:31:41Z",
      "rev": 195680,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Blue"
+      ]
+     ],
      "text": [
       [
        "Rule",
@@ -7778,8 +8490,14 @@ window.DCG_DATA = {
      "artist": "Kazumasa Yasukuni",
      "revealed": "2026-10-17T07:06:05Z",
      "rev": 195681,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Blue"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -7827,8 +8545,14 @@ window.DCG_DATA = {
      "artist": "banira",
      "revealed": "2026-11-17T00:31:38Z",
      "rev": 195682,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Blue"
+      ]
+     ],
      "text": [
       [
        "Rule",
@@ -7872,8 +8596,14 @@ window.DCG_DATA = {
      "artist": "SENNSU",
      "revealed": "2026-11-07T00:34:44Z",
      "rev": 195683,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Blue"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -7917,8 +8647,14 @@ window.DCG_DATA = {
      "artist": "Kazumasa Yasukuni",
      "revealed": "2026-10-17T07:05:59Z",
      "rev": 195684,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Blue"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -7963,8 +8699,14 @@ window.DCG_DATA = {
      "artist": "SENNSU",
      "revealed": "2026-11-07T12:30:57Z",
      "rev": 195976,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Blue or Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -7973,6 +8715,10 @@ window.DCG_DATA = {
       [
        "Effect",
        "<Reboot>\n<Blocker>\n<Evade>\n[When Digivolving] For every 4 cards your opponent's hand has, 1 of their Digimon or Tamers can't suspend until their turn ends.\n[All Turns] (Once Per Turn) When effects add to your opponent's hand, or effects trash cards under your Tamers, you may activate 1 [Main] effect on this card's Option side."
+      ],
+      [
+       "Option color requirement",
+       "Blue"
       ],
       [
        "Option side",
@@ -8014,8 +8760,14 @@ window.DCG_DATA = {
      "artist": "banira",
      "revealed": "2026-11-17T12:33:18Z",
      "rev": 195686,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.5 Blue"
+      ]
+     ],
      "text": [
       [
        "Assembly",
@@ -8064,8 +8816,14 @@ window.DCG_DATA = {
      "artist": "IWAO",
      "revealed": "2026-10-29T12:39:50Z",
      "rev": 196776,
-     "pv": 2,
+     "pv": 3,
      "evo": "6",
+     "evoFrom": [
+      [
+       "6",
+       "Lv.6 Blue or Red or Green"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -8074,6 +8832,10 @@ window.DCG_DATA = {
       [
        "Effect",
        "<Raid>\n<Piercing>\n<Security A. +1>\n<Blocker>\n<Evade>\n<Decode (Green Lv.5)>\n<Decode (Blue Lv.5)>\n[When Digivolving] [When Attacking] [Counter] (Once Per Turn) You may suspend up to 3 Digimon or Tamers. Then, by trashing 1 [Examon] or [X Antibody] from this Digimon's digivolution cards, activate 1 [Main] effect on this card's Option side."
+      ],
+      [
+       "Option color requirement",
+       "Red"
       ],
       [
        "Option side",
@@ -8116,8 +8878,14 @@ window.DCG_DATA = {
      "artist": "Kazumasa Yasukuni",
      "revealed": "2026-10-15T12:54:19Z",
      "rev": 195688,
-     "pv": 2,
+     "pv": 3,
      "evo": "5",
+     "evoFrom": [
+      [
+       "5",
+       "Lv.6 Blue or Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -8126,6 +8894,10 @@ window.DCG_DATA = {
       [
        "Effect",
        "<Reboot>\n<Blocker>\n<Evade>\n[When Digivolving] [When Attacking] (Once Per Turn) You may activate 1 [Main] effect on this card's Option side.\n[When Digivolving] [When Attacking] If your opponent's hand has 8 or more cards, by returning cards without looking to the bottom of the deck so that it has 7 left, return their top security card to the bottom of the deck."
+      ],
+      [
+       "Option color requirement",
+       "Blue"
       ],
       [
        "Option side",
@@ -8174,8 +8946,14 @@ window.DCG_DATA = {
      "artist": "YAMURETSU",
      "revealed": "2026-10-26T14:01:13Z",
      "rev": 195689,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Yellow or Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -8221,8 +8999,14 @@ window.DCG_DATA = {
      "artist": "poroze",
      "revealed": "2026-11-06T13:48:24Z",
      "rev": 195690,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.3 Yellow or Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -8268,8 +9052,17 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-11-02T07:47:17Z",
      "rev": 195691,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.3 Yellow or Purple"
+      ]
+     ],
+     "form": [
+      "Armor Form"
+     ],
      "text": [
       [
        "Digivolve",
@@ -8310,8 +9103,14 @@ window.DCG_DATA = {
      "artist": "YAMURETSU",
      "revealed": "2026-10-26T14:01:02Z",
      "rev": 195692,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Yellow or Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -8355,8 +9154,14 @@ window.DCG_DATA = {
      "artist": "Iori Sunakura",
      "revealed": "2026-10-21T13:28:54Z",
      "rev": 195693,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.4 Yellow or Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -8405,8 +9210,14 @@ window.DCG_DATA = {
      "artist": "YAMURETSU",
      "revealed": "2026-10-26T14:02:01Z",
      "rev": 195694,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Yellow or Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -8451,8 +9262,14 @@ window.DCG_DATA = {
      "artist": "YAMURETSU",
      "revealed": "2026-10-30T13:50:08Z",
      "rev": 195695,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.5 Yellow or Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -8497,8 +9314,14 @@ window.DCG_DATA = {
      "artist": "tyuga",
      "revealed": "2026-10-20T06:03:09Z",
      "rev": 196777,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Yellow"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -8507,6 +9330,10 @@ window.DCG_DATA = {
       [
        "Effect",
        "<Blocker>\n<Barrier>\n<Ascension>\n[When Digivolving] [When Attacking] (Once Per Turn) By trashing your top security card, this Digimon unsuspends.\n[All Turns] (Once Per Turn) When your security stack is removed from, by placing 1 [Kentaurosmon] or [X Antibody] from this Digimon's digivolution cards as the bottom security card, activate 1 [Main] effect on this card's Option side."
+      ],
+      [
+       "Option color requirement",
+       "Yellow"
       ],
       [
        "Option side",
@@ -8549,8 +9376,14 @@ window.DCG_DATA = {
      "artist": "sasasi",
      "revealed": "2026-10-27T06:02:28Z",
      "rev": 195697,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Green"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -8601,8 +9434,14 @@ window.DCG_DATA = {
      "artist": "Takeuchi Moto",
      "revealed": "2026-10-19T05:23:59Z",
      "rev": 195698,
-     "pv": 2,
+     "pv": 3,
      "evo": "1",
+     "evoFrom": [
+      [
+       "1",
+       "Lv.2 Green or Yellow"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -8651,8 +9490,14 @@ window.DCG_DATA = {
      "artist": "sasasi",
      "revealed": "2026-10-27T06:02:19Z",
      "rev": 195699,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Green"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -8697,8 +9542,14 @@ window.DCG_DATA = {
      "artist": "tessy",
      "revealed": "2026-10-28T14:39:33Z",
      "rev": 195700,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.3 Green or Yellow"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -8744,8 +9595,17 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-11-02T00:36:38Z",
      "rev": 195701,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.3 Green or Purple"
+      ]
+     ],
+     "form": [
+      "Armor Form"
+     ],
      "text": [
       [
        "Digivolve",
@@ -8790,8 +9650,14 @@ window.DCG_DATA = {
      "artist": "Takeuchi Moto",
      "revealed": "2026-10-19T06:21:10Z",
      "rev": 195702,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.3 Green or Yellow"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -8840,8 +9706,14 @@ window.DCG_DATA = {
      "artist": "sasasi",
      "revealed": "2026-10-27T06:02:11Z",
      "rev": 195703,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Green"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -8886,8 +9758,14 @@ window.DCG_DATA = {
      "artist": "Takeuchi Moto",
      "revealed": "2026-10-19T06:21:15Z",
      "rev": 195704,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.3 Green or Yellow"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -8937,8 +9815,14 @@ window.DCG_DATA = {
      "artist": "sasasi",
      "revealed": "2026-10-27T12:31:09Z",
      "rev": 195705,
-     "pv": 2,
+     "pv": 3,
      "evo": "5",
+     "evoFrom": [
+      [
+       "5",
+       "Lv.5 Green or Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -8996,8 +9880,14 @@ window.DCG_DATA = {
      "artist": "Takeuchi Moto",
      "revealed": "2026-11-01T07:13:21Z",
      "rev": 195706,
-     "pv": 2,
+     "pv": 3,
      "evo": "5",
+     "evoFrom": [
+      [
+       "5",
+       "Lv.5 Green or Yellow"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -9044,8 +9934,14 @@ window.DCG_DATA = {
      "artist": "poroze",
      "revealed": "2026-11-06T13:47:23Z",
      "rev": 195707,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.5 Green"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -9087,8 +9983,14 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-11-02T07:47:03Z",
      "rev": 195708,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Green or Purple"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -9129,8 +10031,14 @@ window.DCG_DATA = {
      "artist": "NAOKI AKAMINE",
      "revealed": "2026-10-22T06:06:19Z",
      "rev": 195709,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -9181,8 +10089,14 @@ window.DCG_DATA = {
      "artist": "YAMURETSU",
      "revealed": "2026-10-30T06:05:22Z",
      "rev": 195710,
-     "pv": 2,
+     "pv": 3,
      "evo": "1",
+     "evoFrom": [
+      [
+       "1",
+       "Lv.2 Black or Yellow"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -9227,8 +10141,14 @@ window.DCG_DATA = {
      "artist": "NAOKI AKAMINE",
      "revealed": "2026-10-22T06:06:09Z",
      "rev": 195711,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -9271,8 +10191,14 @@ window.DCG_DATA = {
      "artist": "Kuromori maya",
      "revealed": "2026-11-12T07:14:29Z",
      "rev": 195712,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Black"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -9312,8 +10238,14 @@ window.DCG_DATA = {
      "artist": "koki",
      "revealed": "2026-10-31T06:16:14Z",
      "rev": 195713,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Black or Yellow"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -9362,8 +10294,14 @@ window.DCG_DATA = {
      "artist": "YAMURETSU",
      "revealed": "2026-10-30T06:05:30Z",
      "rev": 195714,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.3 Black or Yellow"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -9406,8 +10344,17 @@ window.DCG_DATA = {
      "artist": "SENNSU",
      "revealed": "2026-11-05T06:06:16Z",
      "rev": 195715,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Black"
+      ]
+     ],
+     "form": [
+      "Armor Form"
+     ],
      "text": [
       [
        "Effect",
@@ -9446,8 +10393,14 @@ window.DCG_DATA = {
      "artist": "SENNSU",
      "revealed": "2026-11-12T07:15:19Z",
      "rev": 195716,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Black"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -9488,8 +10441,14 @@ window.DCG_DATA = {
      "artist": "NAOKI AKAMINE",
      "revealed": "2026-10-22T06:05:46Z",
      "rev": 195717,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -9534,8 +10493,14 @@ window.DCG_DATA = {
      "artist": "koki",
      "revealed": "2026-10-31T06:16:11Z",
      "rev": 195718,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.4 Black or Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -9580,8 +10545,14 @@ window.DCG_DATA = {
      "artist": "YAMURETSU",
      "revealed": "2026-10-30T06:05:54Z",
      "rev": 195719,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.4 Black or Yellow"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -9627,8 +10598,14 @@ window.DCG_DATA = {
      "artist": "NAOKI AKAMINE",
      "revealed": "2026-10-22T12:39:44Z",
      "rev": 195720,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Black or Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -9637,6 +10614,10 @@ window.DCG_DATA = {
       [
        "Effect",
        "<Raid>\n<Piercing>\n<Engage>\n[All Turns] (Once Per Turn) When this Digimon would leave the battle area, by trashing 2 bottom face-down cards from under any of your Tamers, it doesn't leave.\n[All Turns] (Once Per Turn) When attack targets change or effects trash cards from under your Tamers, you may activate 1 [Main] effect on this card's Option side."
+      ],
+      [
+       "Option color requirement",
+       "Black"
       ],
       [
        "Option side",
@@ -9662,7 +10643,7 @@ window.DCG_DATA = {
      "n": "BT27-068",
      "name": "Gankoomon (X Antibody) / Ultimate Sengi Tengyouken",
      "jp": "ガンクゥモンX抗体",
-     "type": "Digimon",
+     "type": "Dual",
      "colors": [
       "Black",
       "White"
@@ -9680,8 +10661,14 @@ window.DCG_DATA = {
      "artist": "toriyufu",
      "revealed": "2026-11-12T12:31:00Z",
      "rev": 196778,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Black or Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -9692,7 +10679,11 @@ window.DCG_DATA = {
        "<Collision>\n<Reboot>\n<Blocker>\n[All Turns] When this Digimon would leave the battle area, by returning 1 of your other Digimon or 1 [Gankoomon] or [X Antibody] from this Digimon's digivolution cards to the bottom of the deck, it doesn't leave.\n[All Turns] (Once Per Turn) When any of your Digimon leave the battle area, you may activate 1 [Main] effect on this card's Option side."
       ],
       [
-       "Inherited effect",
+       "Option color requirement",
+       "White"
+      ],
+      [
+       "Option side",
        "<Use Req. ([Huckmon] in text)>\n[Main] Return 1 of your opponent's 12000 DP or higher Digimon to the top of the deck. If this effect didn't return, delete 1 of your opponent's lowest play cost Digimon."
       ]
      ],
@@ -9732,8 +10723,14 @@ window.DCG_DATA = {
      "artist": "YAMURETSU",
      "revealed": "2026-10-30T13:50:06Z",
      "rev": 195722,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Black or Yellow"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -9778,8 +10775,14 @@ window.DCG_DATA = {
      "artist": "GOSSAN",
      "revealed": "2026-10-15T12:47:24Z",
      "rev": 196779,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -9788,6 +10791,10 @@ window.DCG_DATA = {
       [
        "Effect",
        "<Reboot>\n<Blocker>\n[All Turns] When any of your Digimon would leave the battle area, by suspending this Digimon, they don't leave.\n[All Turns] (Once Per Turn) When this Digimon suspends, you may delete all of your opponent's lowest DP Digimon. Then, by trashing 1 [Craniamon] or [X Antibody] from this Digimon's digivolution cards, activate 1 [Main] effect on this card's Option side."
+      ],
+      [
+       "Option color requirement",
+       "Black"
       ],
       [
        "Option side",
@@ -9831,8 +10838,14 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-11-02T14:02:33Z",
      "rev": 195724,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Black or Purple"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -9872,8 +10885,14 @@ window.DCG_DATA = {
      "artist": "koki",
      "revealed": "2026-10-31T06:16:53Z",
      "rev": 195725,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.5 Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -9914,8 +10933,14 @@ window.DCG_DATA = {
      "artist": "GOSSAN",
      "revealed": "2026-10-18T06:44:27Z",
      "rev": 195726,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Purple"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -9965,8 +10990,14 @@ window.DCG_DATA = {
      "artist": "Moyasi",
      "revealed": "2026-10-25T06:23:49Z",
      "rev": 195727,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Purple"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -10009,7 +11040,7 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-10-19T13:59:22Z",
      "rev": 195728,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -10044,7 +11075,7 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-10-19T13:58:53Z",
      "rev": 195729,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -10081,8 +11112,14 @@ window.DCG_DATA = {
      "artist": "GOSSAN",
      "revealed": "2026-10-18T06:44:17Z",
      "rev": 195730,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Purple"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -10126,8 +11163,14 @@ window.DCG_DATA = {
      "artist": "Moyasi",
      "revealed": "2026-10-25T06:23:50Z",
      "rev": 195731,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Purple"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -10170,7 +11213,7 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-10-19T14:04:39Z",
      "rev": 195732,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -10207,8 +11250,14 @@ window.DCG_DATA = {
      "artist": "GOSSAN",
      "revealed": "2026-10-18T06:44:09Z",
      "rev": 195733,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Purple"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -10252,8 +11301,14 @@ window.DCG_DATA = {
      "artist": "Moyasi",
      "revealed": "2026-10-25T06:23:53Z",
      "rev": 197490,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Purple"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -10265,7 +11320,7 @@ window.DCG_DATA = {
       ],
       [
        "Inherited effect",
-       "[On Deletion] You may play 1 play cost 5 or lower card with &#91;Avian] or &#91;Bird] in any of its traits or the [DATA SQUAD] trait from your trash without paying the cost."
+       "[On Deletion] You may play 1 play cost 5 or lower card with [Avian] or [Bird] in any of its traits or the [DATA SQUAD] trait from your trash without paying the cost."
       ]
      ],
      "art": [
@@ -10299,8 +11354,14 @@ window.DCG_DATA = {
      "artist": "GOSSAN",
      "revealed": "2026-10-18T06:43:58Z",
      "rev": 195735,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.5 Purple"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -10309,6 +11370,10 @@ window.DCG_DATA = {
       [
        "Effect",
        "<Execute>\n<Ascension>\n[Security] [On Deletion] Delete 1 of your opponent's Digimon with the lowest level. If this effect didn't delete, Trash their top security card.\n[When Digivolving] [When Attacking] (Once Per Turn) By trashing 2 bottom face-down cards from under any of your Tamers, activate 1 [Main] effect on this card's Option side."
+      ],
+      [
+       "Option color requirement",
+       "Purple"
       ],
       [
        "Option side",
@@ -10351,8 +11416,14 @@ window.DCG_DATA = {
      "artist": "Moyasi",
      "revealed": "2026-10-25T06:23:56Z",
      "rev": 195977,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.5 Purple"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -10364,7 +11435,11 @@ window.DCG_DATA = {
       ],
       [
        "Effect",
-       "<Blocker>\n<Retaliation>\n[When Digivolving] Your opponent trashes any 1 card from their hand or security stack.\n[On Deletion] If your opponent's hand has 7 or fewer cards, you may play 1 play cost 7 or lower purple Digimon card with &#91;Avian] or &#91;Bird] in any of its traits from your trash without paying the cost."
+       "<Blocker>\n<Retaliation>\n[When Digivolving] Your opponent trashes any 1 card from their hand or security stack.\n[On Deletion] If your opponent's hand has 7 or fewer cards, you may play 1 play cost 7 or lower purple Digimon card with [Avian] or [Bird] in any of its traits from your trash without paying the cost."
+      ],
+      [
+       "Option color requirement",
+       "Purple"
       ],
       [
        "Option side",
@@ -10408,8 +11483,14 @@ window.DCG_DATA = {
      "artist": "Nakano Haito",
      "revealed": "2026-10-13T11:32:42Z",
      "rev": 197329,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Purple or Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -10418,6 +11499,10 @@ window.DCG_DATA = {
       [
        "Effect",
        "<Alliance>\n<Collision>\n<Piercing>\n<Blocker>\n[When Digivolving] You may play up to 8 play cost's total worth of cards with [Knightmon] in their texts from your hand without paying the cost.\n[All Turns] (Once Per Turn) When any of your other Digimon are played or deleted, by trashing 1 [LordKnightmon] or [X Antibody] from this Digimon's digivolution cards, activate 1 [Main] effect on this card's Option side."
+      ],
+      [
+       "Option color requirement",
+       "Purple/Black"
       ],
       [
        "Option side",
@@ -10460,8 +11545,14 @@ window.DCG_DATA = {
      "artist": "NAOKI AKAMINE",
      "revealed": "2026-10-25T12:40:16Z",
      "rev": 195738,
-     "pv": 2,
+     "pv": 3,
      "evo": "5",
+     "evoFrom": [
+      [
+       "5",
+       "Lv.6 Purple or Green"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -10470,6 +11561,10 @@ window.DCG_DATA = {
       [
        "Effect",
        "<Piercing>\n<Blocker>\n[When Digivolving] [When Attacking] You may activate 1 [Main] effect on this card's Option side.\n[All Turns] (Once Per Turn) When your opponent's hand is trashed from, this Digimon may unsuspend."
+      ],
+      [
+       "Option color requirement",
+       "Purple"
       ],
       [
        "Option side",
@@ -10516,7 +11611,7 @@ window.DCG_DATA = {
      "artist": "KISUKE",
      "revealed": "2026-11-15T07:12:21Z",
      "rev": 195978,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -10561,7 +11656,7 @@ window.DCG_DATA = {
      "artist": "Murakami Hisashi",
      "revealed": "2026-10-24T06:10:59Z",
      "rev": 195740,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -10600,7 +11695,7 @@ window.DCG_DATA = {
      "artist": "banira",
      "revealed": "2026-11-17T06:04:55Z",
      "rev": 197118,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -10645,7 +11740,7 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-11-07T08:27:01Z",
      "rev": 195742,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -10685,14 +11780,14 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-11-01T07:13:36Z",
      "rev": 195743,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
        "[Security] Play this card without paying the cost.\n[Start of Your Turn] If you have 2 or less memory, set it to 3.\n[All Turns] When any of your Digimon with [Leomon] in their names or the [Boss] or [DATA SQUAD] trait are played, by placing this Tamer as any of those Digimon's bottom digivolution card, your opponent's effects can't return 1 of your Digimon to hands or decks, or trash its stacked cards until their turn ends."
       ],
       [
-       "Security effect",
+       "Inherited effect",
        "[All Turns] This Digimon with [Leomon] in its name or the [Boss] or [DATA SQUAD] trait gets +3000 DP."
       ]
      ],
@@ -10725,7 +11820,7 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-10-27T06:02:37Z",
      "rev": 195744,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -10766,14 +11861,14 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-11-01T12:30:48Z",
      "rev": 195745,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
        "[Security] Play this card without paying the cost.\n[Start of Your Main Phase] By placing 1 [Kurata's Army] trait card from your hand face down under this Tamer, <Draw 1> and gain 1 memory.\n[Main] (Once Per Turn) By trashing 2 bottom face-down cards from under any of your Tamers, this Tamer may digivolve into a [Kurata's Army] trait Digimon card in the hand or trash with the cost reduced by 2."
       ],
       [
-       "Security effect",
+       "Inherited effect",
        "[End of Attack] (Once Per Turn) By choosing 1 of your Digimon, delete it and 1 of your opponent's Digimon with as much DP as this Digimon or less."
       ]
      ],
@@ -10806,7 +11901,7 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-10-30T06:05:05Z",
      "rev": 195746,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -10846,7 +11941,7 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-10-28T06:02:02Z",
      "rev": 195747,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -10886,7 +11981,7 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-10-17T12:32:10Z",
      "rev": 195748,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -10925,7 +12020,7 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-10-25T12:53:44Z",
      "rev": 195749,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -10965,7 +12060,7 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-10-28T06:01:38Z",
      "rev": 195750,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -11004,7 +12099,7 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-10-20T05:45:17Z",
      "rev": 195751,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -11044,7 +12139,7 @@ window.DCG_DATA = {
      "artist": "tessy",
      "revealed": "2026-10-21T05:28:20Z",
      "rev": 196781,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -11084,7 +12179,7 @@ window.DCG_DATA = {
      "artist": "Nakano Haito",
      "revealed": "2026-10-16T05:43:09Z",
      "rev": 196782,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -11123,7 +12218,7 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-10-24T13:02:55Z",
      "rev": 195754,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -11162,7 +12257,7 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-11-01T12:30:32Z",
      "rev": 195755,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -11206,8 +12301,14 @@ window.DCG_DATA = {
      "artist": "kaz",
      "revealed": "2026-10-15T12:57:51Z",
      "rev": 196783,
-     "pv": 2,
+     "pv": 3,
      "evo": "6",
+     "evoFrom": [
+      [
+       "6",
+       "Lv.6 Black or Yellow or Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -11216,6 +12317,10 @@ window.DCG_DATA = {
       [
        "Effect",
        "<Piercing>\n<Security A. +1>\n<Blocker>\n<Partition ([Alphamon] & [Ouryumon])>\n[When Digivolving] [When Attacking] (Once Per Turn) You may delete 1 of your opponent's Digimon. Then, if DNA digivolving, <Recovery +2>\n[All Turns] During attacks, your opponent's effects don't affect this Digimon."
+      ],
+      [
+       "Option color requirement",
+       "Black"
       ],
       [
        "Option side",
@@ -11262,7 +12367,7 @@ window.DCG_DATA = {
      "artist": "tyuga",
      "revealed": "2026-11-05T12:31:04Z",
      "rev": 196850,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -11346,7 +12451,7 @@ window.DCG_DATA = {
      "artist": "tessy",
      "revealed": "2026-12-14T08:04:17Z",
      "rev": 197336,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Inherited effect",
@@ -11395,7 +12500,7 @@ window.DCG_DATA = {
      "artist": "Moyasi",
      "revealed": "2026-12-15T08:06:55Z",
      "rev": 197375,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Inherited effect",
@@ -11436,7 +12541,7 @@ window.DCG_DATA = {
      "artist": "Kazumasa Yasukuni",
      "revealed": "2026-12-15T14:57:18Z",
      "rev": 197410,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Inherited effect",
@@ -11473,7 +12578,7 @@ window.DCG_DATA = {
      "artist": "tyuga",
      "revealed": "2026-12-15T14:57:17Z",
      "rev": 197409,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Inherited effect",
@@ -11510,8 +12615,14 @@ window.DCG_DATA = {
      "artist": "sasasi",
      "revealed": "2026-12-14T08:04:26Z",
      "rev": 197339,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -11556,8 +12667,14 @@ window.DCG_DATA = {
      "artist": "sasasi",
      "revealed": "2026-12-14T08:04:33Z",
      "rev": 197348,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -11602,8 +12719,14 @@ window.DCG_DATA = {
      "artist": "sasasi",
      "revealed": "2026-12-14T08:04:58Z",
      "rev": 197349,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -11652,8 +12775,14 @@ window.DCG_DATA = {
      "artist": "sasasi",
      "revealed": "2026-10-15T13:22:26Z",
      "rev": 192808,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.5 Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -11662,6 +12791,10 @@ window.DCG_DATA = {
       [
        "Effect",
        "<Security A. +1>\n<Engage>\n[When Digivolving] [When Attacking] (Once Per Turn) 1 of your Digimon gets +3000 DP until your opponent's turn ends. Then, by trashing the bottom face-down card from under any of your Tamers, delete 1 of their Digimon with as much DP as this Digimon or less.\n[Security] [On Deletion] You may use this card without paying the cost."
+      ],
+      [
+       "Option color requirement",
+       "Red"
       ],
       [
        "Option side",
@@ -11701,8 +12834,14 @@ window.DCG_DATA = {
      "artist": "Kazumasa Yasukuni",
      "revealed": "2026-12-15T14:57:19Z",
      "rev": 197419,
-     "pv": 2,
+     "pv": 3,
      "evo": "1",
+     "evoFrom": [
+      [
+       "1",
+       "Lv.2 Blue or Purple"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -11750,8 +12889,14 @@ window.DCG_DATA = {
      "artist": "Kazumasa Yasukuni",
      "revealed": "2026-12-15T14:57:18Z",
      "rev": 197416,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.3 Blue or Purple"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -11799,8 +12944,14 @@ window.DCG_DATA = {
      "artist": "Kazumasa Yasukuni",
      "revealed": "2026-12-15T14:57:19Z",
      "rev": 197413,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.4 Blue or Purple"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -11898,8 +13049,14 @@ window.DCG_DATA = {
      "artist": "tyuga",
      "revealed": "2026-12-15T14:57:19Z",
      "rev": 197402,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Purple"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -11945,8 +13102,14 @@ window.DCG_DATA = {
      "artist": "Moyasi",
      "revealed": "2026-12-15T08:07:10Z",
      "rev": 197376,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Purple"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -11986,8 +13149,14 @@ window.DCG_DATA = {
      "artist": "GOSSAN",
      "revealed": "2026-12-16T06:21:23Z",
      "rev": 197473,
-     "pv": 2,
+     "pv": 3,
      "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Purple"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -12031,8 +13200,14 @@ window.DCG_DATA = {
      "artist": "Moyasi",
      "revealed": "2026-12-15T08:07:21Z",
      "rev": 197424,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Purple"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -12072,8 +13247,14 @@ window.DCG_DATA = {
      "artist": "tyuga",
      "revealed": "2026-12-15T14:57:19Z",
      "rev": 197426,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Purple"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -12119,8 +13300,14 @@ window.DCG_DATA = {
      "artist": "GOSSAN",
      "revealed": "2026-12-16T06:21:35Z",
      "rev": 197472,
-     "pv": 2,
+     "pv": 3,
      "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Purple"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -12164,8 +13351,14 @@ window.DCG_DATA = {
      "artist": "Moyasi",
      "revealed": "2026-12-15T08:08:03Z",
      "rev": 197378,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Purple"
+      ]
+     ],
      "text": [
       [
        "Rule",
@@ -12209,8 +13402,14 @@ window.DCG_DATA = {
      "artist": "tyuga",
      "revealed": "2026-12-15T14:57:19Z",
      "rev": 197406,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Purple"
+      ]
+     ],
      "text": [
       [
        "Effect",
@@ -12253,8 +13452,14 @@ window.DCG_DATA = {
      "artist": "GOSSAN",
      "revealed": "2026-12-16T06:21:52Z",
      "rev": 197489,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Purple"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -12262,11 +13467,11 @@ window.DCG_DATA = {
       ],
       [
        "Effect",
-       "<Blocker>\n<Retaliation>\n[On Deletion] You may play 1 play cost 5 or lower card with &#91;Avian] or &#91;Bird] in any of its traits or the [TERMINAL] trait from your trash without paying the cost."
+       "<Blocker>\n<Retaliation>\n[On Deletion] You may play 1 play cost 5 or lower card with [Avian] or [Bird] in any of its traits or the [TERMINAL] trait from your trash without paying the cost."
       ],
       [
        "Inherited effect",
-       "[On Deletion] You may play 1 play cost 5 or lower card with &#91;Avian] or &#91;Bird] in any of its traits or the [TERMINAL] trait from your trash without paying the cost."
+       "[On Deletion] You may play 1 play cost 5 or lower card with [Avian] or [Bird] in any of its traits or the [TERMINAL] trait from your trash without paying the cost."
       ]
      ],
      "art": [
@@ -12300,8 +13505,14 @@ window.DCG_DATA = {
      "artist": "Takeuchi Moto",
      "revealed": "2026-12-12T11:15:59Z",
      "rev": 197453,
-     "pv": 2,
+     "pv": 3,
      "evo": "7",
+     "evoFrom": [
+      [
+       "7",
+       "Lv.4 Purple or Yellow"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -12354,8 +13565,14 @@ window.DCG_DATA = {
      "artist": "Moyasi",
      "revealed": "2026-12-15T14:57:19Z",
      "rev": 197456,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Purple or Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -12405,8 +13622,14 @@ window.DCG_DATA = {
      "artist": "k.Dra",
      "revealed": "2026-10-15T13:22:29Z",
      "rev": 192811,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Purple or Red"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -12452,8 +13675,14 @@ window.DCG_DATA = {
      "artist": "tyuga",
      "revealed": "2026-12-07T16:32:19Z",
      "rev": 197459,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Purple or Black"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -12501,8 +13730,14 @@ window.DCG_DATA = {
      "artist": "Kazumasa Yasukuni",
      "revealed": "2026-12-15T14:57:19Z",
      "rev": 197421,
-     "pv": 2,
+     "pv": 3,
      "evo": "5",
+     "evoFrom": [
+      [
+       "5",
+       "Lv.5 Purple or Blue"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -12549,8 +13784,14 @@ window.DCG_DATA = {
      "artist": "GOSSAN",
      "revealed": "2026-12-16T06:22:25Z",
      "rev": 197482,
-     "pv": 2,
+     "pv": 3,
      "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.5 Purple"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -12597,7 +13838,10 @@ window.DCG_DATA = {
      "artist": "naru",
      "revealed": "2026-12-01T11:48:17Z",
      "rev": 197127,
-     "pv": 2,
+     "pv": 3,
+     "form": [
+      "Unknown"
+     ],
      "text": [
       [
        "Digivolve",
@@ -12648,7 +13892,7 @@ window.DCG_DATA = {
      "artist": "Takeshi Okano",
      "revealed": "2026-12-14T12:46:03Z",
      "rev": 197355,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -12702,7 +13946,7 @@ window.DCG_DATA = {
      "artist": null,
      "revealed": "2026-12-15T14:57:19Z",
      "rev": 197428,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -12745,7 +13989,7 @@ window.DCG_DATA = {
      "artist": "Takeshi Okano",
      "revealed": "2026-12-16T13:54:18Z",
      "rev": 197488,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
@@ -12809,8 +14053,14 @@ window.DCG_DATA = {
      "artist": "IWAO",
      "revealed": "2026-12-15T14:57:19Z",
      "rev": 197431,
-     "pv": 2,
+     "pv": 3,
      "evo": "5",
+     "evoFrom": [
+      [
+       "5",
+       "Lv.5 Purple"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -13075,8 +14325,14 @@ window.DCG_DATA = {
      "artist": "Spareribs",
      "revealed": "2026-12-12T11:24:21Z",
      "rev": 197327,
-     "pv": 2,
+     "pv": 3,
      "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Yellow or Blue"
+      ]
+     ],
      "text": [
       [
        "Digivolve",
@@ -13089,6 +14345,10 @@ window.DCG_DATA = {
       [
        "Effect",
        "<Security A. +1>\n<Blocker>\n<Armor Purge>\n[When Digivolving] [When Attacking] (Once Per Turn) By trashing 1 [X Antibody] or card with [Magnamon] in its name or the [Armor Form] trait from this Digimon's digivolution cards, you may activate 1 [Main] effect on this card's Option side."
+      ],
+      [
+       "Option color requirement",
+       "Yellow/Blue"
       ],
       [
        "Option side",
@@ -13306,7 +14566,7 @@ window.DCG_DATA = {
      "artist": "Itohiro",
      "revealed": "2026-12-12T11:26:22Z",
      "rev": 197286,
-     "pv": 2,
+     "pv": 3,
      "text": [
       [
        "Effect",
