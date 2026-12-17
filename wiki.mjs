@@ -23,7 +23,7 @@ export async function get(url, options = {}) {
     try {
       const res = await fetch(url, { ...options, headers: UA, signal: AbortSignal.timeout(45000) });
       if (res.ok) return res;
-      lastError = new Error(`HTTP ${res.status} from ${new URL(url).host}`);
+      lastError = Object.assign(new Error(`HTTP ${res.status} from ${new URL(url).host}`), { status: res.status });
       if (res.status < 500 && res.status !== 429) break;
     } catch (e) { lastError = e; }
   }

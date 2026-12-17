@@ -273,6 +273,16 @@ dialog::backdrop { background: rgb(3 6 13 / .82); }
 .stats dt { font-size: 12px; color: var(--muted); }
 .stats dd { margin: 0; font: 700 16px var(--mono); }
 .stats small { display: block; font: 400 12px/1.4 Inter, system-ui, sans-serif; color: var(--muted); }
+.price { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.price h3, .price .when { font-size: 12px; font-weight: 400; color: var(--muted); }
+.price .amount { font: 700 22px/1.4 var(--mono); }
+.price .amount small { font: 400 14px Inter, system-ui, sans-serif; color: var(--soft); }
+.price .amount .muted, .price li .muted { font: 400 14px Inter, system-ui, sans-serif; }
+.price ul + .when { margin-top: 8px; }
+.price .amount + h3 { margin-top: 8px; }
+.price ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 24px; }
+.price li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 4px 0; font-size: 14px; color: var(--soft); }
+.price li b { font: 600 13px var(--mono); color: var(--text); white-space: nowrap; }
 .text-block { margin-bottom: 14px; }
 .text-block h3 { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 3px; }
 .text-block p { white-space: pre-line; font-size: 14.5px; line-height: 1.6; color: #e2e8f0; }

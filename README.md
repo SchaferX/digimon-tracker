@@ -14,28 +14,30 @@ See what's been revealed in upcoming Digimon Card Game sets, and what's still mi
 - **Promo cards:** one running list from P-245 on, showing which tournament pack each card comes from.
 - **New cards stand out:** anything revealed in the last 3 days has a green border.
 - **Card details:** click a card for its effects, stats, artist and any revealed alternate art.
+- **Market prices:** each card's US market price, and the prices of its other versions such as alternate arts and reprints.
 - **Search and filters:** look up a name, trait or effect, or filter by color, type, rarity, level, play cost, DP, trait, keyword or alternate art. Search one set or all of them at once.
 
 ### All cards
 
-- **Every card released,** with its alternate arts, effects, digivolution costs and artist.
+- **Every card released,** with its alternate arts, effects, digivolution costs, artist and market prices.
 - **Pick one set, several or all of them,** then search and filter as in the tracker. You can also filter by form and by deck limit (banned or restricted).
 - **Shareable:** link to a card ([#BT5-086](https://schaferx.github.io/digimon-tracker/database.html#BT5-086)), a set ([#BT-07](https://schaferx.github.io/digimon-tracker/database.html#BT-07)) or a filtered view ([#?color=Red&form=Hybrid](https://schaferx.github.io/digimon-tracker/database.html#?color=Red&form=Hybrid)).
 
 ### Updates and links
 
-The site checks for new cards once a day, and refreshes older cards once a month. You can link straight to a set or a card, for example [#BT-28](https://schaferx.github.io/digimon-tracker/#BT-28) or [#EX14-077](https://schaferx.github.io/digimon-tracker/#EX14-077). A reprint in an LM pack has its own link, such as [#LM-09/BT23-013](https://schaferx.github.io/digimon-tracker/#LM-09/BT23-013). Filters are part of the address too, so you can share a filtered view: [#BT-27?color=Red,Black&type=Tamer](https://schaferx.github.io/digimon-tracker/#BT-27?color=Red,Black&type=Tamer).
+The site checks for new cards twice a day, updates prices once a day, and refreshes older cards once a week. You can link straight to a set or a card, for example [#BT-28](https://schaferx.github.io/digimon-tracker/#BT-28) or [#EX14-077](https://schaferx.github.io/digimon-tracker/#EX14-077). A reprint in an LM pack has its own link, such as [#LM-09/BT23-013](https://schaferx.github.io/digimon-tracker/#LM-09/BT23-013). Filters are part of the address too, so you can share a filtered view: [#BT-27?color=Red,Black&type=Tamer](https://schaferx.github.io/digimon-tracker/#BT-27?color=Red,Black&type=Tamer).
 
 ## Where the data comes from
 
 - **Cards, text and pictures:** the [Digimon Card Game wiki](https://digimoncardgame.fandom.com), through its public API. Thank you to the editors who keep it up to date. Wiki text is available under CC BY-SA.
 - **Release dates, prices and set sizes:** [Bandai's official site](https://world.digimoncard.com), once a set has a product page there.
+- **Market prices:** [tcgcsv.com](https://tcgcsv.com), in US dollars. Thank you for making them available.
 
 Until Bandai confirms them, dates may come from the wiki or retailers, and set sizes are estimates. The tracker labels both. Check the official site before you buy anything.
 
 ## How it works
 
-It's a static site in plain HTML, CSS and JavaScript, with no framework or build step. A Node.js script, `update.mjs`, collects the card data and pictures, and a small Python script, `compress.py`, shrinks new pictures. GitHub Actions runs both daily and publishes the result to GitHub Pages. A second script, `database.mjs`, does the same for all older cards once a month. The pictures are not in this repository: `storage.mjs` uploads them to Cloudflare R2, and a small Cloudflare Worker (`worker/pictures.js`) serves them to the site.
+It's a static site in plain HTML, CSS and JavaScript, with no framework or build step. A Node.js script, `update.mjs`, collects the card data and pictures, and a small Python script, `compress.py`, shrinks new pictures. GitHub Actions runs both twice a day and publishes the result to GitHub Pages. A second script, `database.mjs`, does the same for all older cards once a week, and `prices.mjs` gets the market prices once a day. The pictures are not in this repository: `storage.mjs` uploads them to Cloudflare R2, and a small Cloudflare Worker (`worker/pictures.js`) serves them to the site.
 
 To run it on your own computer, install [Node.js](https://nodejs.org) 20.11 or newer, then:
 
@@ -51,7 +53,7 @@ To shrink the pictures too, install [Python](https://www.python.org) and Pillow 
 
 The all cards page works right away and loads its pictures from the site's online storage. To have them on your own computer too, run `node database.mjs`. That downloads about 8,700 pictures, so it takes about an hour. You can stop it and continue later.
 
-`sets.json` controls which sets appear: `trackFrom` is the earliest release month, `promoFrom` is the first promo card, and `sets` holds corrections for individual sets.
+`sets.json` controls which sets appear: `trackFrom` is the earliest release month, `promoFrom` is the first promo card, `prices` turns market prices on or off, and `sets` holds corrections for individual sets.
 
 ## Disclaimer
 

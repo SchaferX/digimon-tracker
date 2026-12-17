@@ -187,6 +187,35 @@ const markup = (text) => esc(text)
 const LIMITS = { banned: 'Banned', restricted: 'Restricted to 1 per deck', choice: 'Banned pair' };
 const LIMIT_NOTES = { banned: 'This card cannot be used in official play.', restricted: 'A deck can have only 1 copy of this card.', choice: 'This card cannot be in the same deck as certain other cards.' };
 
+// ---------- prices ----------
+// Each card has a regular price "p" and a list "v" of its other versions. Without "p", no version is the regular one. See prices.mjs.
+const PRICES = window.DCG_PRICES;
+const dollars = (price) => price.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+const priceDate = PRICES && new Date(PRICES.updated).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+function priceBlock(c) {
+  if (!PRICES) return '';
+  const known = Object.hasOwn(PRICES.cards, c.n) ? PRICES.cards[c.n] : {};
+  let main = 'p' in known ? [['', known.p]] : [];
+  let others = known.v ?? [];
+  if (c.reprint) { // the reprint in this LM pack comes first, and the regular card becomes one of the others
+    const here = ([label]) => label === c.pack || label.startsWith(`${c.pack} `);
+    others = [...main.map(([, price]) => ['Regular card', price]), ...others.filter((v) => !here(v))];
+    main = (known.v ?? []).filter(here);
+  } else if (!main.length && others.length === 1) [main, others] = [others, []];
+  const cheapest = (list) => Math.min(...list.map(([, price]) => price ?? Infinity));
+  const from = main.length === 1 ? main[0][1] : cheapest(main.length ? main : others);
+  const amount = from && from !== Infinity ? `${main.length === 1 ? '' : '<small>From</small> '}${dollars(from)}` : '<span class="muted">No price yet</span>';
+  const list = [...(main.length > 1 ? main : []), ...others].sort((a, b) => (a[1] ?? Infinity) - (b[1] ?? Infinity) || 0);
+  return `<div class="price">
+    <h3>Market price${main.length === 1 && main[0][0] ? `, ${esc(main[0][0])}` : ''}</h3>
+    <p class="amount">${amount}</p>
+    ${list.length ? `<h3>${main.length === 1 ? 'Other versions' : 'Versions'}</h3><ul>${list.map(([label, price]) => `<li><span>${esc(label)}</span><b>${price ? dollars(price) : '<span class="muted">No price</span>'}</b></li>`).join('')}</ul>` : ''}
+    <p class="when">US dollars, updated ${priceDate}</p>
+  </div>`;
+}
+if (PRICES) $('prices-note').innerHTML = `US market prices come from <a href="https://tcgcsv.com" target="_blank" rel="noopener">tcgcsv.com</a>, updated ${priceDate}.`;
+
 /** Opens the details of a card. "list" holds the IDs that the arrows go through, "notes" are lines of HTML under the name. */
 function showCard(c, list, { artIndex = 0, notes = [], revealed = '', form = [] } = {}) {
   const at = list.indexOf(c.id);
@@ -213,6 +242,7 @@ function showCard(c, list, { artIndex = 0, notes = [], revealed = '', form = [] 
         ${c.limit ? `<p class="limit"><b>${LIMITS[c.limit]}</b> ${LIMIT_NOTES[c.limit]} <a href="https://world.digimoncard.com/rule/restriction_card/" target="_blank" rel="noopener">Official list</a></p>` : ''}
       </div>
       ${stats.length ? `<dl class="stats">${stats.map(([k, v, small]) => `<div><dt>${k}</dt><dd>${esc(v)}${small ? `<small>from ${esc(small)}</small>` : ''}</dd></div>`).join('')}</dl>` : ''}
+      ${priceBlock(c)}
       ${(c.text ?? []).map(([label, text]) => `<div class="text-block"><h3>${esc(label)}</h3><p>${markup(text)}</p></div>`).join('')}
       ${c.manual ? '<p class="muted">Added by hand. Full details appear once the wiki has this card.</p>' : ''}
       <p class="foot">${revealed && `<span>${revealed}</span>`}${c.artist ? `<span>Art by ${esc(c.artist)}</span>` : ''}<a href="https://digimoncardgame.fandom.com/wiki/${c.n}" target="_blank" rel="noopener">Wiki page</a></p>

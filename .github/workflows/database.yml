@@ -1,11 +1,11 @@
-# Refreshes the all cards page once a month: new promos, better pictures and corrected text.
+# Refreshes the all cards page once a week: new promos, better pictures and corrected text.
 # To refresh right now: Actions tab > Refresh all cards > Run workflow.
-# The result goes live with the next "Update and publish" run, which is daily.
+# The result goes live with the next "Update and publish" run, which is twice a day.
 name: Refresh all cards
 
 on:
   schedule:
-    - cron: '41 8 3 * *' # 08:41 UTC on the 3rd of each month
+    - cron: '41 8 * * 1' # 08:41 UTC on Mondays
   workflow_dispatch:
 
 permissions:

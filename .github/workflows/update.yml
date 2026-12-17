@@ -1,10 +1,12 @@
-# Checks for new cards once a day and publishes the site to GitHub Pages.
+# Checks for new cards twice a day, gets new prices once a day, and publishes the site to GitHub Pages.
 # To check right now: Actions tab > Update and publish > Run workflow.
 name: Update and publish
 
 on:
   schedule:
-    - cron: '17 17 * * *' # 17:17 UTC, which is 1:17 pm at UTC-4
+    # GitHub often starts these late, so prices go by tcgcsv's own update time (about 20:00 UTC) and not by the clock.
+    - cron: '17 9 * * *' # 09:17 UTC, which is 5:17 am at UTC-4
+    - cron: '47 21 * * *' # 21:47 UTC, which is 5:47 pm at UTC-4. Normally the run that finds new prices
   workflow_dispatch:
   push:
     branches: [main]
@@ -59,6 +61,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update cards"
           git push
+      # Downloads only if there are newer prices than on the live site. If it fails, the run stops here and the live site keeps its prices.
+      - name: Get prices
+        id: prices
+        run: node prices.mjs --update
       - name: Collect site files
         run: mkdir _site && cp -r index.html database.html filters.js common.js app.js database.js style.css data manual _site/ # the pictures load from online storage
       - uses: actions/upload-pages-artifact@v5
@@ -69,3 +75,6 @@ jobs:
       - name: Report a failed upload
         if: steps.upload.outcome != 'success'
         run: echo "::error::The pictures were not uploaded, so the site was published with the previous cards." && exit 1
+      - name: Report old prices
+        if: steps.prices.outputs.old == 'true'
+        run: echo "::error::The site was published, but its prices are more than 3 days old. See the Get prices step." && exit 1
