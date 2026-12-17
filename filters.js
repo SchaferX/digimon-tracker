@@ -90,11 +90,16 @@ function decode(text) {
   try { return decodeURIComponent(text); } catch { return ''; }
 }
 
+// What to sort by when it is not simply a number on the card. NaN means the card has no such value.
+const SORT_VALUES = { revealed: (c) => Date.parse(c.revealed) };
+const HIGH_FIRST = ['revealed', 'price']; // these start with the newest or highest
+
 function sortCards(cards, key, desc) {
   if (key === 'number') return desc ? [...cards].reverse() : cards; // they already come in number order
-  const value = (c) => (!c[key] ? NaN : key === 'revealed' ? Date.parse(c[key]) : Number(c[key]));
+  const value = SORT_VALUES[key] ?? ((c) => (c[key] ? Number(c[key]) : NaN));
+  const values = new Map(cards.map((c) => [c, value(c)]));
   return [...cards].sort((a, b) => {
-    const [x, y] = [value(a), value(b)];
+    const [x, y] = [values.get(a), values.get(b)];
     if (isNaN(x) || isNaN(y)) return isNaN(x) - isNaN(y); // cards without the value go last, in both directions
     return desc ? y - x : x - y;
   });

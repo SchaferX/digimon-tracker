@@ -15,12 +15,12 @@ See what's been revealed in upcoming Digimon Card Game sets, and what's still mi
 - **New cards stand out:** anything revealed in the last 3 days has a green border.
 - **Card details:** click a card for its effects, stats, artist and any revealed alternate art.
 - **Market prices:** each card's US market price, and the prices of its other versions such as alternate arts and reprints.
-- **Search and filters:** look up a name, trait or effect, or filter by color, type, rarity, level, play cost, DP, trait, keyword or alternate art. Search one set or all of them at once.
+- **Search and filters:** look up a name, trait or effect, or filter by color, type, rarity, level, play cost, DP, trait, keyword or alternate art. Sort by number, reveal date, level, cost, DP or price.
 
 ### All cards
 
 - **Every card released,** with its alternate arts, effects, digivolution costs, artist and market prices.
-- **Pick one set, several or all of them,** then search and filter as in the tracker. You can also filter by form and by deck limit (banned or restricted).
+- **Pick one set, several or all of them,** then search and filter as in the tracker. You can also filter by form and by deck limit (banned or restricted), and sort by price.
 - **Shareable:** link to a card ([#BT5-086](https://schaferx.github.io/digimon-tracker/database.html#BT5-086)), a set ([#BT-07](https://schaferx.github.io/digimon-tracker/database.html#BT-07)) or a filtered view ([#?color=Red&form=Hybrid](https://schaferx.github.io/digimon-tracker/database.html#?color=Red&form=Hybrid)).
 
 ### Updates and links

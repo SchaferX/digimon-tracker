@@ -1,7 +1,7 @@
 // The all cards page. It loads data/database.js, and data/cards.js for the cards that the tracker follows.
 const TYPING_PAUSE = 120; // searching on every key would feel slow on a phone
 const PER_PAGE = 120; // the largest set has 115 cards, so every set fits on one page. Also fills rows of 2, 3, 4, 5, 6, 8 and 10
-const SORTS = { set: 'Release', number: 'Card number', name: 'Name', level: 'Level', cost: 'Play cost', dp: 'DP' };
+const SORTS = { set: 'Release', number: 'Card number', name: 'Name', level: 'Level', cost: 'Play cost', dp: 'DP', ...(PRICES && { price: 'Price' }) };
 const DIRECTIONS = { set: ['Newest first', 'Oldest first'], name: ['A to Z', 'Z to A'] };
 const FORM_OF_LEVEL = { 2: 'In-Training', 3: 'Rookie', 4: 'Champion', 5: 'Ultimate', 6: 'Mega', 7: 'Mega' }; // the wiki only writes the form down when it is another one
 

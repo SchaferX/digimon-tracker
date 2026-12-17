@@ -193,8 +193,8 @@ const PRICES = window.DCG_PRICES;
 const dollars = (price) => price.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
 const priceDate = PRICES && new Date(PRICES.updated).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
-function priceBlock(c) {
-  if (!PRICES) return '';
+/** The versions of a card, as [label, price]: "main" is the card itself, "others" are its other versions. "amount" is its price, or null. */
+function cardPrices(c) {
   const known = Object.hasOwn(PRICES.cards, c.n) ? PRICES.cards[c.n] : {};
   let main = 'p' in known ? [['', known.p]] : [];
   let others = known.v ?? [];
@@ -204,12 +204,19 @@ function priceBlock(c) {
     main = (known.v ?? []).filter(here);
   } else if (!main.length && others.length === 1) [main, others] = [others, []];
   const cheapest = (list) => Math.min(...list.map(([, price]) => price ?? Infinity));
-  const from = main.length === 1 ? main[0][1] : cheapest(main.length ? main : others);
-  const amount = from && from !== Infinity ? `${main.length === 1 ? '' : '<small>From</small> '}${dollars(from)}` : '<span class="muted">No price yet</span>';
+  const amount = main.length === 1 ? main[0][1] : cheapest(main.length ? main : others);
+  return { main, others, amount: amount && amount !== Infinity ? amount : null };
+}
+if (PRICES) SORT_VALUES.price = (c) => cardPrices(c).amount ?? NaN;
+
+function priceBlock(c) {
+  if (!PRICES) return '';
+  const { main, others, amount } = cardPrices(c);
+  const shown = amount ? `${main.length === 1 ? '' : '<small>From</small> '}${dollars(amount)}` : '<span class="muted">No price yet</span>';
   const list = [...(main.length > 1 ? main : []), ...others].sort((a, b) => (a[1] ?? Infinity) - (b[1] ?? Infinity) || 0);
   return `<div class="price">
     <h3>Market price${main.length === 1 && main[0][0] ? `, ${esc(main[0][0])}` : ''}</h3>
-    <p class="amount">${amount}</p>
+    <p class="amount">${shown}</p>
     ${list.length ? `<h3>${main.length === 1 ? 'Other versions' : 'Versions'}</h3><ul>${list.map(([label, price]) => `<li><span>${esc(label)}</span><b>${price ? dollars(price) : '<span class="muted">No price</span>'}</b></li>`).join('')}</ul>` : ''}
     <p class="when">US dollars, updated ${priceDate}</p>
   </div>`;
@@ -306,8 +313,8 @@ document.addEventListener('input', (e) => {
     clearTimeout(typingTimer);
     if (TYPING_PAUSE) typingTimer = setTimeout(applyFilters, TYPING_PAUSE); else applyFilters();
   } else if (id === 'sort') {
-    // The direction carries over, except that reveal dates start with the newest.
-    state.desc = value === 'revealed' || (state.sort !== 'revealed' && state.desc);
+    // The direction carries over, except that reveal dates start with the newest and prices with the highest.
+    state.desc = HIGH_FIRST.includes(value) || (!HIGH_FIRST.includes(state.sort) && state.desc);
     state.sort = value;
     applyFilters();
   } else if (d.combo) openOptions(d.combo);

@@ -163,7 +163,6 @@ button { cursor: pointer; }
 .filter-chip span { font-size: 16px; line-height: 1; color: var(--muted); }
 .clear { border: 0; background: none; padding: 4px 8px; color: #67e8f9; text-decoration: underline; text-underline-offset: 3px; }
 
-/* Searching every tracked set */
 .sort { display: flex; align-items: center; gap: 8px; }
 .sort label { font-size: 13px; color: var(--muted); white-space: nowrap; }
 .sort button { display: inline-flex; align-items: center; gap: 8px; min-width: 136px; height: 42px; padding: 0 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; font-size: 14px; font-weight: 600; white-space: nowrap; }
@@ -205,17 +204,7 @@ button { cursor: pointer; }
 .start { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
 .start button { min-height: 44px; padding: 8px 18px; background: var(--raised); border: 1px solid var(--line-strong); border-radius: 12px; color: var(--text); font-size: 14px; font-weight: 600; }
 .start button:hover { border-color: #fff; }
-.scope { flex: none; display: flex; gap: 4px; padding: 4px; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 12px; }
-.scope button { min-width: 104px; height: 40px; padding: 0 18px; border: 0; border-radius: 8px; background: none; color: var(--soft); font-size: 15px; font-weight: 700; white-space: nowrap; }
-.scope button:hover { background: var(--raised); color: #fff; }
-.scope button[aria-pressed=true] { background: #22d3ee; color: #06121b; }
 .tools .search-row input[type=search] { height: 50px; font-size: 16px; }
-.all-head { display: none; }
-.all-head .code { font: 700 14px var(--mono); color: var(--soft); }
-.all-head h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
-.all-head .muted { margin-top: 6px; font-size: 14px; }
-.all-sets .all-head { display: block; }
-.all-sets .set-head, .all-sets .map { display: none; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--tile), 44%), 1fr)); gap: clamp(8px, calc(var(--tile) * .1), 14px) clamp(6px, calc(var(--tile) * .08), 12px); }
 .grid .group { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; font-size: 16px; }
@@ -312,7 +301,6 @@ dialog::backdrop { background: rgb(3 6 13 / .82); }
   .tools .segmented { width: 100%; }
   .tools .segmented button { flex: 1; padding-inline: 6px; }
   .search-row { flex-direction: column; }
-  .scope button { flex: 1; height: 44px; }
   .tools .search-row input[type=search] { flex: none; width: 100%; }
   .filters-button { flex: 1 1 35%; justify-content: center; }
   .tools label.size { flex: 1 1 45%; min-width: 0; }
