@@ -1,10 +1,12 @@
 # Digimon Card Game Set Tracker
 
-See what's been revealed in upcoming Digimon Card Game sets, and what's still missing.
+See what's been revealed in upcoming Digimon Card Game sets, and what's still missing. Or look up any of the 4,600+ cards released so far.
 
-**[Open the tracker](https://schaferx.github.io/digimon-tracker/)**
+**[Open the tracker](https://schaferx.github.io/digimon-tracker/)** · **[Search all cards](https://schaferx.github.io/digimon-tracker/database.html)**
 
 ## What it does
+
+### Set tracker
 
 - **Full set grid:** every card number has a slot. Revealed cards show their art, and the rest stay empty, so you can see at a glance how much of a set is left.
 - **Release timeline:** boosters, extra boosters, starter decks and LM packs (Limited Card Packs) by month, each with its reveal progress.
@@ -14,7 +16,15 @@ See what's been revealed in upcoming Digimon Card Game sets, and what's still mi
 - **Card details:** click a card for its effects, stats, artist and any revealed alternate art.
 - **Search and filters:** look up a name, trait or effect, or filter by color, type, rarity, level, play cost, DP, trait, keyword or alternate art. Search one set or all of them at once.
 
-The site checks for new cards once a day. You can link straight to a set or a card, for example [#BT-28](https://schaferx.github.io/digimon-tracker/#BT-28) or [#EX14-077](https://schaferx.github.io/digimon-tracker/#EX14-077). A reprint in an LM pack has its own link, such as [#LM-09/BT23-013](https://schaferx.github.io/digimon-tracker/#LM-09/BT23-013). Filters are part of the address too, so you can share a filtered view: [#BT-27?color=Red,Black&type=Tamer](https://schaferx.github.io/digimon-tracker/#BT-27?color=Red,Black&type=Tamer).
+### All cards
+
+- **Every card released,** with its alternate arts, effects, digivolution costs and artist.
+- **Pick one set, several or all of them,** then search and filter as in the tracker. You can also filter by form and by deck limit (banned or restricted).
+- **Shareable:** link to a card ([#BT5-086](https://schaferx.github.io/digimon-tracker/database.html#BT5-086)), a set ([#BT-07](https://schaferx.github.io/digimon-tracker/database.html#BT-07)) or a filtered view ([#?color=Red&form=Hybrid](https://schaferx.github.io/digimon-tracker/database.html#?color=Red&form=Hybrid)).
+
+### Updates and links
+
+The site checks for new cards once a day, and refreshes older cards once a month. You can link straight to a set or a card, for example [#BT-28](https://schaferx.github.io/digimon-tracker/#BT-28) or [#EX14-077](https://schaferx.github.io/digimon-tracker/#EX14-077). A reprint in an LM pack has its own link, such as [#LM-09/BT23-013](https://schaferx.github.io/digimon-tracker/#LM-09/BT23-013). Filters are part of the address too, so you can share a filtered view: [#BT-27?color=Red,Black&type=Tamer](https://schaferx.github.io/digimon-tracker/#BT-27?color=Red,Black&type=Tamer).
 
 ## Where the data comes from
 
@@ -25,7 +35,7 @@ Until Bandai confirms them, dates may come from the wiki or retailers, and set s
 
 ## How it works
 
-It's a static site in plain HTML, CSS and JavaScript, with no framework or build step. A Node.js script, `update.mjs`, collects the card data and pictures, and a small Python script, `compress.py`, shrinks new pictures. GitHub Actions runs both daily and publishes the result to GitHub Pages. The pictures are not in this repository: `storage.mjs` uploads them to Cloudflare R2, and a small Cloudflare Worker (`worker/pictures.js`) serves them to the site.
+It's a static site in plain HTML, CSS and JavaScript, with no framework or build step. A Node.js script, `update.mjs`, collects the card data and pictures, and a small Python script, `compress.py`, shrinks new pictures. GitHub Actions runs both daily and publishes the result to GitHub Pages. A second script, `database.mjs`, does the same for all older cards once a month. The pictures are not in this repository: `storage.mjs` uploads them to Cloudflare R2, and a small Cloudflare Worker (`worker/pictures.js`) serves them to the site.
 
 To run it on your own computer, install [Node.js](https://nodejs.org) 20.11 or newer, then:
 
@@ -38,6 +48,8 @@ node update.mjs
 The first update downloads every picture, so it takes a little longer. Then open `index.html` in a browser. On Windows, you can double-click `Update Cards.bat` to do both steps.
 
 To shrink the pictures too, install [Python](https://www.python.org) and Pillow (`pip install pillow`), then run `python compress.py` after the update. This step is optional.
+
+The all cards page works right away and loads its pictures from the site's online storage. To have them on your own computer too, run `node database.mjs`. That downloads about 8,700 pictures, so it takes about an hour. You can stop it and continue later.
 
 `sets.json` controls which sets appear: `trackFrom` is the earliest release month, `promoFrom` is the first promo card, and `sets` holds corrections for individual sets.
 

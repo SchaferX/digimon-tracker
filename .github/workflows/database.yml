@@ -1,0 +1,51 @@
+# Refreshes the all cards page once a month: new promos, better pictures and corrected text.
+# To refresh right now: Actions tab > Refresh all cards > Run workflow.
+# The result goes live with the next "Update and publish" run, which is daily.
+name: Refresh all cards
+
+on:
+  schedule:
+    - cron: '41 8 3 * *' # 08:41 UTC on the 3rd of each month
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site # never at the same time as the daily update
+
+jobs:
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45 # also limits how long a faulty upload could run
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main # the newest version, in case this run had to wait
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Read every card
+        env: &storage
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: node database.mjs || echo "::warning::Some cards or pictures could not be refreshed. The saved ones were kept."
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Compress new pictures
+        run: pip install --quiet pillow && python compress.py || echo "::warning::Some pictures were not compressed."
+      # If this fails, the run stops here and the list is not saved, so the page never asks for a picture that is not online.
+      - name: Upload pictures to online storage
+        timeout-minutes: 15
+        env: *storage
+        run: node storage.mjs
+      - name: Save the card list
+        run: |
+          git add data/database.js
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh all cards"
+          git push

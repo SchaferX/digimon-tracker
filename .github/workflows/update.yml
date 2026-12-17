@@ -60,7 +60,7 @@ jobs:
           git commit -m "Update cards"
           git push
       - name: Collect site files
-        run: mkdir _site && cp -r index.html app.js style.css data manual _site/ # the pictures load from online storage
+        run: mkdir _site && cp -r index.html database.html filters.js common.js app.js database.js style.css data manual _site/ # the pictures load from online storage
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

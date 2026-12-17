@@ -1,10 +1,12 @@
 // Uploads new and changed card pictures to private Cloudflare R2 storage. Runs after update.mjs and compress.py.
-// Run: node storage.mjs      Add --max 10000 to allow a large first upload.
+// Run: node storage.mjs      Add --max 10000 to allow a large first upload, and --ask to see the amounts and confirm first.
+//      "Upload Pictures.bat" does both, and asks for the keys.
 // Needs R2_ACCOUNT_ID, R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY. It never deletes anything.
 import { createHash, createHmac } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
+import { createInterface } from 'node:readline/promises';
 
 const ROOT = import.meta.dirname;
 const BUCKET = 'digimon-cards';
@@ -73,38 +75,61 @@ export async function storedPictures() {
   return out;
 }
 
-/** Every picture the card list uses, without the hand-added ones, which stay with the site. */
+/** Every picture the card lists use, with its version. Hand-added ones are left out, because they stay with the site. */
 async function listedPictures() {
-  const { sets } = JSON.parse((await readFile(path.join(ROOT, 'data', 'cards.js'), 'utf8')).replace(/^[^{]*/, '').replace(/;\s*$/, ''));
-  const files = sets.flatMap((s) => [s.pack, ...s.cards.flatMap((c) => c.art ?? [])]).filter(Boolean).map((a) => a.file);
-  return [...new Set(files)].filter((f) => f.startsWith('images/'));
+  const read = async (name) => JSON.parse((await readFile(path.join(ROOT, 'data', name), 'utf8')).replace(/^[^{]*/, '').replace(/;\s*$/, '')).sets;
+  const art = (await read('cards.js')).flatMap((s) => [s.pack, ...s.cards.flatMap((c) => c.art ?? [])]).filter(Boolean).map((a) => [a.file, a.v]);
+  // The all cards list is optional. It saves each picture as "BT7-002.webp?20220304120000".
+  if (existsSync(path.join(ROOT, 'data', 'database.js'))) {
+    for (const a of (await read('database.js')).flatMap((s) => s.cards.flatMap((c) => c.art ?? []))) art.push([`images/${a.split('?')[0]}`, a.split('?')[1]]);
+  }
+  return new Map(art.filter(([file]) => file.startsWith('images/')));
 }
 
-async function upload(maxUploads) {
+/** Which version of each picture this folder has, such as "BT7-002.png@20220304120000". */
+async function localVersions() {
+  try { return JSON.parse(await readFile(path.join(ROOT, 'images', 'versions.json'), 'utf8')); } catch { return {}; }
+}
+
+async function upload(maxUploads, ask) {
+  const versions = await localVersions();
   const stored = await storedPictures();
   const waiting = [];
   const missing = [];
+  let size = 0;
   let total = [...stored.values()].reduce((sum, p) => sum + p.size, 0);
-  for (const file of await listedPictures()) {
+  for (const [file, version] of await listedPictures()) {
     const there = stored.get(file);
     const local = path.join(ROOT, file);
-    if (!existsSync(local)) { if (!there) missing.push(file); continue; }
+    // The daily run can be ahead of this PC, so an older picture here must never replace a newer one online.
+    const outdated = versions[file] && versions[file].split('@').pop() !== version;
+    if (outdated || !existsSync(local)) { if (!there) missing.push(file); continue; }
     const body = await readFile(local);
     if (there?.md5 === hash(body, 'md5')) continue;
     waiting.push(file);
+    size += body.length;
     total += body.length - (there?.size ?? 0);
   }
-  if (missing.length) throw new Error(`${missing.length} picture(s) are neither here nor in storage, such as ${missing[0]}`);
+  if (missing.length) throw new Error(`${missing.length} picture(s) are missing or outdated here, and not in storage, such as ${missing[0]}`);
   if (total > MAX_TOTAL_BYTES) throw new Error(`storage would grow to ${(total / 1e9).toFixed(2)} GB, over the ${MAX_TOTAL_BYTES / 1e9} GB safety limit`);
   if (waiting.length > maxUploads) throw new Error(`${waiting.length} pictures are waiting, over the safety limit of ${maxUploads} per run`);
 
+  if (ask && waiting.length) {
+    console.log(`Ready to upload ${waiting.length} picture(s), ${(size / 1e6).toFixed(0)} MB. Storage will then hold ${(total / 1e6).toFixed(0)} MB of the free 10,000 MB.`);
+    const prompt = createInterface({ input: process.stdin, output: process.stdout });
+    const answer = await prompt.question('Type yes to start: ');
+    prompt.close();
+    if (!/^\s*y(es)?\s*$/i.test(answer)) return console.log('Nothing was uploaded.');
+  }
+
   let next = 0;
+  let done = 0;
   await Promise.all(Array.from({ length: 8 }, async () => {
     while (next < waiting.length) {
       const file = waiting[next++];
       const body = await readFile(path.join(ROOT, file));
       const headers = { 'content-type': TYPES[file.split('.').pop()], 'content-md5': createHash('md5').update(body).digest('base64') };
-      try { await request('PUT', file, { body, headers }); } catch (e) { next = waiting.length; throw e; } // one failure stops the rest
+      try { await request('PUT', file, { body, headers }); if (++done % 250 === 0) console.log(`  ${done} of ${waiting.length}`); } catch (e) { next = waiting.length; throw e; } // one failure stops the rest
     }
   }));
   console.log(`${waiting.length} picture(s) uploaded. Storage holds ${(total / 1e6).toFixed(1)} MB.`);
@@ -116,7 +141,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   try {
     if (!hasStorage) throw new Error('the storage keys are not set');
     if (!Number.isInteger(max) || max < 0) throw new Error('--max needs a whole number');
-    await upload(max);
+    await upload(max, process.argv.includes('--ask'));
   } catch (e) {
     console.error(`Pictures were not uploaded: ${e.message}`);
     process.exitCode = 1;
