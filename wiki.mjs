@@ -282,9 +282,12 @@ let versions = {};
 export async function loadVersions() {
   try { versions = JSON.parse(await readFile(VERSIONS_FILE, 'utf8')); } catch { /* no list yet, or a damaged one: start a new list */ }
 }
-export async function saveVersions() {
-  await writeFile(VERSIONS_FILE + '.tmp', JSON.stringify(versions, null, 1));
-  await rename(VERSIONS_FILE + '.tmp', VERSIONS_FILE);
+let saving = Promise.resolve(); // one save at a time, because two at once would take each other's temporary file
+export function saveVersions() {
+  return (saving = saving.catch(() => {}).then(async () => {
+    await writeFile(VERSIONS_FILE + '.tmp', JSON.stringify(versions, null, 1));
+    await rename(VERSIONS_FILE + '.tmp', VERSIONS_FILE);
+  }));
 }
 /** The exact version of a picture that is already in this folder, or null. */
 export function hasPicture({ name, timestamp }, base) {

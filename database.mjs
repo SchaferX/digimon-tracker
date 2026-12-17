@@ -174,4 +174,4 @@ async function main() {
   if (warnings.length) { console.log(`${warnings.length} warning(s), see above.`); process.exitCode = 1; }
 }
 
-main().catch((e) => { console.error(`\nThe database was not updated: ${e.message}`); process.exitCode = 1; });
+main().catch((e) => { console.error(`\nThe database was not updated: ${e.message}`); process.exitCode = 2; }); // 1 means done, with warnings

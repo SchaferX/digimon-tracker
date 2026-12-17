@@ -30,7 +30,9 @@ jobs:
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-        run: node database.mjs || echo "::warning::Some cards or pictures could not be refreshed. The saved ones were kept."
+        # 1 means it finished with warnings. Anything else is a real failure, which stops the run and shows up as failed.
+        run: |
+          node database.mjs || { [ $? -eq 1 ] && echo "::warning::Some cards or pictures could not be refreshed. The saved ones were kept."; }
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
