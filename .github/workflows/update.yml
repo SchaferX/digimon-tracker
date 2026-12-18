@@ -64,9 +64,11 @@ jobs:
       # Downloads only if there are newer prices than on the live site. If it fails, the run stops here and the live site keeps its prices.
       - name: Get prices
         id: prices
-        run: node prices.mjs --update
+        run: |
+          command -v 7z > /dev/null || (sudo apt-get update -q && sudo apt-get install -y -q p7zip-full) || true # opens the old price files, for the price changes
+          node prices.mjs --update
       - name: Collect site files
-        run: mkdir _site && cp -r index.html database.html filters.js common.js app.js database.js style.css data manual _site/ # the pictures load from online storage
+        run: mkdir _site && cp -r index.html database.html economy.html filters.js common.js allcards.js app.js database.js economy.js style.css data manual _site/ # the pictures load from online storage
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

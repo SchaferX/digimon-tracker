@@ -23,6 +23,12 @@ See what's been revealed in upcoming Digimon Card Game sets, and what's still mi
 - **Pick one set, several or all of them,** then search and filter as in the tracker. You can also filter by form and by deck limit (banned or restricted), and sort by price.
 - **Shareable:** link to a card ([#BT5-086](https://schaferx.github.io/digimon-tracker/database.html#BT5-086)), a set ([#BT-07](https://schaferx.github.io/digimon-tracker/database.html#BT-07)) or a filtered view ([#?color=Red&form=Hybrid](https://schaferx.github.io/digimon-tracker/database.html#?color=Red&form=Hybrid)).
 
+### Economy
+
+- **Buy the box, or buy singles?** For each booster set: what a sealed box costs today, what you would typically pull from it, and how many boxes are worth more than they cost. Pull rates are not published, so these are estimates, shown as a range. Type in what you pay for a box to see the result for your price.
+- **Most valuable cards:** every card and version in a set worth $2 or more, with its price.
+- **Biggest price changes** over 1, 7 and 30 days.
+
 ### Updates and links
 
 The site checks for new cards twice a day, updates prices once a day, and refreshes older cards once a week. You can link straight to a set or a card, for example [#BT-28](https://schaferx.github.io/digimon-tracker/#BT-28) or [#EX14-077](https://schaferx.github.io/digimon-tracker/#EX14-077). A reprint in an LM pack has its own link, such as [#LM-09/BT23-013](https://schaferx.github.io/digimon-tracker/#LM-09/BT23-013). Filters are part of the address too, so you can share a filtered view: [#BT-27?color=Red,Black&type=Tamer](https://schaferx.github.io/digimon-tracker/#BT-27?color=Red,Black&type=Tamer).
@@ -31,13 +37,14 @@ The site checks for new cards twice a day, updates prices once a day, and refres
 
 - **Cards, text and pictures:** the [Digimon Card Game wiki](https://digimoncardgame.fandom.com), through its public API. Thank you to the editors who keep it up to date. Wiki text is available under CC BY-SA.
 - **Release dates, prices and set sizes:** [Bandai's official site](https://world.digimoncard.com), once a set has a product page there.
-- **Market prices:** [tcgcsv.com](https://tcgcsv.com), in US dollars. Thank you for making them available.
+- **Market prices:** [tcgcsv.com](https://tcgcsv.com), in US dollars, including its archive of past prices. Thank you for making them available.
+- **Pull rates:** box and case counts from the Digimon Card Game wiki, and [InkSight's estimate](https://inksighttcg.com/digimon/guides/digimon-pull-rates.html). They are in `pullrates.json`.
 
 Until Bandai confirms them, dates may come from the wiki or retailers, and set sizes are estimates. The tracker labels both. Check the official site before you buy anything.
 
 ## How it works
 
-It's a static site in plain HTML, CSS and JavaScript, with no framework or build step. A Node.js script, `update.mjs`, collects the card data and pictures, and a small Python script, `compress.py`, shrinks new pictures. GitHub Actions runs both twice a day and publishes the result to GitHub Pages. A second script, `database.mjs`, does the same for all older cards once a week, and `prices.mjs` gets the market prices once a day. The pictures are not in this repository: `storage.mjs` uploads them to Cloudflare R2, and a small Cloudflare Worker (`worker/pictures.js`) serves them to the site.
+It's a static site in plain HTML, CSS and JavaScript, with no framework or build step. A Node.js script, `update.mjs`, collects the card data and pictures, and a small Python script, `compress.py`, shrinks new pictures. GitHub Actions runs both twice a day and publishes the result to GitHub Pages. A second script, `database.mjs`, does the same for all older cards once a week, and `prices.mjs` gets the market prices and the numbers for the economy page (`economy.mjs`) once a day. The pictures are not in this repository: `storage.mjs` uploads them to Cloudflare R2, and a small Cloudflare Worker (`worker/pictures.js`) serves them to the site.
 
 To run it on your own computer, install [Node.js](https://nodejs.org) 20.11 or newer, then:
 

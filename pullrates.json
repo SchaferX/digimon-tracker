@@ -1,0 +1,16 @@
+{
+  "about": "How many of each kind of card one English booster box holds. Bandai does not publish this, so there are two estimates and the page shows both as a range. 0.5 means every second box. After a change here, the next run of prices.mjs recalculates everything.",
+  "minimum": 2,
+  "estimates": [
+    {
+      "name": "English cases counted on the wiki, BT-08 to BT-13 and EX-02 to EX-04",
+      "BT": { "C": 168, "U": 72, "R": 39, "SR": 7, "UR": 2, "SEC": 0.67, "alt": 1.33, "special": 0.04, "promo": 1 },
+      "EX": { "C": 168, "U": 72, "R": 38.5, "SR": 6, "UR": 2, "SEC": 0.5, "alt": 3, "special": 0.04, "promo": 1 }
+    },
+    {
+      "name": "InkSight's estimate for all sets",
+      "BT": { "C": 168, "U": 72, "R": 38.9, "SR": 6.5, "UR": 2, "SEC": 0.5, "alt": 2, "special": 0.08, "promo": 1 },
+      "EX": { "C": 168, "U": 72, "R": 38.9, "SR": 6.5, "UR": 2, "SEC": 0.5, "alt": 2, "special": 0.08, "promo": 1 }
+    }
+  ]
+}

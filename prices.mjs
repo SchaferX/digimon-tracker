@@ -1,4 +1,5 @@
-// Writes data/prices.js, the US market price of every card, from tcgcsv.com. The file is not in git, because it changes every day.
+// Writes data/prices.js, the US market price of every card, and data/economy.js for the economy page, from tcgcsv.com.
+// The files are not in git, because they change every day.
 // Run: node prices.mjs            copies the prices from the live site, for looking at the pages on a PC
 //      node prices.mjs --update   gets new prices if tcgcsv has any. GitHub does this, so a PC never needs to
 // tcgcsv's rules: one full download per update at most, a pause between requests, an app name (see get() in wiki.mjs),
@@ -7,9 +8,11 @@ import { readFile, writeFile, rename, rm, appendFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT, get } from './wiki.mjs';
+import { ECONOMY_VERSION, buildEconomy, addForecasts } from './economy.mjs';
 
 const FILE = path.join(ROOT, 'data', 'prices.js');
-const LIVE = 'https://schaferx.github.io/digimon-tracker/data/prices.js';
+const ECONOMY_FILE = path.join(ROOT, 'data', 'economy.js');
+const LIVE = 'https://schaferx.github.io/digimon-tracker/data';
 const SOURCE = 'https://tcgcsv.com';
 const DIGIMON = `${SOURCE}/tcgplayer/63`;
 const PAUSE = 200; // milliseconds between requests. They ask for at least 100
@@ -55,7 +58,7 @@ function wrongNumber(productName, cardName, known) {
 /**
  * Turns the downloaded lists into one entry for each card: { p: regular price, v: [[other version, price], ...] }.
  * A price is null if there is none yet. "p" is left out if no version can be called the regular one.
- * "names" holds our own cards: number -> name.
+ * "names" holds our own cards: number -> name. "versions" lists the same prices one by one, for the economy page.
  */
 export function buildPrices(lists, names) {
   const ours = new Map([...names.keys()].map((n) => [sameNumber(n), n]));
@@ -63,6 +66,7 @@ export function buildPrices(lists, names) {
   const sizes = new Map(); // "BT27" -> for each group, how many BT27 cards it has
   const known = new Set([...names.values()].map((name) => words(name).join(' ')));
   const unknown = [];
+  const listed = [];
   for (const { group, products, prices } of lists) {
     const rows = groupBy(prices, (p) => p.productId);
     for (const product of products) {
@@ -75,7 +79,7 @@ export function buildPrices(lists, names) {
       if (names.has(n) && wrongNumber(product.name, names.get(n), known)) { unknown.push(`${text} ${product.name}, but ${n} is ${names.get(n)}`); continue; }
       const found = (rows.get(product.productId) ?? []).sort((a, b) => (b.subTypeName === 'Normal') - (a.subTypeName === 'Normal'));
       const price = (row) => (row?.marketPrice > 0 ? row.marketPrice : null);
-      const entry = { id: product.productId, group, name: product.name, label: versionLabel(product.name, names.get(n)), price: price(found[0]), foil: found.length > 1 ? price(found[1]) : undefined };
+      const entry = { id: product.productId, group, name: product.name, label: versionLabel(product.name, names.get(n)), price: price(found[0]), foil: found.length > 1 ? price(found[1]) : undefined, keys: found.map((row) => `${product.productId} ${row.subTypeName}`) };
       if (versions.has(n)) versions.get(n).push(entry); else versions.set(n, [entry]);
       const prefix = n.split('-')[0];
       if (!sizes.has(prefix)) sizes.set(prefix, new Map());
@@ -99,47 +103,58 @@ export function buildPrices(lists, names) {
 
     const others = [];
     for (const v of all) {
-      if (v !== regular) others.push([!v.label ? (best.length > 1 && best.includes(v) ? v.name : groupLabel(v.group)) : isLmPack(v.group) ? `${v.group.abbreviation} ${v.label}` : v.label, v.price, v.group]);
-      if (v.foil !== undefined) others.push([v === regular ? 'Foil' : `${v.label || groupLabel(v.group)}, foil`, v.foil, v.group]);
+      if (v === regular) listed.push({ n, name: '', label: '', price: v.price, key: v.keys[0], group: v.group });
+      else others.push([!v.label ? (best.length > 1 && best.includes(v) ? v.name : groupLabel(v.group)) : isLmPack(v.group) ? `${v.group.abbreviation} ${v.label}` : v.label, v.price, v.group, { label: v.label, key: v.keys[0] }]);
+      if (v.foil !== undefined) others.push([v === regular ? 'Foil' : `${v.label || groupLabel(v.group)}, foil`, v.foil, v.group, { label: v.label, key: v.keys[1], foilOf: true }]);
     }
     // Two versions with the same label are told apart by where they came from. A card that is listed twice is left out if it has no price.
     const used = groupBy(others, ([label]) => label);
     const several = (label) => new Set(used.get(label).map(([, , group]) => group)).size > 1;
-    const rows = groupBy(others.map(([label, price, group]) => [several(label) ? `${label}, ${group.name.replace(/ Cards$/, '')}` : label, price]), ([label]) => label);
+    const fullName = (label, group) => (several(label) ? `${label}, ${group.name.replace(/ Cards$/, '')}` : label);
+    for (const [label, price, group, more] of others) listed.push({ n, name: fullName(label, group), price, group, ...more });
+    const rows = groupBy(others.map(([label, price, group]) => [fullName(label, group), price]), ([label]) => label);
     const v = [...rows.values()].flatMap((same) => { const priced = same.filter(([, price]) => price); return priced.length ? priced : same.slice(0, 1); });
     cards[n] = { ...(regular && { p: regular.price }), ...(v.length && { v }) };
   }
-  return { cards, unknown };
+  return { cards, unknown, versions: listed };
 }
 const countPriced = (cards) => Object.values(cards).filter((c) => c.p || c.v?.some(([, price]) => price)).length;
 
 // ---------- files ----------
 async function ourCards() {
   const names = new Map();
+  const rarities = new Map();
   for (const file of ['database.js', 'cards.js']) {
     const { sets } = parse(await readFile(path.join(ROOT, 'data', file), 'utf8'));
-    for (const c of sets.flatMap((s) => s.cards)) if (c.name) names.set(c.n, c.name);
+    for (const c of sets.flatMap((s) => s.cards)) if (c.name) { names.set(c.n, c.name); if (!c.reprint) rarities.set(c.n, c.rarity); }
   }
-  return names;
+  return { names, rarities };
 }
-async function save({ updated, cards }) {
-  const text = `window.DCG_PRICES = {"updated":"${updated}","cards":{\n${Object.entries(cards).map(([n, c]) => `${JSON.stringify(n)}:${JSON.stringify(c)}`).join(',\n')}\n}};\n`;
-  await writeFile(FILE + '.tmp', text);
-  await rename(FILE + '.tmp', FILE);
+async function write(file, text) {
+  await writeFile(file + '.tmp', text);
+  await rename(file + '.tmp', file);
 }
-function readPrices(text) {
+async function save({ updated, cards, economy }) {
+  await write(FILE, `window.DCG_PRICES = {"updated":"${updated}","cards":{\n${Object.entries(cards).map(([n, c]) => `${JSON.stringify(n)}:${JSON.stringify(c)}`).join(',\n')}\n}};\n`);
+  if (economy) await write(ECONOMY_FILE, `window.DCG_ECONOMY = ${JSON.stringify(await addForecasts(economy))};\n`);
+}
+function readPrices(text, economyText) {
   const data = parse(text);
   if (!Date.parse(data.updated) || !data.cards) throw new Error('the price file is damaged');
+  if (economyText) data.economy = parse(economyText);
   return data;
 }
+const orNothing = async (work) => { try { return await work(); } catch (e) { if (e.status && e.status !== 404) throw e; return null; } };
 
 /** The newest prices we already have: on this computer, or on the live site. "lost" means there may be some, but they could not be read. */
 async function savedPrices() {
   const found = [];
   let lost = false;
-  if (existsSync(FILE)) try { found.push(readPrices(await readFile(FILE, 'utf8'))); } catch { /* replaced below */ }
-  try { found.push(readPrices(await (await get(`${LIVE}?t=${Date.now()}`)).text())); } catch (e) { lost = e.status !== 404; } // 404: never published
-  return { saved: found.sort((a, b) => Date.parse(b.updated) - Date.parse(a.updated))[0], lost: lost && !found.length };
+  if (existsSync(FILE)) try { found.push(readPrices(await readFile(FILE, 'utf8'), await orNothing(() => readFile(ECONOMY_FILE, 'utf8')))); } catch { /* replaced below */ }
+  const live = async (name) => (await get(`${LIVE}/${name}?t=${Date.now()}`)).text();
+  try { found.push(readPrices(await live('prices.js'), await orNothing(() => live('economy.js')))); } catch (e) { lost = e.status !== 404; } // 404: never published
+  const ready = (p) => Number(p.economy?.version === ECONOMY_VERSION);
+  return { saved: found.sort((a, b) => Date.parse(b.updated) - Date.parse(a.updated) || ready(b) - ready(a))[0], lost: lost && !found.length };
 }
 
 // ---------- tcgcsv ----------
@@ -158,7 +173,8 @@ async function results(address, emptyIfMissing = false) {
 async function newPrices(saved) {
   const updated = new Date((await (await get(`${SOURCE}/last-updated.txt`)).text()).trim().replace(/([+-]\d\d)(\d\d)$/, '$1:$2'));
   if (isNaN(updated)) throw new Error('tcgcsv did not say when it was updated');
-  if (saved && Date.parse(saved.updated) >= updated) return null;
+  // A new version of the economy page's data needs the full lists again, even if the prices are the same.
+  if (saved && Date.parse(saved.updated) >= updated && saved.economy?.version === ECONOMY_VERSION) return null;
 
   console.log('Downloading prices...');
   const lists = [];
@@ -166,17 +182,20 @@ async function newPrices(saved) {
     const products = await results(`${group.groupId}/products`, true);
     lists.push({ group, products, prices: products.length ? await results(`${group.groupId}/prices`) : [] });
   }
-  const { cards, unknown } = buildPrices(lists, await ourCards());
+  const { names, rarities } = await ourCards();
+  const { cards, unknown, versions } = buildPrices(lists, names);
   const [now, before] = [countPriced(cards), saved ? countPriced(saved.cards) : 0];
   if (!now || now < before * 0.9) throw new Error(`the new list has prices for only ${now} cards, and the last one had ${before}`);
   if (unknown.length) console.log(`${unknown.length} products left out, or not cards we have:\n  ${unknown.join('\n  ')}`);
-  return { updated: updated.toISOString(), cards };
+  const economy = await buildEconomy({ updated: updated.toISOString(), lists, versions, rarities, saved: saved?.economy, warn });
+  return { updated: updated.toISOString(), cards, economy };
 }
 
 async function main() {
   const config = parse(await readFile(path.join(ROOT, 'sets.json'), 'utf8'));
   if (config.prices === false) {
     await rm(FILE, { force: true });
+    await rm(ECONOMY_FILE, { force: true });
     return console.log('Prices are switched off in sets.json.');
   }
   const { saved, lost } = await savedPrices();

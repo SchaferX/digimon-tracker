@@ -6,42 +6,13 @@ const DIRECTIONS = { set: ['Newest first', 'Oldest first'], name: ['A to Z', 'Z 
 const FORM_OF_LEVEL = { 2: 'In-Training', 3: 'Rookie', 4: 'Champion', 5: 'Ultimate', 6: 'Mega', 7: 'Mega' }; // the wiki only writes the form down when it is another one
 
 // ---------- cards ----------
-// Both lists become one. If a card is in both, the tracker's copy is used, because it is updated daily.
-const SETS = new Map();
-const addSet = (code, name, date) => { if (!SETS.has(code)) SETS.set(code, { code, name, date: date ?? null, cards: [] }); return SETS.get(code); };
-const seen = new Set();
-for (const s of window.DCG_DATA?.sets ?? []) {
-  for (const c of s.cards) {
-    if (!c.name || c.reprint) continue; // an LM reprint is one more picture of a card that is already here
-    const set = s.kind === 'LM' ? addSet('LM', 'Limited cards') : addSet(s.code, s.name, s.date);
-    set.cards.push({ ...c, id: c.n, set: set.code });
-    seen.add(c.n);
-  }
-}
-for (const s of window.DCG_DATABASE?.sets ?? []) {
-  const set = addSet(s.code, s.name, s.date);
-  for (const c of s.cards) {
-    if (seen.has(c.n)) continue;
-    const art = (c.art ?? []).map((a) => { const [file, v] = a.split('?'); return { file: `images/${file}`, v }; });
-    set.cards.push({ ...c, id: c.n, set: s.code, colors: c.colors ?? [], traits: c.traits ?? [], art, source: c.source && { name: c.source } });
-  }
-}
-const byNumber = (() => { const { compare } = new Intl.Collator('en', { numeric: true }); return (a, b) => compare(a.n, b.n); })();
-for (const s of SETS.values()) s.cards.sort(byNumber);
-// Promo and LM cards came out over many years, so they have no date and go last.
-const oldestFirst = [...SETS.values()].sort((a, b) => !a.date - !b.date || (a.date ?? '').localeCompare(b.date ?? '') || a.code.localeCompare(b.code, 'en', { numeric: true }));
-const dated = oldestFirst.filter((s) => s.date);
-const undated = oldestFirst.filter((s) => !s.date);
-const newestFirst = [...[...dated].reverse(), ...undated];
-const CARDS = newestFirst.flatMap((s) => s.cards);
-const byId = new Map(CARDS.map((c) => [c.id, c]));
+// SETS, CARDS and byId come from allcards.js.
 const ORDERS = { set: [CARDS, oldestFirst.flatMap((s) => s.cards)] };
 ORDERS.number = [[...CARDS].sort(byNumber)];
 ORDERS.number.push([...ORDERS.number[0]].reverse());
 ORDERS.name = [[...CARDS].sort((a, b) => a.name.localeCompare(b.name))];
 ORDERS.name.push([...ORDERS.name[0]].reverse());
 
-const setName = (s) => (s.date ? `${s.code} ${s.name}` : s.name);
 const isDigimon = (c) => ['Digimon', 'Digi-Egg', 'Dual', 'Ace'].includes(c.type);
 Object.assign(FACETS, {
   form: { label: 'Form', of: (c) => c.form ?? (isDigimon(c) ? oneOrNone(FORM_OF_LEVEL[c.level]) : []), order: ['In-Training', 'Rookie', 'Champion', 'Ultimate', 'Mega', 'Armor Form', 'Hybrid', 'Stnd.', 'Sup.', 'Ult.', 'God', 'D-Reaper', 'Eater', 'Appmon', 'Unknown'] },
