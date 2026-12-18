@@ -1,5 +1,5 @@
 window.DCG_DATA = {
- "changed": "2026-12-17T01:41:48.211Z",
+ "changed": "2026-12-18T01:00:18.670Z",
  "sets": [
   {
    "code": "PROMO",
@@ -12811,7 +12811,25 @@ window.DCG_DATA = {
      ]
     },
     {
-     "n": "EX14-013"
+     "n": "EX14-013",
+     "name": "Gaomon",
+     "jp": null,
+     "type": "Digimon",
+     "colors": [
+      "Blue"
+     ],
+     "rarity": "R",
+     "level": "3",
+     "cost": null,
+     "dp": null,
+     "attribute": null,
+     "traits": [],
+     "artist": null,
+     "revealed": "2026-12-18T01:00:10.760Z",
+     "rev": 196350,
+     "pv": 3,
+     "text": [],
+     "art": []
     },
     {
      "n": "EX14-014",
@@ -12866,7 +12884,25 @@ window.DCG_DATA = {
      ]
     },
     {
-     "n": "EX14-015"
+     "n": "EX14-015",
+     "name": "Gaogamon",
+     "jp": null,
+     "type": "Digimon",
+     "colors": [
+      "Blue"
+     ],
+     "rarity": "C",
+     "level": "4",
+     "cost": null,
+     "dp": null,
+     "attribute": null,
+     "traits": [],
+     "artist": null,
+     "revealed": "2026-12-18T01:00:10.760Z",
+     "rev": 196352,
+     "pv": 3,
+     "text": [],
+     "art": []
     },
     {
      "n": "EX14-016",
@@ -12921,7 +12957,25 @@ window.DCG_DATA = {
      ]
     },
     {
-     "n": "EX14-017"
+     "n": "EX14-017",
+     "name": "MachGaogamon",
+     "jp": null,
+     "type": "Digimon",
+     "colors": [
+      "Blue"
+     ],
+     "rarity": "U",
+     "level": "5",
+     "cost": null,
+     "dp": null,
+     "attribute": null,
+     "traits": [],
+     "artist": null,
+     "revealed": "2026-12-18T01:00:10.760Z",
+     "rev": 196354,
+     "pv": 3,
+     "text": [],
+     "art": []
     },
     {
      "n": "EX14-018",
