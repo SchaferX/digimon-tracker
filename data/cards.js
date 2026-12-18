@@ -1,5 +1,5 @@
 window.DCG_DATA = {
- "changed": "2026-12-18T01:00:18.670Z",
+ "changed": "2026-12-18T13:29:45.626Z",
  "sets": [
   {
    "code": "PROMO",
@@ -12813,23 +12813,54 @@ window.DCG_DATA = {
     {
      "n": "EX14-013",
      "name": "Gaomon",
-     "jp": null,
+     "jp": "ガオモン",
      "type": "Digimon",
      "colors": [
       "Blue"
      ],
      "rarity": "R",
      "level": "3",
-     "cost": null,
-     "dp": null,
-     "attribute": null,
-     "traits": [],
-     "artist": null,
+     "cost": "3",
+     "dp": "2000",
+     "attribute": "Data",
+     "traits": [
+      "Beast",
+      "TWIN",
+      "TERMINAL"
+     ],
+     "artist": "NAOKI AKAMINE",
      "revealed": "2026-12-18T01:00:10.760Z",
-     "rev": 196350,
+     "rev": 197520,
      "pv": 3,
-     "text": [],
-     "art": []
+     "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Blue"
+      ]
+     ],
+     "text": [
+      [
+       "Digivolve",
+       "Lv.2 w/[TERMINAL] trait: Cost 0"
+      ],
+      [
+       "Effect",
+       "[On Play] Reveal the top 3 cards of your deck. Add 1 card with the [TWIN] trait and 1 card with the [TERMINAL] trait among them to the hand. Return the rest to the bottom of the deck."
+      ],
+      [
+       "Inherited effect",
+       "[When Attacking] (Once Per Turn) If your hand has 7 or fewer cards, <Draw 1>"
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-013",
+       "file": "images/EX14-013.webp",
+       "v": "20261218064801",
+       "source": "EX14-013-Sample.png@20261218064801"
+      }
+     ]
     },
     {
      "n": "EX14-014",
@@ -12886,23 +12917,54 @@ window.DCG_DATA = {
     {
      "n": "EX14-015",
      "name": "Gaogamon",
-     "jp": null,
+     "jp": "ガオガモン",
      "type": "Digimon",
      "colors": [
       "Blue"
      ],
      "rarity": "C",
      "level": "4",
-     "cost": null,
-     "dp": null,
-     "attribute": null,
-     "traits": [],
-     "artist": null,
+     "cost": "5",
+     "dp": "5000",
+     "attribute": "Data",
+     "traits": [
+      "Beast",
+      "TWIN",
+      "TERMINAL"
+     ],
+     "artist": "NAOKI AKAMINE",
      "revealed": "2026-12-18T01:00:10.760Z",
-     "rev": 196352,
+     "rev": 197522,
      "pv": 3,
-     "text": [],
-     "art": []
+     "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Blue"
+      ]
+     ],
+     "text": [
+      [
+       "Digivolve",
+       "Lv.3 w/[TERMINAL] trait: Cost 2"
+      ],
+      [
+       "Effect",
+       "<Jamming>\n[When Attacking] (Once Per Turn) You may play 1 card with the [TERMINAL] trait from your hand with the cost reduced by 2."
+      ],
+      [
+       "Inherited effect",
+       "<Jamming>"
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-015",
+       "file": "images/EX14-015.webp",
+       "v": "20261218064824",
+       "source": "EX14-015-Sample.png@20261218064824"
+      }
+     ]
     },
     {
      "n": "EX14-016",
@@ -12959,23 +13021,58 @@ window.DCG_DATA = {
     {
      "n": "EX14-017",
      "name": "MachGaogamon",
-     "jp": null,
+     "jp": "マッハガオガモン",
      "type": "Digimon",
      "colors": [
       "Blue"
      ],
      "rarity": "U",
      "level": "5",
-     "cost": null,
-     "dp": null,
-     "attribute": null,
-     "traits": [],
-     "artist": null,
+     "cost": "7",
+     "dp": "7000",
+     "attribute": "Data",
+     "traits": [
+      "Cyborg",
+      "TWIN",
+      "TERMINAL"
+     ],
+     "artist": "NAOKI AKAMINE",
      "revealed": "2026-12-18T01:00:10.760Z",
-     "rev": 196354,
+     "rev": 197523,
      "pv": 3,
-     "text": [],
-     "art": []
+     "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Blue"
+      ]
+     ],
+     "text": [
+      [
+       "Digivolve",
+       "Lv.4 w/[TERMINAL] trait: Cost 3"
+      ],
+      [
+       "Assembly",
+       "[Assembly -2] Lv.4 or lower card w/[Gaomon]/[Gaogamon] in name or w/[TERMINAL] trait"
+      ],
+      [
+       "Effect",
+       "[On Play] [When Digivolving] [When Attacking] Trash any 2 digivolution cards of 1 of your opponent's Digimon. Then, by trashing the bottom face-down card from under any of your Tamers, 1 of their Digimon with as many digivolution cards as this Digimon or fewer can't suspend until their turn ends.\n[All Turns] (Once Per Turn) When this Digimon would leave the battle area, by trashing the bottom face-down card from under any of your Tamers, it doesn't leave."
+      ],
+      [
+       "Inherited effect",
+       "[All Turns] This [TERMINAL] trait Digimon gains <Guard>"
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-017",
+       "file": "images/EX14-017.webp",
+       "v": "20261218064850",
+       "source": "EX14-017-Sample.png@20261218064850"
+      }
+     ]
     },
     {
      "n": "EX14-018",
@@ -13030,7 +13127,64 @@ window.DCG_DATA = {
      ]
     },
     {
-     "n": "EX14-019"
+     "n": "EX14-019",
+     "name": "ZeedGarurumon / Zeed Cannon",
+     "jp": "ズィードガルルモン",
+     "type": "Dual",
+     "colors": [
+      "Blue"
+     ],
+     "rarity": "UR",
+     "level": "6",
+     "cost": "7",
+     "dp": "12000",
+     "attribute": "Data",
+     "traits": [
+      "Cyborg",
+      "TWIN",
+      "TERMINAL"
+     ],
+     "artist": "NAOKI AKAMINE",
+     "revealed": "2026-12-18T06:49:15Z",
+     "rev": 197518,
+     "pv": 3,
+     "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.5 Blue"
+      ]
+     ],
+     "text": [
+      [
+       "Digivolve",
+       "Lv.5 w/[TERMINAL] trait: Cost 3"
+      ],
+      [
+       "Rule",
+       "[Rule] Name: Treated as including [Gaogamon]."
+      ],
+      [
+       "Effect",
+       "<Alliance>\n<Blocker>\n[When Digivolving] [When Attacking] (Once Per Turn) 1 of your Digimon may unsuspend. Then, by trashing the bottom face-down card from under any of your Tamers, 1 of your opponent's Digimon or Tamers can't suspend until their turn ends.\n[Security] [On Deletion] You may use this card without paying the cost."
+      ],
+      [
+       "Option color requirement",
+       "Blue"
+      ],
+      [
+       "Option side",
+       "<Use Req. ([TERMINAL] trait)>\n[Main] Trash all digivolution cards of 1 of your opponent's Digimon. Then, return 1 of their Digimon with the fewest digivolution cards to the bottom of the deck."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-019",
+       "file": "images/EX14-019.webp",
+       "v": "20261218064915",
+       "source": "EX14-019-Sample.png@20261218064915"
+      }
+     ]
     },
     {
      "n": "EX14-020"
@@ -13973,7 +14127,51 @@ window.DCG_DATA = {
      ]
     },
     {
-     "n": "EX14-067"
+     "n": "EX14-067",
+     "name": "Yu Inui",
+     "jp": "乾ユウ",
+     "type": "Tamer",
+     "colors": [
+      "Blue"
+     ],
+     "rarity": "R",
+     "level": null,
+     "cost": "3",
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "TWIN",
+      "TERMINAL",
+      "NEXT"
+     ],
+     "artist": "Takeshi Okano",
+     "revealed": "2026-12-18T12:37:17Z",
+     "rev": 197530,
+     "pv": 3,
+     "text": [
+      [
+       "Effect",
+       "[Start of Your Main Phase] [On Play] By placing 1 [TERMINAL] trait card from your hand face down under this Tamer, <Draw 1>\n[Your Turn] When effects trash cards from under this Tamer, by suspending it, 1 of your [TERMINAL] trait Digimon may digivolve into a [TERMINAL] trait Digimon card in the hand with the cost reduced by 2."
+      ],
+      [
+       "Security effect",
+       "[Security] Play this card without paying the cost."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-067",
+       "file": "images/EX14-067.webp",
+       "v": "20261218123725",
+       "source": "EX14-067-Sample.png@20261218123725"
+      },
+      {
+       "key": "EX14-067_P1",
+       "file": "images/EX14-067_P1.webp",
+       "v": "20261218123717",
+       "source": "EX14-067_P1-Sample.png@20261218123717"
+      }
+     ]
     },
     {
      "n": "EX14-068"
@@ -14106,13 +14304,13 @@ window.DCG_DATA = {
      ],
      "artist": "IWAO",
      "revealed": "2026-12-15T14:57:19Z",
-     "rev": 197431,
+     "rev": 197524,
      "pv": 3,
      "evo": "5",
      "evoFrom": [
       [
        "5",
-       "Lv.5 Purple"
+       "Lv.6 Purple"
       ]
      ],
      "text": [
