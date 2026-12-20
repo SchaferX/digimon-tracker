@@ -1,5 +1,5 @@
 window.DCG_DATA = {
- "changed": "2026-12-20T00:01:49.946Z",
+ "changed": "2026-12-20T15:14:48.702Z",
  "sets": [
   {
    "code": "PROMO",
@@ -12477,7 +12477,40 @@ window.DCG_DATA = {
     },
     {
      "n": "EX14-004",
-     "egg": true
+     "egg": true,
+     "name": "Tokomon",
+     "jp": "トコモン",
+     "type": "Digi-Egg",
+     "colors": [
+      "Purple"
+     ],
+     "rarity": "C",
+     "level": "2",
+     "cost": null,
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "Lesser",
+      "Lust"
+     ],
+     "artist": "banira",
+     "revealed": "2026-12-20T12:31:24Z",
+     "rev": 197758,
+     "pv": 3,
+     "text": [
+      [
+       "Inherited effect",
+       "[All Turns] (Once Per Turn) When any of your other Digimon are deleted, <Draw 1> and trash 1 card in your hand."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-004",
+       "file": "images/EX14-004.webp",
+       "v": "20261220123124",
+       "source": "EX14-004-Sample.png@20261220123124"
+      }
+     ]
     },
     {
      "n": "EX14-005",
@@ -13288,7 +13321,51 @@ window.DCG_DATA = {
      "n": "EX14-038"
     },
     {
-     "n": "EX14-039"
+     "n": "EX14-039",
+     "name": "Tsukaimon",
+     "jp": "ツカイモン",
+     "type": "Digimon",
+     "colors": [
+      "Purple"
+     ],
+     "rarity": "U",
+     "level": "3",
+     "cost": "3",
+     "dp": "2000",
+     "attribute": "Virus",
+     "traits": [
+      "Mammal",
+      "Lust"
+     ],
+     "artist": "Takase",
+     "revealed": "2026-12-20T12:31:21Z",
+     "rev": 197759,
+     "pv": 3,
+     "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Purple"
+      ]
+     ],
+     "text": [
+      [
+       "Effect",
+       "[On Play] Reveal the top 3 cards of your deck. Add 1 card with [Lilithmon] in its text and 1 card with the [Wizard], [Dark Animal], [Fallen Angel] or [Lust] trait among them to the hand. Return the rest to the bottom of the deck. Then, trash 1 card in your hand."
+      ],
+      [
+       "Inherited effect",
+       "[All Turns] (Once Per Turn) When this Digimon with [Lilithmon] in its name or the [Fallen Angel] or [Lust] trait would leave the battle area other than by your effects, by deleting 1 of your other Digimon, it doesn't leave."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-039",
+       "file": "images/EX14-039.webp",
+       "v": "20261220123121",
+       "source": "EX14-039-Sample.png@20261220123121"
+      }
+     ]
     },
     {
      "n": "EX14-040",
@@ -13483,7 +13560,56 @@ window.DCG_DATA = {
      ]
     },
     {
-     "n": "EX14-044"
+     "n": "EX14-044",
+     "name": "Witchmon",
+     "jp": "ウィッチモン",
+     "type": "Digimon",
+     "colors": [
+      "Purple",
+      "Green"
+     ],
+     "rarity": "C",
+     "level": "4",
+     "cost": "5",
+     "dp": "5000",
+     "attribute": "Data",
+     "traits": [
+      "Wizard",
+      "Lust"
+     ],
+     "artist": "Takase",
+     "revealed": "2026-12-20T07:21:32Z",
+     "rev": 197760,
+     "pv": 3,
+     "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.3 Purple or Green"
+      ]
+     ],
+     "text": [
+      [
+       "Digivolve",
+       "Lv.3 w/[Mammal]/[Lust] trait: Cost 2"
+      ],
+      [
+       "Effect",
+       "<Retaliation>\n[On Play] [On Deletion] Suspend 1 of your opponent's Digimon. Then, by trashing 1 card in your hand, 1 of their Digimon can't unsuspend in their next unsuspend phase."
+      ],
+      [
+       "Inherited effect",
+       "[All Turns] (Once Per Turn) When this Digimon with [Lilithmon] in its name or the [Fallen Angel] or [Lust] trait would leave the battle area other than by your effects, by deleting 1 of your other Digimon, it doesn't leave."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-044",
+       "file": "images/EX14-044.webp",
+       "v": "20261220072132",
+       "source": "EX14-044-Sample.png@20261220072132"
+      }
+     ]
     },
     {
      "n": "EX14-045"
@@ -13749,7 +13875,51 @@ window.DCG_DATA = {
      ]
     },
     {
-     "n": "EX14-052"
+     "n": "EX14-052",
+     "name": "LadyDevimon",
+     "jp": "レディーデビモン",
+     "type": "Digimon",
+     "colors": [
+      "Purple"
+     ],
+     "rarity": "U",
+     "level": "5",
+     "cost": "7",
+     "dp": "7000",
+     "attribute": "Virus",
+     "traits": [
+      "Fallen Angel",
+      "Lust"
+     ],
+     "artist": "Takase",
+     "revealed": "2026-12-20T07:21:45Z",
+     "rev": 197761,
+     "pv": 3,
+     "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Purple"
+      ]
+     ],
+     "text": [
+      [
+       "Effect",
+       "[When Digivolving] [When Attacking] (Once Per Turn) By trashing 1 card in your hand, you may play 1 play cost 4 or lower [Mammal] or [Lust] trait card from your trash without paying the cost.\n[All Turns] (Once Per Turn) When any of your Digimon or Tamers are played, you may delete 1 of your opponent's level 4 or lower Digimon."
+      ],
+      [
+       "Inherited effect",
+       "[Opponent's Turn] (Once Per Turn) When other Digimon are deleted, you may play 1 level 4 or lower Digimon card with [Lilithmon] in its text or the [Lust] trait from your trash without paying the cost."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-052",
+       "file": "images/EX14-052.webp",
+       "v": "20261220072145",
+       "source": "EX14-052-Sample.png@20261220072145"
+      }
+     ]
     },
     {
      "n": "EX14-053",
@@ -13970,7 +14140,57 @@ window.DCG_DATA = {
      ]
     },
     {
-     "n": "EX14-059"
+     "n": "EX14-059",
+     "name": "Lilithmon",
+     "jp": "リリスモン",
+     "type": "Digimon",
+     "colors": [
+      "Purple",
+      "Green"
+     ],
+     "rarity": "SR",
+     "level": "6",
+     "cost": "12",
+     "dp": "12000",
+     "attribute": "Virus",
+     "traits": [
+      "Demon Lord",
+      "Lust",
+      "Seven Great Demon Lords"
+     ],
+     "artist": "Takase",
+     "revealed": "2026-12-20T07:21:02Z",
+     "rev": 197733,
+     "pv": 3,
+     "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Purple or Green"
+      ]
+     ],
+     "text": [
+      [
+       "Digivolve",
+       "Lv.5 w/[Beastkin]/[Fallen Angel] trait: Cost 3"
+      ],
+      [
+       "Assembly",
+       "[Assembly -5] 3 [Lust] trait cards w/different levels"
+      ],
+      [
+       "Effect",
+       "[On Play] [When Digivolving] [When Attacking] [Counter] (Once Per Turn) You may play 1 play cost 5 or lower [Mammal], [Wizard], [Dark Animal] or [Lust] trait card from your hand or trash without paying the cost.\n[All Turns] (Once Per Turn) When effects play any Digimon or Tamers, you may have 2 Digimon battle.\n[All Turns] (Once Per Turn) When other Digimon are deleted, trash your opponent's top security card."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-059",
+       "file": "images/EX14-059.webp",
+       "v": "20261220072102",
+       "source": "EX14-059-Sample.png@20261220072102"
+      }
+     ]
     },
     {
      "n": "EX14-060",
