@@ -1,5 +1,5 @@
 window.DCG_DATA = {
- "changed": "2026-12-19T14:58:43.709Z",
+ "changed": "2026-12-20T00:01:49.946Z",
  "sets": [
   {
    "code": "PROMO",
@@ -361,7 +361,7 @@ window.DCG_DATA = {
       "dates": "January 1 – March 31, 2027"
      },
      "revealed": "2026-11-30T09:37:17Z",
-     "rev": 197213,
+     "rev": 197658,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -396,14 +396,14 @@ window.DCG_DATA = {
       {
        "key": "P-251",
        "file": "images/P-251.webp",
-       "v": "20261207075738",
-       "source": "P-251-Sample.png@20261207075738"
+       "v": "20261219195252",
+       "source": "P-251.png@20261219195252"
       },
       {
        "key": "P-251_P1",
        "file": "images/P-251_P1.webp",
-       "v": "20261207075736",
-       "source": "P-251_P1-Sample.png@20261207075736"
+       "v": "20261219195252",
+       "source": "P-251_P1.png@20261219195252"
       }
      ]
     },
@@ -430,7 +430,7 @@ window.DCG_DATA = {
       "dates": "January 1 – March 31, 2027"
      },
      "revealed": "2026-11-30T09:37:20Z",
-     "rev": 197243,
+     "rev": 197659,
      "pv": 3,
      "evo": "0",
      "evoFrom": [
@@ -457,14 +457,14 @@ window.DCG_DATA = {
       {
        "key": "P-252",
        "file": "images/P-252.webp",
-       "v": "20261208061117",
-       "source": "P-252-Sample.png@20261208061117"
+       "v": "20261219195252",
+       "source": "P-252.png@20261219195252"
       },
       {
        "key": "P-252_P1",
        "file": "images/P-252_P1.webp",
-       "v": "20261208061052",
-       "source": "P-252_P1-Sample.png@20261208061052"
+       "v": "20261219195252",
+       "source": "P-252_P1.png@20261219195252"
       }
      ]
     },
@@ -492,7 +492,7 @@ window.DCG_DATA = {
       "dates": "January 1 – March 31, 2027"
      },
      "revealed": "2026-11-30T09:37:19Z",
-     "rev": 197232,
+     "rev": 197660,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -523,14 +523,14 @@ window.DCG_DATA = {
       {
        "key": "P-253",
        "file": "images/P-253.webp",
-       "v": "20261209060327",
-       "source": "P-253-Sample.png@20261209060327"
+       "v": "20261219195252",
+       "source": "P-253.png@20261219195252"
       },
       {
        "key": "P-253_P1",
        "file": "images/P-253_P1.webp",
-       "v": "20261209060329",
-       "source": "P-253_P1-Sample.png@20261209060329"
+       "v": "20261219195333",
+       "source": "P-253_P1.png@20261219195333"
       }
      ]
     },
@@ -555,7 +555,7 @@ window.DCG_DATA = {
       "dates": "January 1 – March 31, 2027"
      },
      "revealed": "2026-11-30T09:37:19Z",
-     "rev": 197238,
+     "rev": 197661,
      "pv": 3,
      "text": [
       [
@@ -571,14 +571,14 @@ window.DCG_DATA = {
       {
        "key": "P-254",
        "file": "images/P-254.webp",
-       "v": "20261210064728",
-       "source": "P-254-Sample.png@20261210064728"
+       "v": "20261219195353",
+       "source": "P-254.png@20261219195353"
       },
       {
        "key": "P-254_P1",
        "file": "images/P-254_P1.webp",
-       "v": "20261210064725",
-       "source": "P-254_P1-Sample.png@20261210064725"
+       "v": "20261219195355",
+       "source": "P-254_P1.png@20261219195355"
       }
      ]
     },
@@ -604,7 +604,7 @@ window.DCG_DATA = {
       "dates": "January 1 – March 31, 2027"
      },
      "revealed": "2026-11-30T09:37:19Z",
-     "rev": 197252,
+     "rev": 197663,
      "pv": 3,
      "text": [
       [
@@ -620,14 +620,14 @@ window.DCG_DATA = {
       {
        "key": "P-255",
        "file": "images/P-255.webp",
-       "v": "20261211072841",
-       "source": "P-255-Sample.png@20261211072841"
+       "v": "20261219195355",
+       "source": "P-255.png@20261219195355"
       },
       {
        "key": "P-255_P1",
        "file": "images/P-255_P1.webp",
-       "v": "20261211072838",
-       "source": "P-255_P1-Sample.png@20261211072838"
+       "v": "20261219195335",
+       "source": "P-255_P1.png@20261219195335"
       }
      ]
     },
@@ -658,7 +658,7 @@ window.DCG_DATA = {
       "dates": "January 1 – March 31, 2027"
      },
      "revealed": "2026-11-30T09:37:21Z",
-     "rev": 197268,
+     "rev": 197666,
      "pv": 3,
      "text": [
       [
@@ -674,14 +674,14 @@ window.DCG_DATA = {
       {
        "key": "P-256",
        "file": "images/P-256.webp",
-       "v": "20261212073738",
-       "source": "P-256-Sample.png@20261212073738"
+       "v": "20261219195335",
+       "source": "P-256.png@20261219195335"
       },
       {
        "key": "P-256_P1",
        "file": "images/P-256_P1.webp",
-       "v": "20261212073737",
-       "source": "P-256_P1-Sample.png@20261212073737"
+       "v": "20261219195234",
+       "source": "P-256_P1.png@20261219195234"
       }
      ]
     }
@@ -1500,7 +1500,7 @@ window.DCG_DATA = {
      ],
      "artist": "toriyufu",
      "revealed": "2026-09-12T06:02:12Z",
-     "rev": 197557,
+     "rev": 197582,
      "pv": 3,
      "evo": "5",
      "evoFrom": [
@@ -4947,16 +4947,16 @@ window.DCG_DATA = {
      "traits": [],
      "artist": "itohiro",
      "revealed": "2026-05-12T06:51:51Z",
-     "rev": 186020,
+     "rev": 197579,
      "pv": 3,
      "text": [
       [
        "Effect",
-       "While you have don't have [Endurance Training] in the battle area, you can ignore this card's color requirements.\n[Main] Reveal the top 2 cards of your deck. Add 1 Red or Purple card among them to the hand. Return the rest to the bottom of deck. Then, place this card in the battle area.\n[Main] <Delay>\n・1 of your Digimon may digivolve into a Red or Purple Digimon card in your hand for its digivolution cost. When it would digivolve by this effect, reduce the cost by 2."
+       "While you have don't have [Endurance Training] in the battle area, you can ignore this card's color requirements.\n[Main] Reveal the top 2 cards of your deck. Add 1 red or purple card among them to the hand. Return the rest to the bottom of deck. Then, place this card in the battle area.\n[Main] <Delay>\n・1 of your Digimon may digivolve into a red or purple Digimon card in your hand for its digivolution cost. When it would digivolve by this effect, reduce the cost by 2."
       ],
       [
        "Security effect",
-       "[Security] Reveal the top 2 cards of your deck. Add 1 Red or Purple card among them to the hand. Return the rest to the bottom of deck. Then, place this card in the battle area."
+       "[Security] Reveal the top 2 cards of your deck. Add 1 red or purple card among them to the hand. Return the rest to the bottom of deck. Then, place this card in the battle area."
       ]
      ],
      "art": [
@@ -4985,16 +4985,16 @@ window.DCG_DATA = {
      "traits": [],
      "artist": "itohiro",
      "revealed": "2026-05-12T06:51:52Z",
-     "rev": 186019,
+     "rev": 197580,
      "pv": 3,
      "text": [
       [
        "Effect",
-       "While you have don't have [Bobbing Training] in the battle area, you can ignore this card's color requirements.\n[Main] Reveal the top 2 cards of your deck. Add 1 Yellow or Blue card among them to the hand. Return the rest to the bottom of deck. Then, place this card in the battle area.\n[Main] <Delay>\n・1 of your Digimon may digivolve into a Yellow or Blue Digimon card in your hand for its digivolution cost. When it would digivolve by this effect, reduce the cost by 2."
+       "While you have don't have [Bobbing Training] in the battle area, you can ignore this card's color requirements.\n[Main] Reveal the top 2 cards of your deck. Add 1 yellow or blue card among them to the hand. Return the rest to the bottom of deck. Then, place this card in the battle area.\n[Main] <Delay>\n・1 of your Digimon may digivolve into a yellow or blue Digimon card in your hand for its digivolution cost. When it would digivolve by this effect, reduce the cost by 2."
       ],
       [
        "Security effect",
-       "[Security] Reveal the top 2 cards of your deck. Add 1 Yellow or Blue card among them to the hand. Return the rest to the bottom of deck. Then, place this card in the battle area."
+       "[Security] Reveal the top 2 cards of your deck. Add 1 yellow or blue card among them to the hand. Return the rest to the bottom of deck. Then, place this card in the battle area."
       ]
      ],
      "art": [
@@ -5023,16 +5023,16 @@ window.DCG_DATA = {
      "traits": [],
      "artist": "itohiro",
      "revealed": "2026-05-12T06:51:53Z",
-     "rev": 186018,
+     "rev": 197718,
      "pv": 3,
      "text": [
       [
        "Effect",
-       "While you have don't have [Weight Training] in the battle area, you can ignore this card's color requirements.\n[Main] Reveal the top 2 cards of your deck. Add 1 Black or Green card among them to the hand. Return the rest to the bottom of deck. Then, place this card in the battle area.\n[Main] <Delay>\n・1 of your Digimon may digivolve into a Black or Green Digimon card in your hand for its digivolution cost. When it would digivolve by this effect, reduce the cost by 2."
+       "While you have don't have [Weight Training] in the battle area, you can ignore this card's color requirements.\n[Main] Reveal the top 2 cards of your deck. Add 1 black or green card among them to the hand. Return the rest to the bottom of deck. Then, place this card in the battle area.\n[Main] <Delay>\n・1 of your Digimon may digivolve into a black or green Digimon card in your hand for its digivolution cost. When it would digivolve by this effect, reduce the cost by 2."
       ],
       [
        "Security effect",
-       "[Security] Reveal the top 2 cards of your deck. Add 1 Black or Green card among them to the hand. Return the rest to the bottom of deck. Then, place this card in the battle area."
+       "[Security] Reveal the top 2 cards of your deck. Add 1 black or green card among them to the hand. Return the rest to the bottom of deck. Then, place this card in the battle area."
       ]
      ],
      "art": [
@@ -14375,7 +14375,7 @@ window.DCG_DATA = {
      ],
      "artist": "tyuga",
      "revealed": "2026-12-19T06:12:04Z",
-     "rev": 197574,
+     "rev": 197575,
      "pv": 3,
      "evo": "5",
      "evoFrom": [
