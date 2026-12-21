@@ -1,5 +1,5 @@
 window.DCG_DATA = {
- "changed": "2026-12-20T15:14:48.702Z",
+ "changed": "2026-12-21T16:22:05.654Z",
  "sets": [
   {
    "code": "PROMO",
@@ -12469,7 +12469,39 @@ window.DCG_DATA = {
     },
     {
      "n": "EX14-002",
-     "egg": true
+     "egg": true,
+     "name": "Tsunomon",
+     "jp": "ツノモン",
+     "type": "Digi-Egg",
+     "colors": [
+      "Green"
+     ],
+     "rarity": "C",
+     "level": "2",
+     "cost": null,
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "Lesser"
+     ],
+     "artist": "Kazumasa Yasukuni",
+     "revealed": "2026-12-21T06:08:24Z",
+     "rev": 197788,
+     "pv": 3,
+     "text": [
+      [
+       "Inherited effect",
+       "[Opponent's Turn] (Once Per Turn) When one of your opponent's Digimon attacks, you may change the attack target to 1 of your suspended [Beast], [Beastkin] or [Royal Knight] trait Digimon."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-002",
+       "file": "images/EX14-002.webp",
+       "v": "20261221060824",
+       "source": "EX14-002-Sample.png@20261221060824"
+      }
+     ]
     },
     {
      "n": "EX14-003",
@@ -13238,13 +13270,111 @@ window.DCG_DATA = {
      "n": "EX14-025"
     },
     {
-     "n": "EX14-026"
+     "n": "EX14-026",
+     "name": "Gabumon",
+     "jp": "ガブモン",
+     "type": "Digimon",
+     "colors": [
+      "Green"
+     ],
+     "rarity": "C",
+     "level": "3",
+     "cost": "3",
+     "dp": "2000",
+     "attribute": "Data",
+     "traits": [
+      "Reptile"
+     ],
+     "artist": "Sanosuke Sakuma",
+     "revealed": "2026-12-21T06:08:36Z",
+     "rev": 197784,
+     "pv": 3,
+     "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Green"
+      ]
+     ],
+     "text": [
+      [
+       "Digivolve",
+       "[Tsunomon]: Cost 0"
+      ],
+      [
+       "Rule",
+       "[Rule] Trait: Has [Beast] Type."
+      ],
+      [
+       "Effect",
+       "[Your Turn] When this Digimon would digivolve into a Digimon card with the [Beast] trait, reduce the cost by 1."
+      ],
+      [
+       "Inherited effect",
+       "[All Turns] All of your suspended Digimon get +1000 DP."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-026",
+       "file": "images/EX14-026.webp",
+       "v": "20261221060836",
+       "source": "EX14-026-Sample.png@20261221060836"
+      }
+     ]
     },
     {
      "n": "EX14-027"
     },
     {
-     "n": "EX14-028"
+     "n": "EX14-028",
+     "name": "Garurumon",
+     "jp": "ガルルモン",
+     "type": "Digimon",
+     "colors": [
+      "Green"
+     ],
+     "rarity": "C",
+     "level": "4",
+     "cost": "4",
+     "dp": "4000",
+     "attribute": "Vaccine",
+     "traits": [
+      "Beast"
+     ],
+     "artist": "Sanosuke Sakuma",
+     "revealed": "2026-12-21T06:08:52Z",
+     "rev": 197785,
+     "pv": 3,
+     "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Green"
+      ]
+     ],
+     "text": [
+      [
+       "Digivolve",
+       "Lv.3 w/[Gabumon] in name: Cost 2"
+      ],
+      [
+       "Effect",
+       "<Jamming>\n[All Turns] All of your other suspended Digimon get +2000 DP."
+      ],
+      [
+       "Inherited effect",
+       "[All Turns] All of your suspended Digimon get +1000 DP."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-028",
+       "file": "images/EX14-028.webp",
+       "v": "20261221060852",
+       "source": "EX14-028-Sample.png@20261221060852"
+      }
+     ]
     },
     {
      "n": "EX14-029"
@@ -13256,10 +13386,115 @@ window.DCG_DATA = {
      "n": "EX14-031"
     },
     {
-     "n": "EX14-032"
+     "n": "EX14-032",
+     "name": "WereGarurumon",
+     "jp": "ワーガルルモン",
+     "type": "Digimon",
+     "colors": [
+      "Green"
+     ],
+     "rarity": "U",
+     "level": "5",
+     "cost": "7",
+     "dp": "7000",
+     "attribute": "Vaccine",
+     "traits": [
+      "Beastkin"
+     ],
+     "artist": "Sanosuke Sakuma",
+     "revealed": "2026-12-21T06:09:08Z",
+     "rev": 197786,
+     "pv": 3,
+     "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Green"
+      ]
+     ],
+     "text": [
+      [
+       "Digivolve",
+       "Lv.4 w/[Garurumon] in name: Cost 3"
+      ],
+      [
+       "Effect",
+       "<Vortex>\n[On Play] [When Digivolving] You may suspend 1 Digimon. Then, 1 of your Digimon gets +3000 DP until your opponent's turn ends."
+      ],
+      [
+       "Inherited effect",
+       "<Alliance>"
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-032",
+       "file": "images/EX14-032.webp",
+       "v": "20261221060908",
+       "source": "EX14-032-Sample.png@20261221060908"
+      }
+     ]
     },
     {
-     "n": "EX14-033"
+     "n": "EX14-033",
+     "name": "Leopardmon: Leopard Mode / Vulcan Crusher",
+     "jp": "ドゥフトモン：レオパルドモード",
+     "type": "Dual",
+     "colors": [
+      "Green"
+     ],
+     "rarity": "SR",
+     "level": "6",
+     "cost": "5",
+     "dp": "13000",
+     "attribute": "Data",
+     "traits": [
+      "Holy Warrior",
+      "Royal Knight"
+     ],
+     "artist": "Kazumasa Yasukuni",
+     "revealed": "2026-12-21T06:09:26Z",
+     "rev": 197793,
+     "pv": 3,
+     "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Green"
+      ]
+     ],
+     "text": [
+      [
+       "Digivolve",
+       "[Leopardmon]/[Leopardmon (X Antibody)]: Cost 2"
+      ],
+      [
+       "Effect",
+       "<Rush>\n<Piercing>\n<Vortex>\n[When Digivolving] [When Attacking] (Once Per Turn) By returning 1 Digimon card with [Leopardmon] in its name from this Digimon's digivolution cards to the hand, 1 of your Digimon may unsuspend.\n[End of Attack] This Digimon may digivolve into a Digimon card with [Leopardmon] in its name in the hand."
+      ],
+      [
+       "Option color requirement",
+       "Green"
+      ],
+      [
+       "Option side",
+       "[Main] Suspend all of your opponent's Digimon and Tamers. Then, for every 2 suspended Digimon and Tamers, you may return 1 of their Digimon to the top of the deck."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-033",
+       "file": "images/EX14-033.webp",
+       "v": "20261221060926",
+       "source": "EX14-033-Sample.png@20261221060926"
+      },
+      {
+       "key": "EX14-033_P1",
+       "file": "images/EX14-033_P1.webp",
+       "v": "20261221140628",
+       "source": "EX14-033_P1-Sample.png@20261221140628"
+      }
+     ]
     },
     {
      "n": "EX14-034"
