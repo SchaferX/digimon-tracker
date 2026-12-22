@@ -1,5 +1,5 @@
 window.DCG_DATA = {
- "changed": "2026-12-21T16:22:05.654Z",
+ "changed": "2026-12-22T02:52:42.200Z",
  "sets": [
   {
    "code": "PROMO",
@@ -12505,7 +12505,28 @@ window.DCG_DATA = {
     },
     {
      "n": "EX14-003",
-     "egg": true
+     "egg": true,
+     "name": "Kapurimon",
+     "jp": null,
+     "type": "Digi-Egg",
+     "colors": [
+      "Purple"
+     ],
+     "rarity": "C",
+     "level": "2",
+     "cost": null,
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "Lesser",
+      "Sloth"
+     ],
+     "artist": null,
+     "revealed": "2026-12-22T02:52:34.062Z",
+     "rev": 197794,
+     "pv": 3,
+     "text": [],
+     "art": []
     },
     {
      "n": "EX14-004",
