@@ -1,5 +1,5 @@
 window.DCG_DATA = {
- "changed": "2026-12-22T02:52:42.200Z",
+ "changed": "2026-12-22T16:44:23.702Z",
  "sets": [
   {
    "code": "PROMO",
@@ -12507,7 +12507,7 @@ window.DCG_DATA = {
      "n": "EX14-003",
      "egg": true,
      "name": "Kapurimon",
-     "jp": null,
+     "jp": "カプリモン",
      "type": "Digi-Egg",
      "colors": [
       "Purple"
@@ -12521,12 +12521,24 @@ window.DCG_DATA = {
       "Lesser",
       "Sloth"
      ],
-     "artist": null,
+     "artist": "banira",
      "revealed": "2026-12-22T02:52:34.062Z",
-     "rev": 197794,
+     "rev": 197803,
      "pv": 3,
-     "text": [],
-     "art": []
+     "text": [
+      [
+       "Inherited effect",
+       "[End of Opponent's Turn] (Once Per Turn) <Draw 1> and trash 1 card in your hand."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-003",
+       "file": "images/EX14-003.webp",
+       "v": "20261222060652",
+       "source": "EX14-003-Sample.png@20261222060652"
+      }
+     ]
     },
     {
      "n": "EX14-004",
@@ -13345,7 +13357,56 @@ window.DCG_DATA = {
      ]
     },
     {
-     "n": "EX14-027"
+     "n": "EX14-027",
+     "name": "Phascomon",
+     "jp": "ファスコモン",
+     "type": "Digimon",
+     "colors": [
+      "Green",
+      "Purple"
+     ],
+     "rarity": "U",
+     "level": "3",
+     "cost": "3",
+     "dp": "1000",
+     "attribute": "Virus",
+     "traits": [
+      "Dark Animal",
+      "Sloth"
+     ],
+     "artist": "kaz",
+     "revealed": "2026-12-22T06:07:08Z",
+     "rev": 197804,
+     "pv": 3,
+     "evo": "1",
+     "evoFrom": [
+      [
+       "1",
+       "Lv.2 Green or Purple"
+      ]
+     ],
+     "text": [
+      [
+       "Digivolve",
+       "[Kapurimon]: Cost 0"
+      ],
+      [
+       "Effect",
+       "[When Moving] [On Play] Reveal the top 3 cards of your deck. Add 1 card with [Belphemon] in its text or the [Wizard], [Dark Animal], [Puppet] or [Sloth] trait among them to the hand. Return the rest to the bottom of the deck. Then, trash 1 card in your hand."
+      ],
+      [
+       "Inherited effect",
+       "[Opponent's Turn] (Once Per Turn) When one of your opponent's Digimon attacks, by trashing 1 card in your hand, you may change the attack target to this Digimon with [Belphemon] in its text."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-027",
+       "file": "images/EX14-027.webp",
+       "v": "20261222060708",
+       "source": "EX14-027-Sample.png@20261222060708"
+      }
+     ]
     },
     {
      "n": "EX14-028",
@@ -13398,10 +13459,112 @@ window.DCG_DATA = {
      ]
     },
     {
-     "n": "EX14-029"
+     "n": "EX14-029",
+     "name": "Porcupamon",
+     "jp": "ポキュパモン",
+     "type": "Digimon",
+     "colors": [
+      "Green",
+      "Purple"
+     ],
+     "rarity": "C",
+     "level": "4",
+     "cost": "4",
+     "dp": "4000",
+     "attribute": "Virus",
+     "traits": [
+      "Puppet",
+      "Sloth"
+     ],
+     "artist": "kaz",
+     "revealed": "2026-12-22T06:03:16Z",
+     "rev": 197807,
+     "pv": 3,
+     "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.3 Green or Purple"
+      ]
+     ],
+     "text": [
+      [
+       "Digivolve",
+       "[Phascomon]: Cost 2"
+      ],
+      [
+       "Rule",
+       "[Rule] Trait: Has [Dark Animal] Type."
+      ],
+      [
+       "Effect",
+       "[Security] At the end of the battle, play this card without paying the cost.\n[On Play] [When Digivolving] By trashing 1 card in your hand, 1 of your Digimon gains <Blocker> and <Retaliation> until your opponent's turn ends."
+      ],
+      [
+       "Inherited effect",
+       "[Opponent's Turn] (Once Per Turn) When one of your opponent's Digimon attacks, by trashing 1 card in your hand, you may change the attack target to this Digimon with [Belphemon] in its text."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-029",
+       "file": "images/EX14-029.webp",
+       "v": "20261222060316",
+       "source": "EX14-029-Sample.png@20261222060316"
+      }
+     ]
     },
     {
-     "n": "EX14-030"
+     "n": "EX14-030",
+     "name": "Astamon",
+     "jp": "アスタモン",
+     "type": "Digimon",
+     "colors": [
+      "Green",
+      "Purple"
+     ],
+     "rarity": "R",
+     "level": "5",
+     "cost": "7",
+     "dp": "7000",
+     "attribute": "Virus",
+     "traits": [
+      "Wizard",
+      "Sloth"
+     ],
+     "artist": "kaz",
+     "revealed": "2026-12-22T06:03:20Z",
+     "rev": 197810,
+     "pv": 3,
+     "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.4 Green or Purple"
+      ]
+     ],
+     "text": [
+      [
+       "Digivolve",
+       "[Porcupamon]: Cost 3"
+      ],
+      [
+       "Effect",
+       "<Fortitude>\n[On Play] [When Digivolving] Suspend 1 of your opponent's Digimon or Tamers. Then, by trashing 1 card in your hand, 1 of their Digimon or Tamers can't unsuspend until their turn ends.\n[Opponent's Turn] When your hand is trashed from, this Digimon may digivolve into a Digimon card with [Belphemon] in its name in the trash without paying the cost."
+      ],
+      [
+       "Inherited effect",
+       "[Opponent's Turn] (Once Per Turn) When your hand is trashed from, you may play 1 level 4 or lower purple Digimon card from your trash without paying the cost."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-030",
+       "file": "images/EX14-030.webp",
+       "v": "20261222060320",
+       "source": "EX14-030-Sample.png@20261222060320"
+      }
+     ]
     },
     {
      "n": "EX14-031"
@@ -14094,7 +14257,7 @@ window.DCG_DATA = {
      ],
      "artist": "Takeuchi Moto",
      "revealed": "2026-12-12T11:15:59Z",
-     "rev": 197453,
+     "rev": 197812,
      "pv": 3,
      "evo": "7",
      "evoFrom": [
@@ -14337,10 +14500,109 @@ window.DCG_DATA = {
      ]
     },
     {
-     "n": "EX14-056"
+     "n": "EX14-056",
+     "name": "Belphemon: Sleep Mode",
+     "jp": "ベルフェモン：スリープモード",
+     "type": "Digimon",
+     "colors": [
+      "Purple",
+      "Green"
+     ],
+     "rarity": "R",
+     "level": "6",
+     "cost": "11",
+     "dp": "11000",
+     "attribute": "Virus",
+     "traits": [
+      "Demon Lord",
+      "Sloth",
+      "Seven Great Demon Lords"
+     ],
+     "artist": "kaz",
+     "revealed": "2026-12-22T06:03:22Z",
+     "rev": 197811,
+     "pv": 3,
+     "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.5 Purple or Green"
+      ]
+     ],
+     "text": [
+      [
+       "Digivolve",
+       "[Belphemon: Rage Mode]: Cost 1"
+      ],
+      [
+       "Assembly",
+       "[Assembly -5] 3 [Sloth] trait cards w/different levels"
+      ],
+      [
+       "Effect",
+       "[On Play] [When Digivolving] By placing 1 [Belphemon: Rage Mode] from your trash as this Digimon's top digivolution card, until your opponent's turn ends, this Digimon can't attack and their effects don't affect it.\n[All Turns] (Once Per Turn) When this Digimon would be deleted, by trashing 2 cards in your hand, it isn't deleted.\n[Opponent's Turn] (Once Per Turn) When your hand is trashed from, you may suspend all of your opponent's Digimon."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-056",
+       "file": "images/EX14-056.webp",
+       "v": "20261222060322",
+       "source": "EX14-056-Sample.png@20261222060322"
+      }
+     ]
     },
     {
-     "n": "EX14-057"
+     "n": "EX14-057",
+     "name": "Belphemon: Rage Mode",
+     "jp": "ベルフェモン：レイジモード",
+     "type": "Digimon",
+     "colors": [
+      "Purple",
+      "Green"
+     ],
+     "rarity": "SR",
+     "level": "6",
+     "cost": "14",
+     "dp": "14000",
+     "attribute": "Virus",
+     "traits": [
+      "Demon Lord",
+      "Sloth",
+      "Seven Great Demon Lords"
+     ],
+     "artist": "kaz",
+     "revealed": "2026-12-22T14:42:00Z",
+     "rev": 197831,
+     "pv": 3,
+     "evoFrom": [
+      [
+       "5",
+       "Lv.5 Green"
+      ]
+     ],
+     "text": [
+      [
+       "Digivolve",
+       "[Belphemon: Sleep Mode]: Cost 2"
+      ],
+      [
+       "Effect",
+       "<Piercing>\n<Fortitude>\n[Start of Your Main Phase] [On Play] [When Digivolving] If your hand has 6 or fewer cards, this Digimon gains <Security A. +1> and +3000 DP until your turn ends. Then, return 1 of your opponent's suspended Digimon to the bottom of the deck.\n[On Play] [When Digivolving] [When Attacking] This Digimon may battle 1 of your opponent's Digimon."
+      ],
+      [
+       "Inherited effect",
+       "[Opponent's Turn] When your hand is trashed from, by trashing 1 [Belphemon: Rage Mode] from this Digimon's digivolution cards, this Digimon may digivolve into [Belphemon: Rage Mode] in the trash without paying the cost."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-057",
+       "file": "images/EX14-057.webp",
+       "v": "20261222144200",
+       "source": "EX14-057-Sample.png@20261222144200"
+      }
+     ]
     },
     {
      "n": "EX14-058",
