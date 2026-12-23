@@ -1,5 +1,5 @@
 window.DCG_DATA = {
- "changed": "2026-12-22T16:44:23.702Z",
+ "changed": "2026-12-23T16:36:08.789Z",
  "sets": [
   {
    "code": "PROMO",
@@ -13285,7 +13285,48 @@ window.DCG_DATA = {
      ]
     },
     {
-     "n": "EX14-020"
+     "n": "EX14-020",
+     "name": "Lucemon",
+     "jp": "ルーチェモン",
+     "type": "Digimon",
+     "colors": [
+      "Yellow"
+     ],
+     "rarity": "R",
+     "level": "3",
+     "cost": "10",
+     "dp": "10000",
+     "attribute": "Vaccine",
+     "traits": [
+      "Angel",
+      "Pride"
+     ],
+     "artist": "Takeuchi Moto",
+     "revealed": "2026-12-23T06:16:14Z",
+     "rev": 197844,
+     "pv": 3,
+     "text": [
+      [
+       "Digivolve",
+       "Lv.2 w/[Lucemon] in text: Cost 5"
+      ],
+      [
+       "Effect",
+       "[Main] (Once Per Turn) You may play 1 card with [Lucemon] in its text from your hand or trash with the cost reduced by 2.\n[End of Your Turn] (Once Per Turn) By placing 1 of your level 6 Digimon as the top security card, this Digimon may digivolve into [Lucemon: Chaos Mode] in the trash without paying the cost."
+      ],
+      [
+       "Inherited effect",
+       "[All Turns] (Once Per Turn) When this Digimon with [Lucemon] in its text would leave the battle area other than by your effects, by trashing your bottom security card, it doesn't leave."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-020",
+       "file": "images/EX14-020.webp",
+       "v": "20261223061614",
+       "source": "EX14-020-Sample.png@20261223061614"
+      }
+     ]
     },
     {
      "n": "EX14-021"
@@ -13638,7 +13679,7 @@ window.DCG_DATA = {
      ],
      "artist": "Kazumasa Yasukuni",
      "revealed": "2026-12-21T06:09:26Z",
-     "rev": 197793,
+     "rev": 197894,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -14257,7 +14298,7 @@ window.DCG_DATA = {
      ],
      "artist": "Takeuchi Moto",
      "revealed": "2026-12-12T11:15:59Z",
-     "rev": 197812,
+     "rev": 197895,
      "pv": 3,
      "evo": "7",
      "evoFrom": [
@@ -14520,7 +14561,7 @@ window.DCG_DATA = {
      ],
      "artist": "kaz",
      "revealed": "2026-12-22T06:03:22Z",
-     "rev": 197811,
+     "rev": 197896,
      "pv": 3,
      "evo": "3",
      "evoFrom": [
@@ -14573,7 +14614,7 @@ window.DCG_DATA = {
      ],
      "artist": "kaz",
      "revealed": "2026-12-22T14:42:00Z",
-     "rev": 197831,
+     "rev": 197897,
      "pv": 3,
      "evoFrom": [
       [
@@ -14761,7 +14802,51 @@ window.DCG_DATA = {
      "n": "EX14-061"
     },
     {
-     "n": "EX14-062"
+     "n": "EX14-062",
+     "name": "Lucemon: Satan Mode",
+     "jp": "ルーチェモン：サタンモード",
+     "type": "Digimon",
+     "colors": [
+      "Purple"
+     ],
+     "rarity": "UR",
+     "level": "7",
+     "cost": "16",
+     "dp": "16000",
+     "attribute": "Virus",
+     "traits": [
+      "Demon God",
+      "Pride"
+     ],
+     "artist": "Takeuchi Moto",
+     "revealed": "2026-12-23T14:17:23Z",
+     "rev": 197898,
+     "pv": 3,
+     "evo": "6",
+     "evoFrom": [
+      [
+       "6",
+       "Lv.6 Purple or Yellow"
+      ]
+     ],
+     "text": [
+      [
+       "Digivolve",
+       "[Lucemon: Chaos Mode]/[Lucemon: Larva]: Cost 6"
+      ],
+      [
+       "Effect",
+       "[On Play] [When Digivolving] By playing 1 play cost 10 or lower Digimon card with [Lucemon] in its name from your trash or this Digimon's digivolution cards onto the field without paying the cost, you may delete 1 of your opponent's Digimon.\n[End of All Turns] (Once Per Turn) Your opponent trashes 2 cards in their hand or security stack. Then, delete 2 of their Digimon. For each security card this effect trashed, reduce the number of Digimon deleted by 1."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-062",
+       "file": "images/EX14-062.webp",
+       "v": "20261223141723",
+       "source": "EX14-062-Sample.png@20261223141723"
+      }
+     ]
     },
     {
      "n": "EX14-063",
@@ -15113,7 +15198,7 @@ window.DCG_DATA = {
      ],
      "artist": "tyuga",
      "revealed": "2026-12-19T06:12:04Z",
-     "rev": 197575,
+     "rev": 197899,
      "pv": 3,
      "evo": "5",
      "evoFrom": [
