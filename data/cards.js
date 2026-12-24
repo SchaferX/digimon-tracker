@@ -1,5 +1,5 @@
 window.DCG_DATA = {
- "changed": "2026-12-23T16:36:08.789Z",
+ "changed": "2026-12-24T16:29:00.745Z",
  "sets": [
   {
    "code": "PROMO",
@@ -14298,7 +14298,7 @@ window.DCG_DATA = {
      ],
      "artist": "Takeuchi Moto",
      "revealed": "2026-12-12T11:15:59Z",
-     "rev": 197895,
+     "rev": 197963,
      "pv": 3,
      "evo": "7",
      "evoFrom": [
@@ -14331,6 +14331,18 @@ window.DCG_DATA = {
        "file": "images/EX14-051.webp",
        "v": "20261212111559",
        "source": "EX14-051-Sample.png@20261212111559"
+      },
+      {
+       "key": "EX14-051_P1",
+       "file": "images/EX14-051_P1.webp",
+       "v": "20261224123601",
+       "source": "EX14-051_P1-Sample.png@20261224123601"
+      },
+      {
+       "key": "EX14-051_P2",
+       "file": "images/EX14-051_P2.webp",
+       "v": "20261224123555",
+       "source": "EX14-051_P2-Sample.png@20261224123555"
       }
      ]
     },
@@ -14402,7 +14414,7 @@ window.DCG_DATA = {
      ],
      "artist": "Moyasi",
      "revealed": "2026-12-15T14:57:19Z",
-     "rev": 197456,
+     "rev": 197962,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -14459,7 +14471,7 @@ window.DCG_DATA = {
      ],
      "artist": "k.Dra",
      "revealed": "2026-10-15T13:22:29Z",
-     "rev": 192811,
+     "rev": 197964,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -14512,7 +14524,7 @@ window.DCG_DATA = {
      ],
      "artist": "tyuga",
      "revealed": "2026-12-07T16:32:19Z",
-     "rev": 197459,
+     "rev": 197965,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -14614,7 +14626,7 @@ window.DCG_DATA = {
      ],
      "artist": "kaz",
      "revealed": "2026-12-22T14:42:00Z",
-     "rev": 197897,
+     "rev": 197966,
      "pv": 3,
      "evoFrom": [
       [
@@ -14666,7 +14678,7 @@ window.DCG_DATA = {
      ],
      "artist": "Kazumasa Yasukuni",
      "revealed": "2026-12-15T14:57:19Z",
-     "rev": 197421,
+     "rev": 197967,
      "pv": 3,
      "evo": "5",
      "evoFrom": [
@@ -14719,7 +14731,7 @@ window.DCG_DATA = {
      ],
      "artist": "Takase",
      "revealed": "2026-12-20T07:21:02Z",
-     "rev": 197733,
+     "rev": 197968,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -14748,6 +14760,18 @@ window.DCG_DATA = {
        "file": "images/EX14-059.webp",
        "v": "20261220072102",
        "source": "EX14-059-Sample.png@20261220072102"
+      },
+      {
+       "key": "EX14-059_P1",
+       "file": "images/EX14-059_P1.webp",
+       "v": "20261224124119",
+       "source": "EX14-059_P1-Sample.png@20261224124119"
+      },
+      {
+       "key": "EX14-059_P2",
+       "file": "images/EX14-059_P2.webp",
+       "v": "20261224124122",
+       "source": "EX14-059_P2-Sample.png@20261224124122"
       }
      ]
     },
@@ -14820,7 +14844,7 @@ window.DCG_DATA = {
      ],
      "artist": "Takeuchi Moto",
      "revealed": "2026-12-23T14:17:23Z",
-     "rev": 197898,
+     "rev": 197950,
      "pv": 3,
      "evo": "6",
      "evoFrom": [
@@ -14845,6 +14869,12 @@ window.DCG_DATA = {
        "file": "images/EX14-062.webp",
        "v": "20261223141723",
        "source": "EX14-062-Sample.png@20261223141723"
+      },
+      {
+       "key": "EX14-062_P1",
+       "file": "images/EX14-062_P1.webp",
+       "v": "20261224052530",
+       "source": "EX14-062_P1-Sample.png@20261224052530"
       }
      ]
     },
@@ -14900,7 +14930,40 @@ window.DCG_DATA = {
      "n": "EX14-064"
     },
     {
-     "n": "EX14-065"
+     "n": "EX14-065",
+     "name": "Lucemon: Larva",
+     "jp": "ルーチェモン：ラルバ",
+     "type": "Digimon",
+     "colors": [
+      "White"
+     ],
+     "rarity": "R",
+     "level": "6",
+     "cost": "6",
+     "dp": "0",
+     "attribute": "Virus",
+     "traits": [
+      "Demon God",
+      "Pride"
+     ],
+     "artist": "Takeuchi Moto",
+     "revealed": "2026-12-24T06:00:46Z",
+     "rev": 197955,
+     "pv": 3,
+     "text": [
+      [
+       "Effect",
+       "[Security] [When Moving] [On Play] Delete 1 of your opponent's Digimon with the lowest level.\n{Breeding} [All Turns] When any of your Digimon with [Lucemon] in their names would leave the battle area, by moving this Digimon to the battle area, they don't leave.\n[All Turns] While you have a non-white Digimon with [Lucemon] in its name, none of your Digimon with 0 DP can be deleted."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-065",
+       "file": "images/EX14-065.webp",
+       "v": "20261224060046",
+       "source": "EX14-065-Sample.png@20261224060046"
+      }
+     ]
     },
     {
      "n": "EX14-066",
