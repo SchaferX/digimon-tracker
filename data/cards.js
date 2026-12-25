@@ -1,5 +1,5 @@
 window.DCG_DATA = {
- "changed": "2026-12-24T16:29:00.745Z",
+ "changed": "2026-12-25T16:34:12.959Z",
  "sets": [
   {
    "code": "PROMO",
@@ -12616,7 +12616,39 @@ window.DCG_DATA = {
     },
     {
      "n": "EX14-006",
-     "egg": true
+     "egg": true,
+     "name": "Budmon",
+     "jp": "バドモン",
+     "type": "Digi-Egg",
+     "colors": [
+      "Purple"
+     ],
+     "rarity": "C",
+     "level": "2",
+     "cost": null,
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "Vegetation"
+     ],
+     "artist": "k.Dra",
+     "revealed": "2026-12-25T06:42:49Z",
+     "rev": 197976,
+     "pv": 3,
+     "text": [
+      [
+       "Inherited effect",
+       "[Your Turn] (Once Per Turn) When your opponent's hand is trashed from, <Draw 1> and trash 1 card in your hand."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-006",
+       "file": "images/EX14-006.webp",
+       "v": "20261225064249",
+       "source": "EX14-006-Sample.png@20261225064249"
+      }
+     ]
     },
     {
      "n": "EX14-007",
@@ -13778,7 +13810,51 @@ window.DCG_DATA = {
      ]
     },
     {
-     "n": "EX14-038"
+     "n": "EX14-038",
+     "name": "Shamanmon",
+     "jp": "シャーマモン",
+     "type": "Digimon",
+     "colors": [
+      "Purple"
+     ],
+     "rarity": "C",
+     "level": "3",
+     "cost": "3",
+     "dp": "2000",
+     "attribute": "Virus",
+     "traits": [
+      "Demon",
+      "Greed"
+     ],
+     "artist": "k.Dra",
+     "revealed": "2026-12-25T06:42:36Z",
+     "rev": 197978,
+     "pv": 3,
+     "evo": "0",
+     "evoFrom": [
+      [
+       "0",
+       "Lv.2 Purple"
+      ]
+     ],
+     "text": [
+      [
+       "Effect",
+       "[On Play] Reveal the top 3 cards of your deck. Add 1 card with [Barbamon] in its text and 1 card with the [Evil], [Wizard], [Fallen Angel] or [Greed] trait among them to the hand. Return the rest to the bottom of the deck. Then, trash 1 card in your hand."
+      ],
+      [
+       "Inherited effect",
+       "[All Turns] (Once Per Turn) When this Digimon with [Barbamon] in its name in its name or the [Fallen Angel] or [Greed] trait would leave the battle area other than by your effects, by deleting 1 of your other Digimon, it doesn't leave."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-038",
+       "file": "images/EX14-038.webp",
+       "v": "20261225064236",
+       "source": "EX14-038-Sample.png@20261225064236"
+      }
+     ]
     },
     {
      "n": "EX14-039",
@@ -14072,7 +14148,51 @@ window.DCG_DATA = {
      ]
     },
     {
-     "n": "EX14-045"
+     "n": "EX14-045",
+     "name": "Boogiemon",
+     "jp": "ブギーモン",
+     "type": "Digimon",
+     "colors": [
+      "Purple"
+     ],
+     "rarity": "C",
+     "level": "4",
+     "cost": "4",
+     "dp": "4000",
+     "attribute": "Virus",
+     "traits": [
+      "Wizard",
+      "Greed"
+     ],
+     "artist": "k.Dra",
+     "revealed": "2026-12-25T12:31:26Z",
+     "rev": 197988,
+     "pv": 3,
+     "evo": "2",
+     "evoFrom": [
+      [
+       "2",
+       "Lv.3 Purple"
+      ]
+     ],
+     "text": [
+      [
+       "Effect",
+       "[On Play] [When Digivolving] By trashing 1 card in your hand, your opponent may trash 1 Tamer card or Option card in their hand. If this effect didn't have them trash, gain 1 memory.\n[All Turns] (Once Per Turn) When your opponent's hand is trashed from, <Draw 1>"
+      ],
+      [
+       "Inherited effect",
+       "[All Turns] (Once Per Turn) When this Digimon with [Barbamon] in its name or the [Fallen Angel] or [Greed] trait would leave the battle area other than by your effects, by deleting 1 of your other Digimon, it doesn't leave."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-045",
+       "file": "images/EX14-045.webp",
+       "v": "20261225123126",
+       "source": "EX14-045-Sample.png@20261225123126"
+      }
+     ]
     },
     {
      "n": "EX14-046",
@@ -14224,7 +14344,51 @@ window.DCG_DATA = {
      ]
     },
     {
-     "n": "EX14-049"
+     "n": "EX14-049",
+     "name": "Feresmon",
+     "jp": "フェレスモン",
+     "type": "Digimon",
+     "colors": [
+      "Purple"
+     ],
+     "rarity": "U",
+     "level": "5",
+     "cost": "6",
+     "dp": "6000",
+     "attribute": "Virus",
+     "traits": [
+      "Fallen Angel",
+      "Greed"
+     ],
+     "artist": "k.Dra",
+     "revealed": "2026-12-25T12:31:29Z",
+     "rev": 197989,
+     "pv": 3,
+     "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.4 Purple"
+      ]
+     ],
+     "text": [
+      [
+       "Effect",
+       "[When Digivolving] [On Deletion] By trashing 1 card in your hand, your opponent may trash 1 Digimon card in their hand. If this effect didn't have them trash, they add their top security card to the hand.\n[All Turns] (Once Per Turn) When your opponent's hand is trashed from, you may play 1 level 4 or lower [Evil], [Wizard] or [Greed] trait Digimon card from your trash without paying the cost."
+      ],
+      [
+       "Inherited effect",
+       "[When Attacking] (Once Per Turn) Your opponent may trash 1 card in their hand. If this effect didn't trash, they add their top security card to the hand."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-049",
+       "file": "images/EX14-049.webp",
+       "v": "20261225123129",
+       "source": "EX14-049-Sample.png@20261225123129"
+      }
+     ]
     },
     {
      "n": "EX14-050",
@@ -15324,7 +15488,7 @@ window.DCG_DATA = {
      ],
      "artist": "IWAO",
      "revealed": "2026-12-15T14:57:19Z",
-     "rev": 197524,
+     "rev": 197982,
      "pv": 3,
      "evo": "5",
      "evoFrom": [
@@ -15353,6 +15517,12 @@ window.DCG_DATA = {
        "file": "images/EX14-077.webp",
        "v": "20261215145719",
        "source": "EX14-077.png@20261215145719"
+      },
+      {
+       "key": "EX14-077_P1",
+       "file": "images/EX14-077_P1.webp",
+       "v": "20261225064326",
+       "source": "EX14-077_P1-Sample.png@20261225064326"
       }
      ]
     }
