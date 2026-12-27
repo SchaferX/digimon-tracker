@@ -11,6 +11,7 @@
 .kind-ST { --accent: #fbbf24; }
 .kind-LM { --accent: #a78bfa; }
 .kind-PROMO { --accent: #34d399; }
+.kind-TOUR { --accent: #fdba74; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -328,15 +329,33 @@ dialog::backdrop { background: rgb(3 6 13 / .82); }
 #economy h2 { font-size: clamp(19px, 2.2vw, 24px); font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
 #economy h3 { margin: 20px 0 10px; font-size: 15px; }
 .lead { margin: 6px 0 16px; max-width: 75ch; color: var(--soft); font-size: 14px; }
-.forecast { width: 100%; border-collapse: collapse; font-size: 14px; }
-.forecast thead th { padding: 0 12px 8px; color: var(--muted); font-size: 12px; font-weight: 500; text-align: left; }
-.forecast tbody tr { border-top: 1px solid var(--line); cursor: pointer; }
+.list-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 12px; }
+.list-tools label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.list-tools select { height: 40px; padding: 0 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; color: var(--text); font-size: 14px; }
+.list-tools p { margin-left: auto; font-size: 13px; }
+.scroll { position: relative; max-height: min(560px, 70vh); overflow-y: auto; border: 1px solid var(--line); border-radius: 12px; }
+.jump { min-height: 38px; padding: 0 14px; background: var(--raised); border: 1px solid var(--line-strong); border-radius: 12px; font-size: 13px; font-weight: 600; }
+.jump:hover { border-color: #fff; }
+#economy h2:focus { outline: none; }
+.short .tile:nth-child(n + 15) { display: none; }
+.forecast { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 14px; }
+/* Fixed widths, so the columns stay in place when another kind of set is chosen. The name gets the rest */
+.forecast th:nth-child(2) { width: 118px; }
+.forecast th:nth-child(3) { width: 170px; }
+.forecast th:nth-child(4) { width: 215px; }
+.forecast th:nth-child(5) { width: 158px; }
+.forecast thead th { position: sticky; top: 0; z-index: 1; background: var(--raised); padding: 10px 12px; color: var(--muted); font-size: 12px; font-weight: 500; text-align: left; }
+.forecast tbody tr { cursor: pointer; }
+.forecast tbody tr + tr { border-top: 1px solid var(--line); }
 .forecast tbody tr:hover { background: var(--raised); }
 .forecast tbody tr.on { background: color-mix(in srgb, #22d3ee 10%, var(--surface)); }
 .forecast tbody th, .forecast td { padding: 11px 12px; text-align: left; font-weight: 400; vertical-align: middle; }
 .forecast td { font-family: var(--mono); font-size: 13px; white-space: nowrap; }
-.forecast th button { padding: 0; border: 0; background: none; text-align: left; font-size: 14px; }
-.forecast th button b { margin-right: 6px; font: 700 14px var(--mono); color: #67e8f9; }
+.forecast th button { overflow-wrap: anywhere; padding: 0; border: 0; background: none; text-align: left; font-size: 14px; }
+.forecast th button b { margin-right: 6px; font: 700 14px var(--mono); color: var(--accent); }
+.forecast td small { display: block; color: var(--muted); font: 12px Inter, system-ui, sans-serif; }
+.forecast .same, .forecast td small { white-space: normal; }
+.forecast .same { color: var(--muted); font: 13px Inter, system-ui, sans-serif; }
 .settling { display: block; margin-top: 2px; color: #fbbf24; font-size: 12px; }
 .chance { position: relative; display: inline-block; width: 110px; height: 8px; margin-right: 12px; border-radius: 4px; background: linear-gradient(to right, transparent calc(50% - 1px), var(--muted) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) var(--bg); vertical-align: middle; }
 .chance i { position: absolute; top: 0; bottom: 0; min-width: 4px; border-radius: 4px; background: #22d3ee; }
@@ -344,6 +363,7 @@ dialog::backdrop { background: rgb(3 6 13 / .82); }
 .verdict.box { color: #4ade80; }
 .verdict.even { color: #fbbf24; }
 .verdict.singles { color: var(--soft); }
+.verdict.unknown { color: var(--muted); border-style: dashed; }
 .hidden-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .more { margin-top: 12px; min-height: 42px; padding: 0 16px; background: var(--raised); border: 1px solid var(--line-strong); border-radius: 12px; font-size: 14px; font-weight: 600; }
 .more:hover { border-color: #fff; }
@@ -354,7 +374,7 @@ dialog::backdrop { background: rgb(3 6 13 / .82); }
 .forecast .money:focus-within { border-color: #22d3ee; }
 .forecast .money input { width: 7ch; border: 0; background: none; color: inherit; font: inherit; outline: none; appearance: textfield; -moz-appearance: textfield; }
 .forecast .money input::-webkit-inner-spin-button, .forecast .money input::-webkit-outer-spin-button { margin: 0; -webkit-appearance: none; }
-.forecast .market { display: block; margin-top: 4px; padding: 0; border: 0; background: none; color: #67e8f9; font: 12px Inter, system-ui, sans-serif; text-decoration: underline; cursor: pointer; }
+.forecast .market { display: block; white-space: normal; text-align: left; margin-top: 4px; padding: 0; border: 0; background: none; color: #67e8f9; font: 12px Inter, system-ui, sans-serif; text-decoration: underline; cursor: pointer; }
 .forecast .market[hidden] { display: none; }
 .often { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 18px; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
 .often b { margin-left: 6px; font: 600 13px var(--mono); color: var(--text); }
@@ -364,14 +384,26 @@ dialog::backdrop { background: rgb(3 6 13 / .82); }
 .change.up { color: #4ade80; }
 .change.down { color: #fb7185; }
 .tile .version { display: block; overflow: hidden; padding: 0 2px; color: var(--muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 1000px) {
+  .chance { display: none; }
+  .forecast th:nth-child(3), .forecast th:nth-child(4) { width: 132px; }
+  .forecast td { white-space: normal; }
+}
 @media (max-width: 760px) {
   .forecast thead { display: none; }
   .forecast, .forecast tbody { display: block; }
-  .forecast tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin-inline: -8px; padding: 12px 8px; }
+  .list-tools .segmented { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+  .list-tools .segmented button { min-height: 38px; padding: 4px; line-height: 1.2; white-space: normal; }
+  .list-tools select, .forecast .money input { font-size: 16px; } /* below 16px, iPhones zoom in when a field is tapped */
+  .jump { min-height: 42px; }
+  /* Each set is a small block: name and result on top, the three numbers next to each other below */
+  .forecast tbody tr { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 8px 14px; padding: 12px; }
   .forecast tbody th, .forecast td { padding: 0; }
-  .forecast tbody th { grid-column: 1; }
-  .forecast td:last-child { grid-column: 2; grid-row: 1; }
-  .forecast td[data-label] { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .forecast td[data-label]::before { content: attr(data-label); font: 400 13px Inter, system-ui, sans-serif; color: var(--muted); white-space: normal; }
-  .chance { display: none; }
+  .forecast tbody th { grid-column: 1 / 3; }
+  .forecast td:last-child { grid-column: 3; grid-row: 1; justify-self: end; }
+  .forecast td[data-label] { white-space: normal; }
+  .forecast td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 3px; font: 400 12px Inter, system-ui, sans-serif; color: var(--muted); }
+  /* One row that scrolls sideways, because 32 cards below each other are a very long way down */
+  .strip { display: flex; overflow-x: auto; gap: 10px; padding: 4px 2px 10px; }
+  .strip .tile { flex: 0 0 132px; }
 }

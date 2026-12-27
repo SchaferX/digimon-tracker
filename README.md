@@ -26,6 +26,7 @@ See what's been revealed in upcoming Digimon Card Game sets, and what's still mi
 ### Economy
 
 - **Buy the box, or buy singles?** For each booster set: what a sealed box costs today, what you would typically pull from it, and how many boxes are worth more than they cost. Pull rates are not published, so these are estimates, shown as a range. Type in what you pay for a box to see the result for your price.
+- **Starter decks, LM packs and promo sets** are in the same list. Their contents are known, so their value is what the same cards cost as singles. Tournament prize packs are listed too, to show what their cards are worth. You can show one kind of set, or sort by the best value.
 - **Most valuable cards:** every card and version in a set worth $2 or more, with its price.
 - **Biggest price changes** over 1, 7 and 30 days.
 

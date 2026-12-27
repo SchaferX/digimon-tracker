@@ -1,12 +1,12 @@
-// The numbers for the economy page: what a booster box is worth, and which prices changed the most. Used by prices.mjs.
+// The numbers for the economy page: what a booster box, starter deck, LM box or promo set is worth, and which prices changed the most. Used by prices.mjs.
 import { readFile, writeFile, mkdtemp, rm, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
-import { ROOT, get } from './wiki.mjs';
+import { ROOT, get, wikiPages } from './wiki.mjs';
 
-export const ECONOMY_VERSION = 3; // raise this after changing what is saved, so the next run builds it again
+export const ECONOMY_VERSION = 4; // raise this after changing what is saved, so the next run builds it again
 const ARCHIVE = 'https://tcgcsv.com/archive/tcgplayer'; // every day's prices since February 8, 2024, about 4 MB a day
 const PERIODS = [1, 7, 30]; // days
 const MOST = 16; // cards in each list of changes
@@ -99,6 +99,164 @@ export async function addForecasts(economy) {
   return { ...economy, rates, boxes };
 }
 
+// ---------- starter decks, LM boxes, promo sets and tournament packs ----------
+// The first three hold known cards, so their value is a sum and not a forecast. Each card is saved as [number, price, copies].
+const DECK_SIZE = 54;
+const ENOUGH = 0.8; // the share of a set's cards that must have a price. With fewer, the set would look worthless
+const listedPrice = (product, prices) => { const p = prices.find((x) => x.productId === product.productId); return p?.midPrice || p?.marketPrice; };
+
+/** The cards in a starter deck and how many of each, from its wiki page: [[number, copies], ...]. Copies are null if the page does not say.
+ * Left out: cards for other countries, rare pulls, and packs with random cards. */
+export function deckList(text) {
+  const rows = [];
+  let heading = '';
+  for (const line of text.split('\n')) {
+    if (line.startsWith('=')) heading = line;
+    const [, n, rest] = /^\|([A-Z]{1,3}\d{0,2}-\d{2,3}),(.*)$/.exec(line.trim()) ?? [];
+    if (!n || /\bOnly\b|\bPulls?\b|Secret Pack|Bonus Pack/i.test(heading)) continue;
+    const parts = rest.split(',').map((s) => s.trim());
+    if (/\.\w{3,4}$/.test(parts.at(-1))) parts.pop(); // the picture, which some decks do not have
+    rows.push([n, /^\d$/.test(parts.at(-1)) ? Number(parts.at(-1)) : null]);
+  }
+  const counted = rows.reduce((sum, [, copies]) => sum + (copies ?? 0), 0);
+  // Extra cards next to a full deck have no number of copies, because there is one of each.
+  return rows.map(([n, copies]) => [n, counted >= DECK_SIZE ? copies ?? 1 : null]);
+}
+
+/** What an LM box holds, from its wiki page: the numbers of its cards, those of its new art cards, and its size. */
+export function lmList(text) {
+  const out = { cards: [], art: [], perPack: Number(/pack contains (\d+) cards/i.exec(text)?.[1] ?? 0), packs: Number(/box contains (\d+) packs/i.exec(text)?.[1] ?? 0) };
+  let heading = '';
+  for (const line of text.split('\n')) {
+    if (line.startsWith('=')) heading = line;
+    const n = /^\|([A-Z]{1,3}\d{0,2}-\d{2,3}),/.exec(line.trim())?.[1];
+    if (n) (/Alternative Art/i.test(heading) ? out.art : out.cards).push(n);
+  }
+  return out;
+}
+
+/** The contents of all starter decks and LM boxes, by code. */
+async function contentLists() {
+  const TABLE = 'Template:CardTable/setLinks';
+  const links = (await wikiPages([TABLE])).get(TABLE)?.text ?? '';
+  const titles = [...links.matchAll(/^\|((?:ST|LM)-\d{1,2})=\[\[([^\]|\n]+)/gm)].map(([, code, title]) => [code, title]);
+  const pages = await wikiPages(titles.map(([, title]) => title));
+  const lists = new Map();
+  for (const [code, title] of titles) {
+    const text = pages.get(title)?.text ?? '';
+    const list = code.startsWith('LM') ? lmList(text) : deckList(text);
+    if ((list.cards ?? list).length) lists.set(code, list);
+  }
+  if (!lists.size) throw new Error('the wiki has no starter decks');
+  return lists;
+}
+/** The same lists, from the numbers saved last time. */
+const savedLists = (saved) => new Map((saved?.decks ?? []).filter((d) => d.kind === 'ST' || d.kind === 'LM')
+  .map((d) => [d.code, d.kind === 'ST' ? d.cards.map(([n, , copies]) => [n, copies]) : { cards: d.cards.map(([n]) => n), art: d.art.map(([n]) => n), perPack: d.perPack, packs: d.packs }]));
+
+const ownVersion = (here) => here.find((v) => !v.label) ?? here.find((v) => /^(Alternate Art|Reprint|Parallel Rare|Limited Foil)$/.test(v.label));
+const cents = (n) => Math.round(n * 100) / 100;
+
+/** LM boxes. A box has 2 copies of every card, except the new art cards: what is left of the box is filled with some of those.
+ * The owner knows this, and it fits the numbers: LM-06 to LM-09 have 29 cards twice and 2 of the 4 new arts, which makes 60 cards. */
+function buildLmBoxes(lists, versions, contents) {
+  const out = [];
+  for (const { group, products, prices } of lists) {
+    if (!/^LM-\d{2}/.test(group.abbreviation ?? '')) continue;
+    const sealed = products.filter((p) => !p.extendedData?.some((x) => x.name === 'Number'));
+    const here = versions.filter((v) => v.group === group && !v.foilOf);
+    // The Special Limited Set (LM-01 to LM-05 in one box) has no wiki list, so it is read from tcgcsv.
+    const about = sealed.map((p) => p.extendedData?.find((x) => x.name === 'Description')?.value ?? '').join('\n');
+    const list = contents.get(group.abbreviation) ?? {
+      cards: here.filter((v) => /^(Reprint)?$/.test(v.label)).map((v) => v.n), art: here.filter((v) => v.label === 'Alternate Art').map((v) => v.n),
+      perPack: Number(/pack contains (\d+) cards/i.exec(about)?.[1] ?? 0), packs: Number(/box contains (\d+) packs/i.exec(about)?.[1] ?? 0),
+    };
+    const { perPack, packs } = list;
+    const artCopies = perPack * packs - 2 * list.cards.length;
+    const box = sealed.find((p) => /Sealed Promotional Box|Booster Box$/.test(p.name.replace(/\)$/, '')));
+    const pack = sealed.find((p) => /Sealed Promotional Pack|Booster Pack$/.test(p.name.replace(/\)$/, '')));
+    const boxPrice = box && listedPrice(box, prices);
+    const packPrice = pack && listedPrice(pack, prices);
+    const price = (n) => ownVersion(here.filter((v) => v.n === n))?.price ?? null;
+    const cards = list.cards.map((n) => [n, price(n), 2]);
+    const art = list.art.map((n) => [n, price(n)]);
+    const all = [...cards, ...art];
+    if (!(boxPrice || packPrice) || artCopies < 1 || artCopies > art.length || all.filter(([, p]) => p).length < all.length * ENOUGH) continue;
+    // Most LM boxes are only sold as loose packs. Then the price is that of enough packs for a box.
+    out.push({ kind: 'LM', code: group.abbreviation, name: group.name.replace(/^Limited Card Pack\s*-|-$/g, ''), date: group.publishedOn?.slice(0, 10) ?? '', price: boxPrice || cents(packPrice * packs), ...(!boxPrice && { packPrice }), perPack, packs, cards, art, artCopies });
+  }
+  return out;
+}
+
+function buildDecks(lists, versions, decks) {
+  const out = [];
+  for (const { group, products, prices } of lists) {
+    const number = /^Starter Deck (\d+):(?!.*(?:Release Event|Pre-Release))/.exec(group.name)?.[1];
+    const product = number && products.find((p) => /Starter Deck$/.test(p.name));
+    const price = product && listedPrice(product, prices);
+    const list = decks.get(`ST-${Number(number)}`);
+    if (!price || !list) continue;
+    const cards = list.map(([n, copies]) => {
+      const all = versions.filter((v) => v.n === n && !v.foilOf);
+      const here = all.filter((v) => v.group === group);
+      const found = ownVersion(here)
+        ?? all.find((v) => v.label === `Starter Deck ${Number(number)} Exclusive`) ?? all.find((v) => !v.name);
+      return [n, found?.price ?? null, copies];
+    });
+    if (cards.filter(([, p]) => p).length >= cards.length * ENOUGH) out.push({ kind: 'ST', code: `ST-${Number(number)}`, date: group.publishedOn?.slice(0, 10) ?? '', price, cards });
+  }
+  return out;
+}
+
+const plainName = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '');
+/** What tcgcsv says is in a promo set: how many different cards, copies of each, and everything that is not a card. */
+export function promoContents(description) {
+  const text = description.replace(/<[^>]+>/g, '\n').replace(/&amp;/g, '&');
+  const items = text.slice(text.search(/contents\s*:|contains\s*:/i)).replace(/^[^:]*:/, '').split(/[\n•]+/).map((s) => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const isCards = (s) => /\bcards?\b|alt-arts/i.test(s) && !/sleeve|case|booklet/i.test(s);
+  const count = (s) => Number((/(\d+) types/i.exec(s) ?? /^(\d+) /.exec(s) ?? /cards?(?: x ?|: )(\d+)/i.exec(s))?.[1] ?? 0);
+  const cards = items.filter(isCards);
+  return { types: cards.reduce((sum, s) => sum + count(s), 0), copies: Number(/x ?(\d) each|(\d) of each/i.exec(cards.join(' '))?.slice(1).find(Boolean) ?? 1), extras: items.filter((s) => !isCards(s)).map((s) => s.replace(/^(\d+)(?=[A-Z])/, '$1 ')) };
+}
+
+/** Promo sets that always hold the same cards. New ones are found by the product's name. Their cards have the set's name as their label.
+ */
+function buildPromoSets(lists, versions) {
+  const out = [];
+  for (const { products, prices } of lists) {
+    for (const product of products) {
+      if (!/\(Sealed Promotional Bundle\)$|^Premium Card Collection\b/.test(product.name) || product.extendedData?.some((x) => x.name === 'Number')) continue;
+      const price = listedPrice(product, prices);
+      const name = product.name.replace(/\s*\([^()]*\)$/, '');
+      const { types, copies, extras } = promoContents(product.extendedData?.find((x) => x.name === 'Description')?.value ?? '');
+      const labelled = (test) => versions.filter((v) => !v.foilOf && v.label && test(plainName(v.label)));
+      let found = labelled((label) => label === plainName(name));
+      if (!found.length) found = labelled((label) => label.startsWith(plainName(name.replace(/ Set$/, '')))); // "2nd Anniversary Card Set" and "2nd Anniversary Frontier Card"
+      const cards = found.map((v) => [v.n, v.price ?? null, copies]).sort((a, b) => a[0].localeCompare(b[0], 'en', { numeric: true }));
+      if (!price || !types || cards.length > types || cards.filter(([, p]) => p).length < types * ENOUGH) continue;
+      out.push({ kind: 'PROMO', code: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), name, date: product.presaleInfo?.releasedOn?.slice(0, 10) ?? '', id: product.productId, price, cards, types, extras });
+    }
+  }
+  return out.sort((a, b) => b.id - a.id);
+}
+
+const TOURNAMENT = /^Official Tournament (Pack )?Vol|^(Official )?Store Tournament|^Winner Pack|^(Special )?Event Pack|^Tamer Battle Pack|Championship\b.*\b(Tamers|Event|Evolution) Pack/;
+/** Prize packs from official tournaments. They are not sold and nobody has published the odds, so they have no price, only their cards. */
+function buildTournamentPacks(lists, versions) {
+  const key = (name) => plainName(name.replace(/Official|Pack|Digimon/g, '').replace(/Participa\w+/, 'Participation'));
+  const sizes = new Map(lists.flatMap(({ products }) => products).filter((p) => TOURNAMENT.test(p.name) && !p.extendedData?.some((x) => x.name === 'Number'))
+    .map((p) => [key(p.name), Number(/(\d+) cards? per pack|pack contains (\d+) card/i.exec(p.extendedData?.find((x) => x.name === 'Description')?.value ?? '')?.slice(1).find(Boolean) ?? 0)]));
+  const packs = new Map();
+  for (const v of versions) if (v.label && !v.foilOf && TOURNAMENT.test(v.label)) packs.set(v.label, [...(packs.get(v.label) ?? []), v]);
+  return [...packs].map(([label, found]) => {
+    const name = label.replace(/^Official (?=Store)/, '').replace(/Vol\.\s*/, 'Vol. ').replace(/Participant$/, 'Participation Pack').replace(/Winner$/, 'Winner Pack').replace(/^(Winner Pack) -(.+)-$/, '$1 $2');
+    const cards = found.map((v) => [v.n, v.price ?? null, null]).sort((a, b) => a[0].localeCompare(b[0], 'en', { numeric: true }));
+    const perPack = sizes.get(key(label));
+    const ids = found.map((v) => parseInt(v.key)).filter(Boolean); // versions that never had a price have none
+    return { kind: 'TOUR', code: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), name, date: '', id: ids.length ? Math.min(...ids) : 0, ...(perPack && { perPack }), cards };
+  }).sort((a, b) => b.id - a.id); // tcgcsv's numbers go up over time, so this is about newest first
+}
+
 // ---------- price changes ----------
 function unpack(file, date, folder) {
   const programs = ['7z', 'C:/Program Files/7-Zip/7z.exe'];
@@ -153,5 +311,11 @@ export async function buildEconomy({ updated, lists, versions, rarities, saved, 
     for (const days of PERIODS) found.periods[days] = biggestChanges(versions, await oldPrices(updated, days), minimum);
     changes = found;
   } catch (e) { warn(`No new price changes: ${e.message}. ${changes ? 'The previous ones were kept.' : 'There are none yet.'}`); }
-  return { version: ECONOMY_VERSION, updated, changes, boxes: buildBoxes(lists, versions, rarities) };
+  let contents;
+  try { contents = await contentLists(); } catch (e) {
+    contents = savedLists(saved); // what is in a deck or box does not change
+    warn(`No starter deck and LM lists from the wiki: ${e.message}. ${contents.size ? 'The previous ones were kept.' : 'There are none yet.'}`);
+  }
+  const decks = [...buildDecks(lists, versions, contents), ...buildLmBoxes(lists, versions, contents), ...buildPromoSets(lists, versions), ...buildTournamentPacks(lists, versions)];
+  return { version: ECONOMY_VERSION, updated, changes, boxes: buildBoxes(lists, versions, rarities), decks };
 }
