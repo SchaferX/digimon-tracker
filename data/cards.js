@@ -1,5 +1,5 @@
 window.DCG_DATA = {
- "changed": "2026-12-27T01:02:01.426Z",
+ "changed": "2026-12-27T16:09:16.274Z",
  "sets": [
   {
    "code": "PROMO",
@@ -13414,13 +13414,169 @@ window.DCG_DATA = {
      ]
     },
     {
-     "n": "EX14-022"
+     "n": "EX14-022",
+     "name": "Youkomon",
+     "jp": "ヨウコモン",
+     "type": "Digimon",
+     "colors": [
+      "Yellow",
+      "Purple"
+     ],
+     "rarity": "C",
+     "level": "4",
+     "cost": "4",
+     "dp": "4000",
+     "attribute": "Data",
+     "traits": [
+      "Mysterious Beast"
+     ],
+     "artist": "Ryodan",
+     "revealed": "2026-12-27T07:21:41Z",
+     "rev": 198237,
+     "pv": 3,
+     "evo": "3",
+     "evoFrom": [
+      [
+       "3",
+       "Lv.3 Yellow or Purple"
+      ]
+     ],
+     "text": [
+      [
+       "Digivolve",
+       "Lv.3 w/[Renamon] in name: Cost 2"
+      ],
+      [
+       "Rule",
+       "[Rule] Name: Also treated as [Kyubimon]."
+      ],
+      [
+       "Effect",
+       "<Blocker>\n[On Play] [On Deletion] Give 1 of your opponent's Digimon <Security A. -1> and -3000 DP until their turn ends."
+      ],
+      [
+       "Inherited effect",
+       "[All Turns] (Once Per Turn) When your security stack is removed from, 1 of your opponent's Digimon gets -2000 DP for the turn."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-022",
+       "file": "images/EX14-022.webp",
+       "v": "20261227072141",
+       "source": "EX14-022-Sample.png@20261227072141"
+      }
+     ]
     },
     {
-     "n": "EX14-023"
+     "n": "EX14-023",
+     "name": "Doumon",
+     "jp": "ドウモン",
+     "type": "Digimon",
+     "colors": [
+      "Yellow",
+      "Purple"
+     ],
+     "rarity": "U",
+     "level": "5",
+     "cost": "6",
+     "dp": "7000",
+     "attribute": "Data",
+     "traits": [
+      "Wizard"
+     ],
+     "artist": "Ryodan",
+     "revealed": "2026-12-27T07:21:58Z",
+     "rev": 198236,
+     "pv": 3,
+     "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.4 Yellow or Purple"
+      ]
+     ],
+     "text": [
+      [
+       "Digivolve",
+       "Lv.4 w/[Mysterious Beast] trait: Cost 3"
+      ],
+      [
+       "Rule",
+       "[Rule] Name: Also treated as [Taomon]."
+      ],
+      [
+       "Effect",
+       "[When Digivolving] By trashing your top or bottom security card, you may use 1 [Onmyōjutsu] Option card from your hand or under your Tamers without paying the cost.\n[All Turns] (Once Per Turn) When your security stack is removed from, 1 of your opponent's Digimon gets -5000 DP for the turn."
+      ],
+      [
+       "Inherited effect",
+       "[End of Attack] (Once Per Turn) By trashing your top security card, 1 of your Digimon with [Sakuyamon] in its name unsuspends."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-023",
+       "file": "images/EX14-023.webp",
+       "v": "20261227072158",
+       "source": "EX14-023-Sample.png@20261227072158"
+      }
+     ]
     },
     {
-     "n": "EX14-024"
+     "n": "EX14-024",
+     "name": "Kuzuhamon: Maid Mode",
+     "jp": "クズハモン：巫女モード",
+     "type": "Digimon",
+     "colors": [
+      "Yellow",
+      "Purple"
+     ],
+     "rarity": "SR",
+     "level": "6",
+     "cost": "12",
+     "dp": "12000",
+     "attribute": "Data",
+     "traits": [
+      "Shaman"
+     ],
+     "artist": "Ryodan",
+     "revealed": "2026-12-27T12:30:39Z",
+     "rev": 198267,
+     "pv": 3,
+     "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Yellow or Purple"
+      ]
+     ],
+     "text": [
+      [
+       "Digivolve",
+       "[Kuzuhamon]/[Sakuyamon]: Cost 1"
+      ],
+      [
+       "Assembly",
+       "[Assembly -5] Lv.5 X Lv.4 X Lv.3, all w/[Renamon]/[Kyubimon]/[Taomon] in name"
+      ],
+      [
+       "Rule",
+       "[Rule] Name: Also treated as [Sakuyamon: Maid Mode]."
+      ],
+      [
+       "Effect",
+       "[On Play] [When Digivolving] [Counter] (Once Per Turn) By trashing your top or bottom security card, you may play 1 play cost 5 or lower [Renamon] or [Kyubimon] text card from your hand or trash without paying the cost.\n[All Turns] (Once Per Turn) When your security stack is removed from, you may use 1 [Onmyōjutsu] or [Plug-In] trait Option card from your trash or under your Tamers without paying the cost."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-024",
+       "file": "images/EX14-024.webp",
+       "v": "20261227123039",
+       "source": "EX14-024-Sample.png@20261227123039"
+      }
+     ]
     },
     {
      "n": "EX14-025"
