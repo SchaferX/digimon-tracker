@@ -1,5 +1,5 @@
 window.DCG_DATA = {
- "changed": "2026-12-25T16:34:12.959Z",
+ "changed": "2026-12-27T01:02:01.426Z",
  "sets": [
   {
    "code": "PROMO",
@@ -430,7 +430,7 @@ window.DCG_DATA = {
       "dates": "January 1 – March 31, 2027"
      },
      "revealed": "2026-11-30T09:37:20Z",
-     "rev": 197659,
+     "rev": 198211,
      "pv": 3,
      "evo": "0",
      "evoFrom": [
@@ -6829,7 +6829,7 @@ window.DCG_DATA = {
      ],
      "artist": "poroze",
      "revealed": "2026-11-14T00:57:52Z",
-     "rev": 195640,
+     "rev": 198214,
      "pv": 3,
      "evo": "0",
      "evoFrom": [
@@ -8177,7 +8177,7 @@ window.DCG_DATA = {
      ],
      "artist": "banira",
      "revealed": "2026-11-17T00:31:45Z",
-     "rev": 195675,
+     "rev": 198206,
      "pv": 3,
      "evo": "0",
      "evoFrom": [
@@ -13361,7 +13361,57 @@ window.DCG_DATA = {
      ]
     },
     {
-     "n": "EX14-021"
+     "n": "EX14-021",
+     "name": "Renamon",
+     "jp": "レナモン",
+     "type": "Digimon",
+     "colors": [
+      "Yellow",
+      "Purple"
+     ],
+     "rarity": "R",
+     "level": "3",
+     "cost": "3",
+     "dp": "2000",
+     "attribute": "Data",
+     "traits": [
+      "Beastkin",
+      "Lust",
+      "DATA SQUAD"
+     ],
+     "artist": "Ryodan",
+     "revealed": "2026-12-27T00:35:21Z",
+     "rev": 198200,
+     "pv": 3,
+     "evo": "1",
+     "evoFrom": [
+      [
+       "1",
+       "Lv.2 Yellow or Purple"
+      ]
+     ],
+     "text": [
+      [
+       "Digivolve",
+       "[Viximon]/Lv.2 w/[Lust] trait: Cost 0"
+      ],
+      [
+       "Effect",
+       "[On Play] By trashing 1 card with [Renamon] or [Lilithmon] in its text or the [Lust], [Onmyōjutsu] or [Plug-In] trait from your hand, <Draw 2>"
+      ],
+      [
+       "Inherited effect",
+       "<Barrier>"
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-021",
+       "file": "images/EX14-021.webp",
+       "v": "20261227003521",
+       "source": "EX14-021-Sample.png@20261227003521"
+      }
+     ]
     },
     {
      "n": "EX14-022"
