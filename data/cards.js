@@ -1,5 +1,5 @@
 window.DCG_DATA = {
- "changed": "2026-12-28T01:42:55.287Z",
+ "changed": "2026-12-28T19:59:51.564Z",
  "sets": [
   {
    "code": "PROMO",
@@ -1369,7 +1369,7 @@ window.DCG_DATA = {
      ],
      "artist": "NAOKI AKAMINE",
      "revealed": "2026-09-03T12:30:37Z",
-     "rev": 197555,
+     "rev": 198314,
      "pv": 3,
      "evo": "3",
      "evoFrom": [
@@ -1385,7 +1385,7 @@ window.DCG_DATA = {
       ],
       [
        "Assembly",
-       "[Assembly -5] Lv.5 x Lv.4 x Lv.3, all w/[Huckmon] in text"
+       "[Assembly -5] Lv.5 × Lv.4 × Lv.3, all w/[Huckmon] in text"
       ],
       [
        "Effect",
@@ -1432,7 +1432,7 @@ window.DCG_DATA = {
      ],
      "artist": "tyuga",
      "revealed": "2026-09-01T12:30:33Z",
-     "rev": 197556,
+     "rev": 198315,
      "pv": 3,
      "evo": "3",
      "evoFrom": [
@@ -1444,7 +1444,7 @@ window.DCG_DATA = {
      "text": [
       [
        "Assembly",
-       "[Assembly -5] Lv.5 x Lv.4 x Lv.3, all w/[Guilmon]/[Growlmon] in name"
+       "[Assembly -5] Lv.5 × Lv.4 × Lv.3, all w/[Guilmon]/[Growlmon] in name"
       ],
       [
        "Effect",
@@ -1932,7 +1932,7 @@ window.DCG_DATA = {
      ],
      "artist": "Tonamikanji",
      "revealed": "2026-09-10T12:45:37Z",
-     "rev": 197558,
+     "rev": 198316,
      "pv": 3,
      "evo": "3",
      "evoFrom": [
@@ -1948,7 +1948,7 @@ window.DCG_DATA = {
       ],
       [
        "Assembly",
-       "[Assembly -5] Lv.5 x Lv.4 x Lv.3, all w/[Veemon]/[Veedramon] in name"
+       "[Assembly -5] Lv.5 × Lv.4 × Lv.3, all w/[Veemon]/[Veedramon] in name"
       ],
       [
        "Effect",
@@ -1995,7 +1995,7 @@ window.DCG_DATA = {
      ],
      "artist": "Moyasi",
      "revealed": "2026-09-08T06:03:29Z",
-     "rev": 197559,
+     "rev": 198317,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -2011,7 +2011,7 @@ window.DCG_DATA = {
       ],
       [
        "Assembly",
-       "[Assembly -5] Lv.5 x Lv.4 x Lv.3, all w/[Dracomon]/[Examon] in text"
+       "[Assembly -5] Lv.5 × Lv.4 × Lv.3, all w/[Dracomon]/[Examon] in text"
       ],
       [
        "Effect",
@@ -2657,7 +2657,7 @@ window.DCG_DATA = {
      ],
      "artist": "SENNSU",
      "revealed": "2026-09-06T12:31:58Z",
-     "rev": 197560,
+     "rev": 198337,
      "pv": 3,
      "evo": "3",
      "evoFrom": [
@@ -2673,7 +2673,7 @@ window.DCG_DATA = {
       ],
       [
        "Assembly",
-       "[Assembly -5] Lv.5 x Lv.4 x Lv.3, all Yellow w/[Holy Beast] trait"
+       "[Assembly -5] Lv.5 × Lv.4 × Lv.3, all Yellow w/[Holy Beast] trait"
       ],
       [
        "Effect",
@@ -2721,7 +2721,7 @@ window.DCG_DATA = {
      ],
      "artist": "k.Dra",
      "revealed": "2026-09-14T06:27:30Z",
-     "rev": 197568,
+     "rev": 198318,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -2737,7 +2737,7 @@ window.DCG_DATA = {
       ],
       [
        "Assembly",
-       "[Assembly -5] Lv.5 x Lv.4 x Lv.3, all w/[Witchelny] in text"
+       "[Assembly -5] Lv.5 × Lv.4 × Lv.3, all w/[Witchelny] in text"
       ],
       [
        "Effect",
@@ -3052,7 +3052,7 @@ window.DCG_DATA = {
      ],
      "artist": "Kazumasa Yasukuni",
      "revealed": "2026-09-07T06:05:54Z",
-     "rev": 197561,
+     "rev": 198339,
      "pv": 3,
      "evo": "3",
      "evoFrom": [
@@ -3068,7 +3068,7 @@ window.DCG_DATA = {
       ],
       [
        "Assembly",
-       "[Assembly -5] Lv.5 x Lv.4 x Lv.3, all Green w/[Mammal]/[Beast]/[Beastkin] trait"
+       "[Assembly -5] Lv.5 × Lv.4 × Lv.3, all Green w/[Mammal]/[Beast]/[Beastkin] trait"
       ],
       [
        "Effect",
@@ -3115,7 +3115,7 @@ window.DCG_DATA = {
      ],
      "artist": "Moyasi",
      "revealed": "2026-09-08T06:03:40Z",
-     "rev": 197562,
+     "rev": 198319,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -3131,7 +3131,7 @@ window.DCG_DATA = {
       ],
       [
        "Assembly",
-       "[Assembly -5] Lv.5 x Lv.4 x Lv.3, all w/[Dracomon]/[Examon] in text"
+       "[Assembly -5] Lv.5 × Lv.4 × Lv.3, all w/[Dracomon]/[Examon] in text"
       ],
       [
        "Effect",
@@ -3987,7 +3987,7 @@ window.DCG_DATA = {
      ],
      "artist": "Spareribs",
      "revealed": "2026-09-15T06:01:17Z",
-     "rev": 197563,
+     "rev": 198320,
      "pv": 3,
      "evo": "5",
      "evoFrom": [
@@ -4003,7 +4003,7 @@ window.DCG_DATA = {
       ],
       [
        "Assembly",
-       "[Assembly -5] Lv.5 x Lv.4 x Lv.3, all w/[Chronicle] trait"
+       "[Assembly -5] Lv.5 × Lv.4 × Lv.3, all w/[Chronicle] trait"
       ],
       [
        "Effect",
@@ -4120,7 +4120,7 @@ window.DCG_DATA = {
      ],
      "artist": "GOSSAN",
      "revealed": "2026-09-06T07:07:20Z",
-     "rev": 197564,
+     "rev": 198338,
      "pv": 3,
      "evo": "3",
      "evoFrom": [
@@ -4132,7 +4132,7 @@ window.DCG_DATA = {
      "text": [
       [
        "Assembly",
-       "[Assembly -5] Lv.5 x Lv.4 x Lv.3, all Black w/<Blocker>"
+       "[Assembly -5] Lv.5 × Lv.4 × Lv.3, all Black w/<Blocker>"
       ],
       [
        "Effect",
@@ -6154,7 +6154,7 @@ window.DCG_DATA = {
      ],
      "artist": "Moyasi",
      "revealed": "2026-11-20T08:10:10Z",
-     "rev": 197565,
+     "rev": 198322,
      "pv": 3,
      "evo": "5",
      "evoFrom": [
@@ -6166,7 +6166,7 @@ window.DCG_DATA = {
      "text": [
       [
        "Assembly",
-       "[Assembly -6] Lv.5 x Lv.4 x Lv.3, all w/[Gammamon] in text or w/[VB] trait"
+       "[Assembly -6] Lv.5 × Lv.4 × Lv.3, all w/[Gammamon] in text or w/[VB] trait"
       ],
       [
        "Effect",
@@ -7782,7 +7782,7 @@ window.DCG_DATA = {
      ],
      "artist": "Murakami Hisashi",
      "revealed": "2026-10-23T13:16:50Z",
-     "rev": 197567,
+     "rev": 198307,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -7798,7 +7798,7 @@ window.DCG_DATA = {
       ],
       [
        "Assembly",
-       "[Assembly -5] Lv.5 x Lv.4 x Lv.3, all w/[Chronicle] trait"
+       "[Assembly -5] Lv.5 × Lv.4 × Lv.3, all w/[Chronicle] trait"
       ],
       [
        "Effect",
@@ -7961,7 +7961,7 @@ window.DCG_DATA = {
      ],
      "artist": "KISUKE",
      "revealed": "2026-11-15T12:33:40Z",
-     "rev": 197566,
+     "rev": 198336,
      "pv": 3,
      "evo": "3",
      "evoFrom": [
@@ -7977,7 +7977,7 @@ window.DCG_DATA = {
       ],
       [
        "Assembly",
-       "[Assembly -5] Lv.5 x Lv.4 x Lv.3, all Red w/[Gemmon] in text"
+       "[Assembly -5] Lv.5 × Lv.4 × Lv.3, all Red w/[Gemmon] in text"
       ],
       [
        "Effect",
@@ -8759,7 +8759,7 @@ window.DCG_DATA = {
      ],
      "artist": "banira",
      "revealed": "2026-11-17T12:33:18Z",
-     "rev": 197549,
+     "rev": 198308,
      "pv": 3,
      "evo": "3",
      "evoFrom": [
@@ -8771,7 +8771,7 @@ window.DCG_DATA = {
      "text": [
       [
        "Assembly",
-       "[Assembly -5] Lv.5 x Lv.4 x Lv.3, all w/[Ice-Snow] trait"
+       "[Assembly -5] Lv.5 × Lv.4 × Lv.3, all w/[Ice-Snow] trait"
       ],
       [
        "Effect",
@@ -9261,7 +9261,7 @@ window.DCG_DATA = {
      ],
      "artist": "YAMURETSU",
      "revealed": "2026-10-30T13:50:08Z",
-     "rev": 197550,
+     "rev": 198309,
      "pv": 3,
      "evo": "3",
      "evoFrom": [
@@ -9277,7 +9277,7 @@ window.DCG_DATA = {
       ],
       [
        "Assembly",
-       "[Assembly -5] Lv.5 x Lv.4 x Lv.3, all w/[Chessmon] in its name"
+       "[Assembly -5] Lv.5 × Lv.4 × Lv.3, all w/[Chessmon] in its name"
       ],
       [
        "Effect",
@@ -9814,7 +9814,7 @@ window.DCG_DATA = {
      ],
      "artist": "sasasi",
      "revealed": "2026-10-27T12:31:09Z",
-     "rev": 197551,
+     "rev": 198310,
      "pv": 3,
      "evo": "5",
      "evoFrom": [
@@ -9830,7 +9830,7 @@ window.DCG_DATA = {
       ],
       [
        "Assembly",
-       "[Assembly -5] Lv.5 x Lv.4 x Lv.3, all w/[Glowing Dawn] trait"
+       "[Assembly -5] Lv.5 × Lv.4 × Lv.3, all w/[Glowing Dawn] trait"
       ],
       [
        "Effect",
@@ -10722,7 +10722,7 @@ window.DCG_DATA = {
      ],
      "artist": "YAMURETSU",
      "revealed": "2026-10-30T13:50:06Z",
-     "rev": 197552,
+     "rev": 198311,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -10738,7 +10738,7 @@ window.DCG_DATA = {
       ],
       [
        "Assembly",
-       "[Assembly -5] Lv.5 x Lv.4 x Lv.3, all w/[Chessmon] in its name"
+       "[Assembly -5] Lv.5 × Lv.4 × Lv.3, all w/[Chessmon] in its name"
       ],
       [
        "Effect",
@@ -13542,7 +13542,7 @@ window.DCG_DATA = {
      ],
      "artist": "Ryodan",
      "revealed": "2026-12-27T12:30:39Z",
-     "rev": 198268,
+     "rev": 198321,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -13558,7 +13558,7 @@ window.DCG_DATA = {
       ],
       [
        "Assembly",
-       "[Assembly -5] Lv.5 x Lv.4 x Lv.3, all w/[Renamon]/[Kyubimon]/[Taomon] in name"
+       "[Assembly -5] Lv.5 × Lv.4 × Lv.3, all w/[Renamon]/[Kyubimon]/[Taomon] in name"
       ],
       [
        "Rule",
@@ -13575,6 +13575,12 @@ window.DCG_DATA = {
        "file": "images/EX14-024.webp",
        "v": "20261227123039",
        "source": "EX14-024-Sample.png@20261227123039"
+      },
+      {
+       "key": "EX14-024_P1",
+       "file": "images/EX14-024_P1.webp",
+       "v": "20261228064618",
+       "source": "EX14-024_P1-Sample.png@20261228064618"
       }
      ]
     },
@@ -15430,7 +15436,45 @@ window.DCG_DATA = {
      ]
     },
     {
-     "n": "EX14-068"
+     "n": "EX14-068",
+     "name": "Yuma Kagura",
+     "jp": "神楽由麻",
+     "type": "Tamer",
+     "colors": [
+      "Yellow",
+      "Purple"
+     ],
+     "rarity": "R",
+     "level": null,
+     "cost": "4",
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "Lust",
+      "DATA SQUAD"
+     ],
+     "artist": "Takase",
+     "revealed": "2026-12-28T06:49:42Z",
+     "rev": 198281,
+     "pv": 3,
+     "text": [
+      [
+       "Effect",
+       "[Start of Your Main Phase] If your opponent has a Digimon, gain 1 memory.\n[On Play] You may play 1 level 3 [Lust] trait Digimon card from your hand without paying the cost.\n[Main] By returning this Tamer to the bottom of the deck, you may play 1 [Lilithmon] or [Lust] trait Digimon card from your trash with the cost reduced by 2."
+      ],
+      [
+       "Security effect",
+       "[Security] Play this card without paying the cost."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-068",
+       "file": "images/EX14-068.webp",
+       "v": "20261228064942",
+       "source": "EX14-068-Sample.png@20261228064942"
+      }
+     ]
     },
     {
      "n": "EX14-069",
@@ -15512,7 +15556,45 @@ window.DCG_DATA = {
      ]
     },
     {
-     "n": "EX14-071"
+     "n": "EX14-071",
+     "name": "Tsukasa Kagura",
+     "jp": "神楽司",
+     "type": "Tamer",
+     "colors": [
+      "Purple",
+      "Yellow"
+     ],
+     "rarity": "R",
+     "level": null,
+     "cost": "4",
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "Pride",
+      "DATA SQUAD"
+     ],
+     "artist": "Takase",
+     "revealed": "2026-12-28T06:49:56Z",
+     "rev": 198278,
+     "pv": 3,
+     "text": [
+      [
+       "Effect",
+       "When this card would be played, if you have a Digimon with [Lucemon] in its text on the field, reduce the cost by 2.\n[Your Turn] When one of your Digimon with [Lucemon] in its name attacks, by suspending this Tamer, 1 of your such Digimon may digivolve into such a Digimon card in the hand or trash with the cost reduced by 2."
+      ],
+      [
+       "Security effect",
+       "[Security] Play this card without paying the cost."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-071",
+       "file": "images/EX14-071.webp",
+       "v": "20261228064956",
+       "source": "EX14-071-Sample.png@20261228064956"
+      }
+     ]
     },
     {
      "n": "EX14-072",
@@ -15561,7 +15643,44 @@ window.DCG_DATA = {
      ]
     },
     {
-     "n": "EX14-073"
+     "n": "EX14-073",
+     "name": "Masaki Nitta",
+     "jp": "新田正貴",
+     "type": "Tamer",
+     "colors": [
+      "Purple"
+     ],
+     "rarity": "U",
+     "level": null,
+     "cost": "3",
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "Wrath",
+      "DATA SQUAD"
+     ],
+     "artist": "Takase",
+     "revealed": "2026-12-28T12:36:43Z",
+     "rev": 198328,
+     "pv": 3,
+     "text": [
+      [
+       "Effect",
+       "[Start of Your Main Phase] If your opponent has a Digimon, gain 1 memory.\n[Your Turn] (Once Per Turn) When your opponent's deck is trashed from, 1 of your Digimon may digivolve into a [Creepymon] text or [Wrath] trait Digimon card in the trash with the cost reduced by 1. If their trash has 20 or more cards, instead this Tamer may digivolve into [Creepymon] in the trash for a digivolution cost of 4, ignoring digivolution requirements."
+      ],
+      [
+       "Security effect",
+       "[Security] Play this card without paying the cost."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-073",
+       "file": "images/EX14-073.webp",
+       "v": "20261228123643",
+       "source": "EX14-073-Sample.png@20261228123643"
+      }
+     ]
     },
     {
      "n": "EX14-074"
