@@ -1,5 +1,5 @@
 window.DCG_DATA = {
- "changed": "2026-12-27T16:09:16.274Z",
+ "changed": "2026-12-28T01:42:55.287Z",
  "sets": [
   {
    "code": "PROMO",
@@ -13542,7 +13542,7 @@ window.DCG_DATA = {
      ],
      "artist": "Ryodan",
      "revealed": "2026-12-27T12:30:39Z",
-     "rev": 198267,
+     "rev": 198268,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -13558,7 +13558,7 @@ window.DCG_DATA = {
       ],
       [
        "Assembly",
-       "[Assembly -5] Lv.5 X Lv.4 X Lv.3, all w/[Renamon]/[Kyubimon]/[Taomon] in name"
+       "[Assembly -5] Lv.5 x Lv.4 x Lv.3, all w/[Renamon]/[Kyubimon]/[Taomon] in name"
       ],
       [
        "Rule",
