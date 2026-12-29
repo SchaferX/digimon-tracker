@@ -1,5 +1,5 @@
 window.DCG_DATA = {
- "changed": "2026-12-28T19:59:51.564Z",
+ "changed": "2026-12-29T17:14:32.420Z",
  "sets": [
   {
    "code": "PROMO",
@@ -13969,10 +13969,116 @@ window.DCG_DATA = {
      "n": "EX14-034"
     },
     {
-     "n": "EX14-035"
+     "n": "EX14-035",
+     "name": "Enbarrmon",
+     "jp": "アンヴァルモン",
+     "type": "Digimon",
+     "colors": [
+      "Black",
+      "Purple"
+     ],
+     "rarity": "R",
+     "level": "5",
+     "cost": "8",
+     "dp": "8000",
+     "attribute": "Data",
+     "traits": [
+      "Undead",
+      "Titan",
+      "TS"
+     ],
+     "artist": "As'Maria",
+     "revealed": "2026-12-29T06:04:49Z",
+     "rev": 198359,
+     "pv": 3,
+     "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.4 Black or Purple"
+      ]
+     ],
+     "text": [
+      [
+       "Digivolve",
+       "Black Lv.4 w/<Blocker> in text: Cost 3"
+      ],
+      [
+       "Effect",
+       "<Blocker>\n<Retaliation>\n[On Play] [When Digivolving] Delete 1 of your opponent's level 4 or lower Digimon. Then, 1 of your Digimon gets +3000 DP until your turn ends."
+      ],
+      [
+       "Inherited effect",
+       "[Opponent's Turn] (Once Per Turn) When any of your Digimon suspend, trash your opponent's top security card."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-035",
+       "file": "images/EX14-035.webp",
+       "v": "20261229060449",
+       "source": "EX14-035-Sample.png@20261229060449"
+      }
+     ]
     },
     {
-     "n": "EX14-036"
+     "n": "EX14-036",
+     "name": "Craniamon + Enbarrmon",
+     "jp": "クレニアムモン+アンヴァルモン",
+     "type": "Digimon",
+     "colors": [
+      "Black",
+      "Purple"
+     ],
+     "rarity": "SR",
+     "level": "7",
+     "cost": "14",
+     "dp": "14000",
+     "attribute": "Vaccine",
+     "traits": [
+      "Holy Warrior",
+      "Royal Knight",
+      "TS"
+     ],
+     "artist": "Nakano Haito",
+     "revealed": "2026-12-29T06:05:05Z",
+     "rev": 198383,
+     "pv": 3,
+     "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.6 Black or Purple"
+      ]
+     ],
+     "text": [
+      [
+       "Digivolve",
+       "[DNA Digivolve] Lv.6 w/[Craniamon] in its name + [Enbarrmon]: Cost 0"
+      ],
+      [
+       "Assembly",
+       "[Assembly -6] [Craniamon] × [Enbarrmon]"
+      ],
+      [
+       "Effect",
+       "<Execute>\n<Reboot>\n<Blocker>\n[On Play] [When Digivolving] Delete 1 of your opponent's highest level Digimon. Then, by suspending 1 of your Digimon with <Blocker>, your opponent's effects don't affect this Digimon until their turn ends.\n[All Turns] (Once Per Turn) When any of your Digimon with <Blocker> suspend, by unsuspending this Digimon, until your turn ends, this Digimon can't be deleted and gets +3000 DP."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-036",
+       "file": "images/EX14-036.webp",
+       "v": "20261229060505",
+       "source": "EX14-036-Sample.png@20261229060505"
+      },
+      {
+       "key": "EX14-036_P1",
+       "file": "images/EX14-036_P1.webp",
+       "v": "20261229141704",
+       "source": "EX14-036_P1-Sample.png@20261229141704"
+      }
+     ]
     },
     {
      "n": "EX14-037",
