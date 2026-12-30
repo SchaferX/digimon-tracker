@@ -1,5 +1,5 @@
 window.DCG_DATA = {
- "changed": "2026-12-30T02:14:59.079Z",
+ "changed": "2026-12-30T16:59:15.768Z",
  "sets": [
   {
    "code": "PROMO",
@@ -13585,7 +13585,59 @@ window.DCG_DATA = {
      ]
     },
     {
-     "n": "EX14-025"
+     "n": "EX14-025",
+     "name": "Shakamon",
+     "jp": "シャカモン",
+     "type": "Digimon",
+     "colors": [
+      "Yellow",
+      "Green",
+      "Black"
+     ],
+     "rarity": "SR",
+     "level": "7",
+     "cost": "15",
+     "dp": "15000",
+     "attribute": "Vaccine",
+     "traits": [
+      "Tathāgata",
+      "Tentei Hachibushu",
+      "Shambala",
+      "SW"
+     ],
+     "artist": "Takeuchi Moto",
+     "revealed": "2026-12-30T14:08:54Z",
+     "rev": 198402,
+     "pv": 3,
+     "evo": "5",
+     "evoFrom": [
+      [
+       "5",
+       "Lv.6 Yellow or Green or Black"
+      ]
+     ],
+     "text": [
+      [
+       "Digivolve",
+       "Lv.6 w/[Shambala] trait: Cost 4\n[DNA Digivolve] Yellow/Red Lv.6 + Black/Blue Lv.6 : Cost 0"
+      ],
+      [
+       "Assembly",
+       "[Assembly -6] 5 [Gokuumon] text or [SW] trait cards w/different names"
+      ],
+      [
+       "Effect",
+       "{Security} [All Turns] When any of your [Gokuumon] text or [SW] trait Digimon leave the battle area other than by your effects, by trashing this card, you may play 1 level 5 or lower Digimon card with [Gokuumon] in its text or the [SW] trait from your hand without paying the cost.\n<Decode (Lv.6 or lower w/[Gokuumon] in text or w/[SW] trait)>\n[On Play] [When Digivolving] You may return 1 Digimon to the bottom of the deck. Then, you may place this Digimon face up as the bottom security card."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-025",
+       "file": "images/EX14-025.webp",
+       "v": "20261230140854",
+       "source": "EX14-025-Sample.png@20261230140854"
+      }
+     ]
     },
     {
      "n": "EX14-026",
@@ -15307,7 +15359,7 @@ window.DCG_DATA = {
     {
      "n": "EX14-061",
      "name": "Enmamon",
-     "jp": null,
+     "jp": "レイヴモン",
      "type": "Digimon",
      "colors": [
       "Purple",
@@ -15325,9 +15377,9 @@ window.DCG_DATA = {
       "Shambala",
       "TB"
      ],
-     "artist": null,
+     "artist": "k.Dra",
      "revealed": "2026-12-30T02:14:51.216Z",
-     "rev": 198386,
+     "rev": 198396,
      "pv": 3,
      "evo": "5",
      "evoFrom": [
@@ -15336,8 +15388,28 @@ window.DCG_DATA = {
        "Lv.6 Purple or Red or Blue"
       ]
      ],
-     "text": [],
-     "art": []
+     "text": [
+      [
+       "Digivolve",
+       "Lv.6 w/[Shambala] trait: Cost 4\n[DNA Digivolve] Purple/Yellow Lv.6 + Red/Blue Lv.6 : Cost 0"
+      ],
+      [
+       "Assembly",
+       "[Assembly -6] 5 [TB] trait cards w/different names"
+      ],
+      [
+       "Effect",
+       "{Trash} [All Turns] When effects play or digivolve any of your opponent's Digimon, if you don't have [Enmamon], 1 of your [TB] trait Digimon may digivolve into this card without paying the cost.\n<Rush>\n<Progress>\n<Decode (Lv.6 or lower w/[TB] trait)>\n[On Play] [When Digivolving] [On Deletion] Return 1 of your opponent's Digimon to the bottom of the deck. If this effect didn't return, delete all of their lowest DP Digimon."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-061",
+       "file": "images/EX14-061.webp",
+       "v": "20261230060524",
+       "source": "EX14-061-Sample.png@20261230060524"
+      }
+     ]
     },
     {
      "n": "EX14-062",
