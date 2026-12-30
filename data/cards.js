@@ -1,5 +1,5 @@
 window.DCG_DATA = {
- "changed": "2026-12-29T17:14:32.420Z",
+ "changed": "2026-12-30T02:14:59.079Z",
  "sets": [
   {
    "code": "PROMO",
@@ -14042,7 +14042,7 @@ window.DCG_DATA = {
      ],
      "artist": "Nakano Haito",
      "revealed": "2026-12-29T06:05:05Z",
-     "rev": 198383,
+     "rev": 198385,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -14054,7 +14054,7 @@ window.DCG_DATA = {
      "text": [
       [
        "Digivolve",
-       "[DNA Digivolve] Lv.6 w/[Craniamon] in its name + [Enbarrmon]: Cost 0"
+       "[DNA Digivolve] Lv.6 w/[Craniamon] in name + [Enbarrmon]: Cost 0"
       ],
       [
        "Assembly",
@@ -15305,7 +15305,39 @@ window.DCG_DATA = {
      ]
     },
     {
-     "n": "EX14-061"
+     "n": "EX14-061",
+     "name": "Enmamon",
+     "jp": null,
+     "type": "Digimon",
+     "colors": [
+      "Purple",
+      "Red",
+      "Blue"
+     ],
+     "rarity": "SR",
+     "level": "7",
+     "cost": "15",
+     "dp": "15000",
+     "attribute": "Virus",
+     "traits": [
+      "Demon Lord",
+      "Tentei Hachibushu",
+      "Shambala",
+      "TB"
+     ],
+     "artist": null,
+     "revealed": "2026-12-30T02:14:51.216Z",
+     "rev": 198386,
+     "pv": 3,
+     "evo": "5",
+     "evoFrom": [
+      [
+       "5",
+       "Lv.6 Purple or Red or Blue"
+      ]
+     ],
+     "text": [],
+     "art": []
     },
     {
      "n": "EX14-062",
