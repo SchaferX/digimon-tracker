@@ -1,5 +1,5 @@
 window.DCG_DATA = {
- "changed": "2026-12-31T14:23:37.454Z",
+ "changed": "2026-12-31T15:16:26.771Z",
  "sets": [
   {
    "code": "PROMO",
@@ -5376,7 +5376,7 @@ window.DCG_DATA = {
      ],
      "artist": "Moyasi",
      "revealed": "2026-11-20T08:09:57Z",
-     "rev": 196768,
+     "rev": 198868,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -5504,7 +5504,7 @@ window.DCG_DATA = {
      ],
      "artist": "Spareribs",
      "revealed": "2026-11-20T08:10:00Z",
-     "rev": 187848,
+     "rev": 198885,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -5553,7 +5553,7 @@ window.DCG_DATA = {
      ],
      "artist": "Tonamikanji",
      "revealed": "2026-11-20T08:09:45Z",
-     "rev": 187849,
+     "rev": 198925,
      "pv": 3,
      "text": [
       [
@@ -7782,7 +7782,7 @@ window.DCG_DATA = {
      ],
      "artist": "Murakami Hisashi",
      "revealed": "2026-10-23T13:16:50Z",
-     "rev": 198307,
+     "rev": 198927,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -7845,7 +7845,7 @@ window.DCG_DATA = {
      ],
      "artist": "toriyufu",
      "revealed": "2026-11-13T06:07:25Z",
-     "rev": 196775,
+     "rev": 198939,
      "pv": 3,
      "evo": "3",
      "evoFrom": [
@@ -7961,7 +7961,7 @@ window.DCG_DATA = {
      ],
      "artist": "KISUKE",
      "revealed": "2026-11-15T12:33:40Z",
-     "rev": 198336,
+     "rev": 198929,
      "pv": 3,
      "evo": "3",
      "evoFrom": [
@@ -8759,7 +8759,7 @@ window.DCG_DATA = {
      ],
      "artist": "banira",
      "revealed": "2026-11-17T12:33:18Z",
-     "rev": 198308,
+     "rev": 198930,
      "pv": 3,
      "evo": "3",
      "evoFrom": [
@@ -8815,7 +8815,7 @@ window.DCG_DATA = {
      ],
      "artist": "IWAO",
      "revealed": "2026-10-29T12:39:50Z",
-     "rev": 196776,
+     "rev": 198931,
      "pv": 3,
      "evo": "6",
      "evoFrom": [
@@ -9313,7 +9313,7 @@ window.DCG_DATA = {
      ],
      "artist": "tyuga",
      "revealed": "2026-10-20T06:03:09Z",
-     "rev": 196777,
+     "rev": 198932,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -9879,7 +9879,7 @@ window.DCG_DATA = {
      ],
      "artist": "Takeuchi Moto",
      "revealed": "2026-11-01T07:13:21Z",
-     "rev": 195706,
+     "rev": 198933,
      "pv": 3,
      "evo": "5",
      "evoFrom": [
@@ -10597,7 +10597,7 @@ window.DCG_DATA = {
      ],
      "artist": "NAOKI AKAMINE",
      "revealed": "2026-10-22T12:39:44Z",
-     "rev": 195720,
+     "rev": 198934,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -10660,7 +10660,7 @@ window.DCG_DATA = {
      ],
      "artist": "toriyufu",
      "revealed": "2026-11-12T12:31:00Z",
-     "rev": 196778,
+     "rev": 198935,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -10774,7 +10774,7 @@ window.DCG_DATA = {
      ],
      "artist": "GOSSAN",
      "revealed": "2026-10-15T12:47:24Z",
-     "rev": 196779,
+     "rev": 198936,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -11353,7 +11353,7 @@ window.DCG_DATA = {
      ],
      "artist": "GOSSAN",
      "revealed": "2026-10-18T06:43:58Z",
-     "rev": 195735,
+     "rev": 198937,
      "pv": 3,
      "evo": "3",
      "evoFrom": [
@@ -11482,7 +11482,7 @@ window.DCG_DATA = {
      ],
      "artist": "Nakano Haito",
      "revealed": "2026-10-13T11:32:42Z",
-     "rev": 197329,
+     "rev": 198938,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
