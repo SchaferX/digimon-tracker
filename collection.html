@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>My Digimon Card Collection</title>
+  <link rel="preconnect" href="https://digimon-images.dcardstracker.workers.dev">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <nav class="pages" aria-label="Pages"><a href="index.html">Set tracker</a><a href="database.html">All cards</a><a href="economy.html">Economy</a><a href="collection.html" aria-current="page">Collection</a></nav>
+    <header class="top">
+      <div>
+        <h1 id="title">My collection</h1>
+        <p id="count" class="muted"></p>
+      </div>
+      <div id="backup" class="backup"></div>
+    </header>
+
+    <main id="collection"><p class="muted">Loading the card list…</p></main>
+    <div id="note" class="note" role="status"></div>
+
+    <footer class="muted">
+      <p>
+        This is an unofficial, non-profit fan project, made just for fun to look up and keep track of cards.
+        It has no ads, sells nothing and makes no money.
+        It is not affiliated with, endorsed by or sponsored by Bandai, Toei Animation or any other company or website.
+      </p>
+      <p>
+        Digimon, the Digimon Card Game, and all card names, text and images belong to their respective owners.
+        © Akiyoshi Hongo, Toei Animation, Bandai.
+      </p>
+      <p>
+        Card text and pictures come from the
+        <a href="https://digimoncardgame.fandom.com" target="_blank" rel="noopener">Digimon Card Game wiki</a> (text CC BY-SA).
+        Release dates come from <a href="https://world.digimoncard.com" target="_blank" rel="noopener">Bandai's official site</a> where published.
+        <span id="prices-note"></span>
+        Details can change or contain mistakes, so check the official site before you buy anything.
+      </p>
+    </footer>
+  </div>
+
+  <dialog id="card" aria-label="Card details"></dialog>
+  <dialog id="panel" class="small" aria-labelledby="panel-title"></dialog>
+
+  <script src="data/cards.js"></script>
+  <script src="data/database.js"></script>
+  <script src="data/prices.js"></script>
+  <script src="data/economy.js"></script>
+  <script src="filters.js"></script>
+  <script src="common.js"></script>
+  <script src="mycards.js"></script>
+  <script src="sync.js"></script>
+  <script src="allcards.js"></script>
+  <script src="cardlist.js"></script>
+  <script src="syncpanel.js"></script>
+  <script src="collection.js"></script>
+</body>
+</html>

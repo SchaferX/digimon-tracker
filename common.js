@@ -209,7 +209,8 @@ function cardPrices(c) {
 }
 if (PRICES) SORT_VALUES.price = (c) => cardPrices(c).amount ?? NaN;
 
-function priceBlock(c) {
+/** "versions" also lists the other versions. Visitors with a collection see those next to their copies instead. */
+function priceBlock(c, versions = true) {
   if (!PRICES) return '';
   const { main, others, amount } = cardPrices(c);
   const shown = amount ? `${main.length === 1 ? '' : '<small>From</small> '}${dollars(amount)}` : '<span class="muted">No price yet</span>';
@@ -217,7 +218,7 @@ function priceBlock(c) {
   return `<div class="price">
     <h3>Market price${main.length === 1 && main[0][0] ? `, ${esc(main[0][0])}` : ''}</h3>
     <p class="amount">${shown}</p>
-    ${list.length ? `<h3>${main.length === 1 ? 'Other versions' : 'Versions'}</h3><ul>${list.map(([label, price]) => `<li><span>${esc(label)}</span><b>${price ? dollars(price) : '<span class="muted">No price</span>'}</b></li>`).join('')}</ul>` : ''}
+    ${versions && list.length ? `<h3>${main.length === 1 ? 'Other versions' : 'Versions'}</h3><ul>${list.map(([label, price]) => `<li><span>${esc(label)}</span><b>${price ? dollars(price) : '<span class="muted">No price</span>'}</b></li>`).join('')}</ul>` : ''}
     <p class="when">US dollars, updated ${priceDate}</p>
   </div>`;
 }
@@ -249,7 +250,8 @@ function showCard(c, list, { artIndex = 0, notes = [], revealed = '', form = [] 
         ${c.limit ? `<p class="limit"><b>${LIMITS[c.limit]}</b> ${LIMIT_NOTES[c.limit]} <a href="https://world.digimoncard.com/rule/restriction_card/" target="_blank" rel="noopener">Official list</a></p>` : ''}
       </div>
       ${stats.length ? `<dl class="stats">${stats.map(([k, v, small]) => `<div><dt>${k}</dt><dd>${esc(v)}${small ? `<small>from ${esc(small)}</small>` : ''}</dd></div>`).join('')}</dl>` : ''}
-      ${priceBlock(c)}
+      ${priceBlock(c, !mine || Boolean(guest))}
+      ${ownBlock(c)}
       ${(c.text ?? []).map(([label, text]) => `<div class="text-block"><h3>${esc(label)}</h3><p>${markup(text)}</p></div>`).join('')}
       ${c.manual ? '<p class="muted">Added by hand. Full details appear once the wiki has this card.</p>' : ''}
       <p class="foot">${revealed && `<span>${revealed}</span>`}${c.artist ? `<span>Art by ${esc(c.artist)}</span>` : ''}<a href="https://digimoncardgame.fandom.com/wiki/${c.n}" target="_blank" rel="noopener">Wiki page</a></p>
@@ -263,6 +265,7 @@ function showCard(c, list, { artIndex = 0, notes = [], revealed = '', form = [] 
 /** Handles a click on any shared part. Returns false if it was something else. */
 function sharedClick(t) {
   const d = t.dataset;
+  if (ownClick(t)) return true;
   if (d.card) openCard(d.card);
   else if (d.go) openCard(d.go);
   else if (d.art) openCard($('card').dataset.id, Number(d.art));

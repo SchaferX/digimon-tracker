@@ -92,7 +92,7 @@ function decode(text) {
 
 // What to sort by when it is not simply a number on the card. NaN means the card has no such value.
 const SORT_VALUES = { revealed: (c) => Date.parse(c.revealed) };
-const HIGH_FIRST = ['revealed', 'price']; // these start with the newest or highest
+const HIGH_FIRST = ['revealed', 'price', 'worth']; // these start with the newest or highest
 
 function sortCards(cards, key, desc) {
   if (key === 'number') return desc ? [...cards].reverse() : cards; // they already come in number order

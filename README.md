@@ -1,6 +1,6 @@
 # Digimon Card Game Set Tracker
 
-See what's been revealed in upcoming Digimon Card Game sets, and what's still missing. Or look up any of the 4,600+ cards released so far.
+See what's been revealed in upcoming Digimon Card Game sets, and what's still missing. Look up any of the 4,600+ cards released so far, or keep track of the ones you own.
 
 **[Open the tracker](https://schaferx.github.io/digimon-tracker/)** · **[Search all cards](https://schaferx.github.io/digimon-tracker/database.html)**
 
@@ -30,6 +30,13 @@ See what's been revealed in upcoming Digimon Card Game sets, and what's still mi
 - **Most valuable cards:** every card and version in a set worth $2 or more, with its price.
 - **Biggest price changes** over 1, 7 and 30 days.
 
+### Collection
+
+- **Keep track of the cards you own:** how many of each version, sorted into folders like real binders and decks. Add cards one by one, as a whole starter deck, or from a pasted list.
+- **See what they are worth,** how that changes over time, and which cards you still need from each set. There is a wishlist too.
+- **On all your devices:** a private code opens your collection on your phone or another computer. A view-only link shows it to friends.
+- **Starting one needs an invite code,** because this is a small site for friends. It asks for no name, email or password. Only the cards, folders and daily totals are saved online, and you can delete them at any time.
+
 ### Updates and links
 
 The site checks for new cards twice a day, updates prices once a day, and refreshes older cards once a week. You can link straight to a set or a card, for example [#BT-28](https://schaferx.github.io/digimon-tracker/#BT-28) or [#EX14-077](https://schaferx.github.io/digimon-tracker/#EX14-077). A reprint in an LM pack has its own link, such as [#LM-09/BT23-013](https://schaferx.github.io/digimon-tracker/#LM-09/BT23-013). Filters are part of the address too, so you can share a filtered view: [#BT-27?color=Red,Black&type=Tamer](https://schaferx.github.io/digimon-tracker/#BT-27?color=Red,Black&type=Tamer).
@@ -45,7 +52,7 @@ Until Bandai confirms them, dates may come from the wiki or retailers, and set s
 
 ## How it works
 
-It's a static site in plain HTML, CSS and JavaScript, with no framework or build step. A Node.js script, `update.mjs`, collects the card data and pictures, and a small Python script, `compress.py`, shrinks new pictures. GitHub Actions runs both twice a day and publishes the result to GitHub Pages. A second script, `database.mjs`, does the same for all older cards once a week, and `prices.mjs` gets the market prices and the numbers for the economy page (`economy.mjs`) once a day. The pictures are not in this repository: `storage.mjs` uploads them to Cloudflare R2, and a small Cloudflare Worker (`worker/pictures.js`) serves them to the site.
+It's a static site in plain HTML, CSS and JavaScript, with no framework or build step. A Node.js script, `update.mjs`, collects the card data and pictures, and a small Python script, `compress.py`, shrinks new pictures. GitHub Actions runs both twice a day and publishes the result to GitHub Pages. A second script, `database.mjs`, does the same for all older cards once a week, and `prices.mjs` gets the market prices and the numbers for the economy page (`economy.mjs`) once a day. The pictures are not in this repository: `storage.mjs` uploads them to Cloudflare R2, and a small Cloudflare Worker (`worker/pictures.js`) serves them to the site. Collections are kept in the browser and synced through a second Worker (`worker/collections.js`) with a Cloudflare D1 database.
 
 To run it on your own computer, install [Node.js](https://nodejs.org) 20.11 or newer, then:
 
