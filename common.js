@@ -21,47 +21,125 @@ function setAddress(address) {
 }
 
 // ---------- filter panel ----------
+// It starts small: one filter with its choices, and the names of the others. One press on a name adds that filter to the panel.
+// Next to the cards on a wide screen, and a window over the whole screen on a phone. The browser remembers which filters were added.
+const FIRST_FILTER = 'type';
+const FILTER_ORDER = ['type', 'color', 'level', 'rarity', 'cost', 'dp', 'trait', 'keyword', 'form', 'alt', 'limit'];
+const PHONE = matchMedia('(max-width: 720px)');
 const place = (order, v) => (order?.includes(v) ? order.indexOf(v) : 99); // values nobody expected go last
+const labelOf = (k, v) => FACETS[k].names?.[v] ?? v;
+const filterName = (k) => FACETS[k]?.label ?? RANGES[k];
+/** Every filter that can be in the panel. Those with "own" are shown by the page itself. */
+const panelFilters = () => { const all = [...Object.keys(FACETS).filter((k) => !FACETS[k].own), ...Object.keys(RANGES)]; return all.sort((a, b) => place(FILTER_ORDER, a) - place(FILTER_ORDER, b)); };
+let addedFilters = (storage('filters') ?? '').split(',').filter(Boolean);
+const saveAdded = () => storage('filters', addedFilters.join(','));
 
-function filterPanel() {
-  const f = state.filters;
-  const cards = pool();
-  const group = (k, label, body, extra = '') => `<div class="filter filter-${k}" role="group" aria-label="${label}" tabindex="-1"><h3>${label}${extra}</h3>${body}</div>`;
-  const facets = Object.entries(FACETS).filter(([, { own }]) => !own).map(([k, { label, order, names, search }]) => {
-    // Choices come from every card being searched, plus any picked in another set, so a pick never disappears.
-    const values = [...new Set([...countChoices(cards, noFilters(), k).keys(), ...f[k]])].sort((a, b) => place(order, a) - place(order, b));
-    if (!values.length) return '';
-    if (search) {
-      return group(k, label, `<div class="combo"><input type="text" data-combo="${k}" role="combobox" aria-expanded="false" aria-controls="list-${k}" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search ${values.length} ${search}" aria-label="${label}">
-        <div id="list-${k}" class="options" role="listbox" aria-multiselectable="true" aria-label="${label}" hidden></div></div>
-        <div class="picked" data-picked="${k}"></div>`);
-    }
-    const mode = k === 'color' ? `<span class="mode">${[['', 'Any of these'], ['all', 'All of these']].map(([m, l]) => `<button data-mode="${m}">${l}</button>`).join('')}</span>` : '';
-    return group(k, label, `<div class="choices">${values.map((v) => `<button data-pick="${k}" value="${esc(v)}">${k === 'color' ? `<i style="--c:${COLORS[v] ?? '#94a3b8'}"></i>` : ''}${esc(names?.[v] ?? v)}<small></small></button>`).join('')}</div>`, mode);
-  });
-  const ranges = Object.entries(RANGES).map(([k, label]) => {
-    const values = [...new Set([...cards.map((c) => c[k]).filter(Boolean).map(Number), ...f[k].filter((v) => v !== null)])].sort((a, b) => a - b);
-    const select = (end, name) => `<label>${name} <select data-range="${k}" data-end="${end}" aria-label="${label} ${name.toLowerCase()}"><option value="">Any</option>${values.map((v) => `<option>${v}</option>`).join('')}</select></label>`;
-    return values.length ? group(k, label, `<div class="range">${select(0, 'From')}${select(1, 'To')}</div>`) : '';
-  });
-  const html = [...facets.slice(0, 4), ...ranges, ...facets.slice(4)].join('');
-  return html ? `${html}<div class="done"><button data-done></button></div>` : '<p class="muted">No cards are revealed in this set yet, so there is nothing to filter.</p>';
+/** Every choice there is in these cards. Kept per filter, because it only changes with the cards, and reading all keywords takes a while. */
+const choicesIn = remember(() => new Map());
+function allChoices(k) {
+  const known = choicesIn(pool());
+  if (!known.has(k)) known.set(k, [...survey(pool(), noFilters(), [k]).choices.get(k).keys()]);
+  return known.get(k);
 }
+/** The choices of a filter, plus any picked in another set, so a pick never disappears. */
+const valuesOf = (k) => [...new Set([...allChoices(k), ...state.filters[k]])];
+
+const filtersHtml = () => `<dialog id="filters" class="filters" aria-label="Filters">
+      <div class="filters-top"><h2>Filters</h2><button class="shut" data-panel aria-label="Close filters">×</button></div>
+      <div class="chips"></div>
+      <div id="sections"></div>
+      <div class="done"><button class="primary" data-done></button></div>
+    </dialog>`;
+const filtersButton = () => `<button id="filters-button" class="filters-button" data-panel aria-expanded="${state.panel}" aria-controls="filters">Filters<span id="filters-count" class="badge"></span></button>`;
+
+function filterSection(k) {
+  let body;
+  if (k in RANGES) {
+    const values = [...new Set([...pool().map((c) => c[k]).filter(Boolean).map(Number), ...state.filters[k].filter((v) => v !== null)])].sort((a, b) => a - b);
+    const select = (end, name) => `<label>${name} <select data-range="${k}" data-end="${end}" aria-label="${RANGES[k]} ${name.toLowerCase()}"><option value="">Any</option>${values.map((v) => `<option>${v}</option>`).join('')}</select></label>`;
+    body = `<div class="range">${select(0, 'From')}${select(1, 'To')}</div>`;
+  } else if (FACETS[k].search) {
+    body = `<div class="combo"><input type="text" data-combo="${k}" role="combobox" aria-expanded="false" aria-controls="list-${k}" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search ${valuesOf(k).length} ${FACETS[k].search}" aria-label="${FACETS[k].label}">
+        <div id="list-${k}" class="options" role="listbox" aria-multiselectable="true" aria-label="${FACETS[k].label}" hidden></div></div>
+        <div class="picked" data-picked="${k}"></div>`;
+  } else {
+    const { order } = FACETS[k];
+    const values = valuesOf(k).sort((a, b) => place(order, a) - place(order, b));
+    body = `<div class="choices">${values.map((v) => `<button data-pick="${k}" value="${esc(v)}">${k === 'color' ? `<i style="--c:${COLORS[v] ?? '#94a3b8'}"></i>` : ''}${esc(labelOf(k, v))}<small></small></button>`).join('')}</div>
+      ${k === 'color' ? `<div class="mode" hidden><span>Cards with</span>${[['', 'Any of these'], ['all', 'All of these']].map(([m, l]) => `<button data-mode="${m}">${l}</button>`).join('')}</div>` : ''}`;
+  }
+  return `<div class="filter" data-filter="${k}" role="group" aria-label="${filterName(k)}" tabindex="-1"><div class="filter-top"><h3>${filterName(k)}</h3>${k === FIRST_FILTER ? '' : `<button data-drop-filter="${k}" aria-label="Remove the filter ${filterName(k)}" title="Remove this filter">×</button>`}</div>${body}</div>`;
+}
+
+const shownFilters = () => [...document.querySelectorAll('#sections [data-filter]')].map((el) => el.dataset.filter);
+function renderSections() {
+  const all = panelFilters();
+  const here = (k) => facetOn(state.filters, k) || pool().some((c) => (k in RANGES ? c[k] : FACETS[k].of(c).length));
+  if (!pool().some((c) => c.name)) { $('sections').innerHTML = '<p class="muted">No cards are revealed in this set yet, so there is nothing to filter.</p>'; return; }
+  addedFilters = [...new Set([...addedFilters.filter((k) => k !== FIRST_FILTER && all.includes(k)), ...activeFilters(state.filters).filter((k) => k !== FIRST_FILTER && all.includes(k))])];
+  const scroll = $('filters').scrollTop;
+  $('sections').innerHTML = [FIRST_FILTER, ...addedFilters].filter(here).map(filterSection).join('')
+    + `<div class="more-filters" role="group" aria-label="Add a filter"><h3>Add a filter</h3><div class="choices">${all.filter((k) => k !== FIRST_FILTER && !addedFilters.includes(k) && here(k)).map((k) => `<button data-show-filter="${k}"><span aria-hidden="true">+</span> ${filterName(k)}</button>`).join('')}</div></div>`;
+  $('filters').scrollTop = scroll;
+}
+function showFilter(k) {
+  addedFilters.push(k);
+  saveAdded();
+  renderSections();
+  updatePanel(lastCards);
+  const section = document.querySelector(`[data-filter="${k}"]`);
+  section.focus({ preventScroll: true });
+  section.scrollIntoView({ block: 'nearest' });
+}
+function dropFilter(k) {
+  addedFilters = addedFilters.filter((x) => x !== k);
+  saveAdded();
+  const used = facetOn(state.filters, k);
+  state.filters[k] = noFilters()[k];
+  renderSections();
+  if (used) applyFilters(); else updatePanel(lastCards);
+  document.querySelector(`[data-show-filter="${k}"]`)?.focus({ preventScroll: true });
+}
+
+/** Opens or closes the panel. Also called after the page was drawn again, so that it stays the way it was. */
+function showFilters(open) {
+  const box = $('filters');
+  state.panel = open;
+  $('filters-button').setAttribute('aria-expanded', open);
+  if (open) {
+    renderSections();
+    updatePanel(lastCards);
+    if (!box.open) { if (PHONE.matches) box.showModal(); else box.setAttribute('open', ''); } // not show(), because that moves the keyboard focus
+  } else if (box.open) box.close();
+  markOpen();
+  updateSize();
+}
+/** Classes for style.css. Not :has(), because then every change on the page would make the browser check all of it again. */
+function markOpen() {
+  const { open } = $('filters');
+  document.querySelector('.results').classList.toggle('with-filters', open);
+  document.documentElement.classList.toggle('locked', open && PHONE.matches);
+}
+document.addEventListener('close', (e) => { // Escape, on a phone
+  if (e.target.id !== 'filters' || $('filters').open || !state.panel) return;
+  state.panel = false;
+  $('filters-button').setAttribute('aria-expanded', false);
+  markOpen();
+}, true);
+PHONE.addEventListener('change', () => { if (!$('filters')?.open) return; $('filters').close(); showFilters(true); });
 
 // ---------- search fields for long lists (traits, keywords) ----------
 const MAX_OPTIONS = 50; // draw no more than this, however long the list gets
 const plain = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ''); // "ice snow" finds "Ice-Snow"
-const labelOf = (k, v) => FACETS[k].names?.[v] ?? v;
 const comboInput = (k) => document.querySelector(`[data-combo="${k}"]`);
 
 function findOptions(k, text) {
-  const cards = pool();
-  const counts = countChoices(cards, state.filters, k);
+  const counts = survey(pool(), state.filters, [k]).choices.get(k);
   const q = plain(text);
   const order = FACETS[k].order;
   const rank = (v) => (plain(v).startsWith(q) ? 0 : v.toLowerCase().split(/[^\p{L}\p{N}]+/u).some((word) => word.startsWith(q)) ? 1 : 2);
   const n = (v) => counts.get(v) ?? 0;
-  return [...new Set([...countChoices(cards, noFilters(), k).keys(), ...state.filters[k]])]
+  return valuesOf(k)
     // Without a search, leave out choices that would find nothing.
     .filter((v) => (q ? plain(labelOf(k, v)).includes(q) : n(v) || state.filters[k].includes(v)))
     .map((v) => ({ v, n: n(v), rank: q ? rank(labelOf(k, v)) : 0 }))
@@ -87,6 +165,9 @@ function openOptions(k, active = null) {
     if (row.offsetTop < box.scrollTop) box.scrollTop = row.offsetTop;
     else if (row.offsetTop + row.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = row.offsetTop + row.offsetHeight - box.clientHeight;
   }
+  // The panel scrolls too, so make sure that the list is not below its edge
+  const below = box.getBoundingClientRect().bottom + 12 - Math.min($('filters').getBoundingClientRect().bottom, document.querySelector('.done').getBoundingClientRect().top || Infinity);
+  if (below > 0) $('filters').scrollTop += below;
 }
 function closeOptions(k) {
   const input = comboInput(k);
@@ -128,45 +209,115 @@ let lastCards = [];
 // Updates the panel in place, so the keyboard focus and scroll position stay where they are.
 function updatePanel(cards) {
   const f = state.filters;
-  const all = pool();
-  const on = activeFilters(f);
   lastCards = cards;
-  for (const k of Object.keys(FACETS)) {
-    if (FACETS[k].own) continue; // the page shows this one itself
-    if (FACETS[k].search) {
-      const box = document.querySelector(`[data-picked="${k}"]`);
-      if (box) box.innerHTML = f[k].map((v) => `<button data-unpick="${k}" value="${esc(v)}" aria-label="Remove ${esc(labelOf(k, v))}">${esc(labelOf(k, v))}<span aria-hidden="true">×</span></button>`).join('');
-      continue;
-    }
-    if (!state.panel) continue; // counting is the slowest part, so it waits until the panel is open
-    const counts = countChoices(all, f, k);
+  const chips = chipList(f);
+  document.querySelectorAll('.chips').forEach((box) => { box.innerHTML = chips.length ? `${chips.join('')}<button class="clear" data-clear="all">Clear all</button>` : ''; });
+  $('filters-count').textContent = activeFilters(f).filter((k) => !FACETS[k]?.own).reduce((sum, k) => sum + (k in RANGES ? 1 : f[k].length), 0) || '';
+  document.querySelector('[data-done]').textContent = cards.length ? `Show ${cards.length.toLocaleString('en-US')} ${cards.length === 1 ? 'card' : 'cards'}` : 'No cards match';
+  if (!state.panel) return; // counting is the slowest part, so it waits until the panel is open
+  if (activeFilters(f).some((k) => !FACETS[k]?.own && !shownFilters().includes(k))) renderSections();
+  const counts = survey(pool(), f, shownFilters().filter((k) => k in FACETS && !FACETS[k].search)).choices;
+  for (const [k, n] of counts) {
     document.querySelectorAll(`[data-pick="${k}"]`).forEach((el) => {
-      const n = counts.get(el.value) ?? 0;
       el.setAttribute('aria-pressed', f[k].includes(el.value));
-      el.querySelector('small').textContent = n;
-      el.classList.toggle('none', !n);
+      el.querySelector('small').textContent = n.get(el.value) ?? 0;
+      el.classList.toggle('none', !n.get(el.value));
     });
   }
+  document.querySelectorAll('[data-picked]').forEach((box) => { const k = box.dataset.picked; box.innerHTML = f[k].map((v) => `<button data-unpick="${k}" value="${esc(v)}" aria-label="Remove ${esc(labelOf(k, v))}">${esc(labelOf(k, v))}<span aria-hidden="true">×</span></button>`).join(''); });
+  document.querySelectorAll('.mode').forEach((el) => { el.hidden = f.color.length < 2; }); // with one color, both mean the same
   document.querySelectorAll('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.mode === 'all') === f.colorAll));
   document.querySelectorAll('[data-range]').forEach((el) => { el.value = f[el.dataset.range][el.dataset.end] ?? ''; });
-  const done = document.querySelector('[data-done]');
-  if (done) done.textContent = cards.length ? `Show ${cards.length} ${cards.length === 1 ? 'card' : 'cards'}` : 'No cards match';
-  $('filters-count').textContent = on.filter((k) => !FACETS[k]?.own).length || '';
-  const q = f.query.trim();
-  const narrowed = Boolean(on.length || q || f.show !== 'all');
-  $('chips').innerHTML = narrowed ? `${q ? filterChip('query', `Search: ${q}`) : ''}${on.map((k) => filterChip(k, filterText(f, k))).join('')}<button class="clear" data-clear="all">Clear all</button>` : '';
+  // Only offer what the chosen card types have: a Tamer has no level
+  const ofType = f.type.length ? pool().filter(matcher({ ...noFilters(), type: f.type })) : [];
+  document.querySelectorAll('[data-show-filter]').forEach((b) => { const k = b.dataset.showFilter; b.hidden = ofType.length > 0 && !ofType.some((c) => (k in RANGES ? c[k] : FACETS[k].of(c).length)); });
+  document.querySelectorAll('.more-filters').forEach((el) => { el.hidden = !el.querySelector('button:not([hidden])'); });
 }
-const filterChip = (k, text) => `<button class="filter-chip" data-clear="${k}" aria-label="Remove ${esc(text)}">${esc(text)}<span aria-hidden="true">×</span></button>`;
 
+const MOST_CHIPS = 3; // of the page's own filter: 28 sets are one button, not 28
+/** One button for each choice, so that each can be undone without the others. */
+function chipList(f) {
+  const chip = (k, text, v) => `<button class="filter-chip" data-clear="${k}" ${v === undefined ? '' : `value="${esc(v)}"`} aria-label="Remove ${esc(text)}">${esc(text)}<span aria-hidden="true">×</span></button>`;
+  return activeFilters(f).flatMap((k) => {
+    if (k in RANGES || (FACETS[k].own && f[k].length > MOST_CHIPS)) return [chip(k, filterText(f, k))];
+    return f[k].map((v, i) => chip(k, `${k === 'color' && f.colorAll && i ? 'and ' : ''}${['level', 'trait', 'keyword'].includes(k) ? `${FACETS[k].label}${k === 'level' ? ' ' : ': '}` : ''}${FACETS[k].short?.(v) ?? labelOf(k, v)}`, v));
+  });
+}
 function filterText(f, k) {
   if (k in RANGES) {
     const [from, to] = f[k];
     return `${RANGES[k]}: ${from === to ? from : from === null ? `up to ${to}` : to === null ? `${from} or more` : `${from} to ${to}`}`;
   }
-  const { label, names } = FACETS[k];
-  if (f[k].length > 1 && FACETS[k].own) return `${f[k].length} ${FACETS[k].own}`;
-  return k === 'alt' ? f[k].map((v) => names[v]).join('') : `${label}: ${f[k].map((v) => labelOf(k, v)).join(k === 'color' && f.colorAll ? ' and ' : ' or ')}`;
+  const { label, own } = FACETS[k];
+  if (f[k].length > 1 && own) return `${f[k].length} ${own}`;
+  return k === 'alt' ? labelOf(k, f[k][0]) : `${label}: ${f[k].map((v) => labelOf(k, v)).join(k === 'color' && f.colorAll ? ' and ' : ' or ')}`;
 }
+
+/** What an empty list says: which filter is in the way, and a button to take it away. "more" is extra HTML for the buttons. */
+function noMatch(more = '') {
+  const f = state.filters;
+  const q = f.query.trim();
+  const others = activeFilters(f).length + (f.show === 'all' ? 0 : 1);
+  const fixes = [...survey(pool(), f).without].sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const name = (k) => (k === 'query' ? `the search “${q}”` : k === 'show' ? 'only missing or revealed' : filterText(f, k));
+  const buttons = fixes.map(([k, n]) => `<button data-clear="${k}">Without ${esc(name(k))}<small>${n.toLocaleString('en-US')} ${n === 1 ? 'card' : 'cards'}</small></button>`);
+  if (!others) return `<strong>Nothing found for “${esc(q)}”</strong>Check the spelling, or type only a part of the name.<p class="start"><button data-clear="query">Clear the search</button>${more}</p>`;
+  return `<strong>No cards match all of this</strong>${fixes.length ? 'You would see cards again without one of these.' : 'Taking away one filter is not enough. Clear them and start again.'}
+    <p class="start">${buttons.join('')}${fixes.length ? '' : '<button data-clear="all">Clear all</button>'}${more}</p>`;
+}
+
+// ---------- search, sorting and card size ----------
+const searchHtml = (hint) => `<div class="search-row"><input type="search" id="query" aria-label="Search cards" placeholder="${hint}" value="${esc(state.filters.query)}" autocomplete="off" spellcheck="false"><button class="clear-search" data-clear="query" aria-label="Clear the search">×</button></div>`;
+
+/** One list with every order in plain words. "directions" are the words for [up, down], for those that are not simply low and high. */
+const sortHtml = (sorts, directions) => `<div class="sort"><label for="sort">Sort by</label><select id="sort">${Object.entries(sorts).flatMap(([k, label]) => {
+  const texts = directions[k] ?? [`${label}, low to high`, `${label}, high to low`];
+  return (HIGH_FIRST.includes(k) ? [1, 0] : [0, 1]).map((desc) => `<option value="${k}${desc ? '-desc' : ''}" ${state.sort === k && Number(state.desc) === desc ? 'selected' : ''}>${texts[desc]}</option>`);
+}).join('')}</select></div>`;
+
+/** A slider that looks the same in every browser, with a short text in front and a button on both sides. It is a normal range field, so the keyboard and screen readers work. */
+const sliderHtml = (id, text, label, less, more) => `<div class="slider" role="group" aria-label="${label}"><span aria-hidden="true">${text}</span><button data-slide="-1" aria-label="${less}">−</button><input type="range" id="${id}" min="0" step="1" aria-label="${label}"><button data-slide="1" aria-label="${more}">+</button></div>`;
+/** "text" is what a screen reader says instead of the bare number. */
+function setSlider(input, value, max, text) {
+  input.max = max;
+  input.value = value;
+  input.style.setProperty('--at', max ? value / max : 0);
+  input.setAttribute('aria-valuetext', text);
+  input.title = text;
+  const [less, more] = input.parentElement.querySelectorAll('button');
+  if ((value <= 0 && document.activeElement === less) || (value >= max && document.activeElement === more)) input.focus({ preventScroll: true }); // a disabled button loses the focus
+  less.disabled = value <= 0;
+  more.disabled = value >= max;
+}
+
+const sizeHtml = () => sliderHtml('size', 'Size', 'Card size', 'Smaller cards', 'Larger cards');
+/** Cards per row at a tile size. The same sum as .grid in style.css. */
+function perRow(tile, width) {
+  const gap = Math.min(12, Math.max(6, tile * 0.08));
+  return Math.floor((width + gap) / (Math.min(tile, width * 0.44) + gap) + 1e-6);
+}
+/** The sizes that make a difference on this screen, from many cards in a row to few: [[tile size, cards per row]]. */
+function sizeSteps(width) {
+  const sizes = new Map();
+  for (let tile = 50; tile <= 260; tile++) { const n = perRow(tile, width); sizes.set(n, [...(sizes.get(n) ?? []), tile]); }
+  return [...sizes].sort(([a], [b]) => b - a).map(([n, tiles]) => [tiles[Math.floor(tiles.length / 2)], n]);
+}
+function updateSize() {
+  const width = $('grid')?.parentElement.clientWidth;
+  if (!width) return;
+  const steps = sizeSteps(width);
+  const now = perRow(tileSize(), width);
+  const at = steps.findIndex(([, n]) => n <= now);
+  setSlider($('size'), at < 0 ? steps.length - 1 : at, steps.length - 1, `${now} cards in a row`);
+}
+function chooseSize(at) {
+  const steps = sizeSteps($('grid').parentElement.clientWidth);
+  const [tile] = steps[Math.max(0, Math.min(steps.length - 1, at))];
+  document.documentElement.style.setProperty('--tile', `${tile}px`);
+  storage('tile', tile);
+  updateSize();
+}
+window.addEventListener('resize', updateSize);
 
 // ---------- cards ----------
 /** "extra" is the small text at the bottom right. */
@@ -271,32 +422,34 @@ function sharedClick(t) {
   else if (d.art) openCard($('card').dataset.id, Number(d.art));
   else if ('close' in d) $('card').close();
   else if ('panel' in d) {
-    state.panel = !state.panel;
-    t.setAttribute('aria-expanded', state.panel);
-    $('filters').hidden = !state.panel;
-    if (state.panel) updatePanel(lastCards);
-  } else if (d.pick) pick(d.pick, t.value);
-  else if ('direction' in d) {
-    state.desc = !state.desc;
-    applyFilters();
-  } else if (d.option) pickOption(d.option, d.value);
+    showFilters(!state.panel);
+    $('filters-button').focus({ preventScroll: true });
+  } else if (d.showFilter) showFilter(d.showFilter);
+  else if (d.dropFilter) dropFilter(d.dropFilter);
+  else if (d.pick) pick(d.pick, t.value);
+  else if (d.slide) chooseSize(Number($('size').value) + Number(d.slide));
+  else if (d.option) pickOption(d.option, d.value);
   else if (d.combo) openOptions(d.combo);
   else if (d.unpick) {
     const group = t.closest('.filter');
     pick(d.unpick, t.value);
     (group.querySelector('[data-unpick]') ?? group).focus({ preventScroll: true }); // the pressed button is gone
   } else if ('done' in d) {
-    $('filters-button').click();
+    showFilters(false);
     document.querySelector('.active').scrollIntoView({ block: 'start' });
     $('filters-button').focus({ preventScroll: true });
   } else if ('mode' in d) {
     state.filters.colorAll = d.mode === 'all';
     applyFilters();
   } else if (d.clear) {
-    if (d.clear === 'all') state.filters = noFilters(); else state.filters[d.clear] = noFilters()[d.clear];
+    const inPanel = Boolean(t.closest('.filters'));
+    if (d.clear === 'all') state.filters = noFilters();
+    else if (t.value) state.filters[d.clear] = state.filters[d.clear].filter((v) => v !== t.value);
+    else state.filters[d.clear] = noFilters()[d.clear];
     $('query').value = state.filters.query;
     applyFilters();
-    (document.querySelector('#chips button') ?? $('filters-button')).focus({ preventScroll: true }); // the pressed button is gone
+    if (d.clear === 'query') $('query').focus({ preventScroll: true });
+    else ((inPanel ? document.querySelector('#filters .chips button') ?? document.querySelector('#filters [data-panel]') : document.querySelector('.active .chips button')) ?? $('filters-button')).focus({ preventScroll: true }); // the pressed button is gone
   } else return false;
   return true;
 }
@@ -308,17 +461,14 @@ function pick(k, value) {
 let typingTimer;
 document.addEventListener('input', (e) => {
   const { id, value, dataset: d } = e.target;
-  if (id === 'size') {
-    document.documentElement.style.setProperty('--tile', `${value}px`);
-    storage('tile', value);
-  } else if (id === 'query') {
+  if (id === 'size') chooseSize(Number(value));
+  else if (id === 'query') {
     state.filters.query = value;
     clearTimeout(typingTimer);
     if (TYPING_PAUSE) typingTimer = setTimeout(applyFilters, TYPING_PAUSE); else applyFilters();
   } else if (id === 'sort') {
-    // The direction carries over, except that reveal dates start with the newest and prices with the highest.
-    state.desc = HIGH_FIRST.includes(value) || (!HIGH_FIRST.includes(state.sort) && state.desc);
-    state.sort = value;
+    const [sort, desc] = value.split('-');
+    Object.assign(state, { sort, desc: desc === 'desc' });
     applyFilters();
   } else if (d.combo) openOptions(d.combo);
   else if (d.range) {
@@ -329,11 +479,18 @@ document.addEventListener('input', (e) => {
     applyFilters();
   }
 });
+let pressing = false;
 document.addEventListener('mousedown', (e) => {
+  pressing = true;
   if (e.target.closest('.options')) e.preventDefault(); // keep the focus in the search field
 });
-document.addEventListener('focusout', (e) => {
-  if (e.target.dataset?.combo) closeOptions(e.target.dataset.combo);
+document.addEventListener('mouseup', () => { pressing = false; });
+document.addEventListener('focusout', ({ target }) => {
+  const k = target.dataset?.combo;
+  if (!k) return;
+  const close = () => { if (document.activeElement !== target) closeOptions(k); };
+  // Closing the list can move what is below it, so wait until the click on that is over
+  if (pressing) document.addEventListener('mouseup', () => setTimeout(close), { once: true }); else close();
 });
 /** Keys for the search fields and the card details. Returns true if the page has nothing left to do. */
 function sharedKey(e) {

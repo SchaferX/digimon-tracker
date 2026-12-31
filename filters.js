@@ -6,12 +6,48 @@ const COLORS = { Red: '#e6002e', Blue: '#2a93d1', Yellow: '#f6d41b', Green: '#00
 const remember = (work) => { const done = new WeakMap(); return (c) => { if (!done.has(c)) done.set(c, work(c)); return done.get(c); }; };
 const keywords = remember((c) => [...new Set((c.text ?? []).flatMap(([, text]) => [...text.matchAll(/<([^<>]+)>/g)]
   .map((m) => m[1].replace(/\(.*\)|\[.*\]/g, '').replace(/\s(up to )?[+-]? ?\d+/g, '').trim())).filter(Boolean))]); // "De-Digivolve 4" is "De-Digivolve"
-const searchText = remember((c) => [c.n, c.name, c.jp, c.type, c.artist, c.source?.name, ...(c.traits ?? []), ...(c.text ?? []).flat()].filter(Boolean).join('\n').toLowerCase());
+/** Text as plain words with a space around them, so that "omnimon x antibody" finds "Omnimon (X Antibody)". */
+const words = (text) => ` ${text.toLowerCase().replace(/['’]/g, '').replace(/[\0-\x2f\x3a-\x60\x7b-\xbf\u2000-\u206f\u3000-\u303f\u30fb\uff01-\uff0f\uff1a-\uff20]+/g, ' ').trim()} `; // a plain list of punctuation: \p{L} takes several times as long for all cards
+const searchText = remember((c) => words([c.n, c.name, c.jp, c.type, ...(c.colors ?? []), c.level && `level ${c.level}`, c.artist, c.source?.name, ...(c.traits ?? []), ...(c.text ?? []).flat()].filter(Boolean).join('\n')));
+/** Prepares the search a little at a time while the browser has nothing to do, so that the first letter somebody types is not slow. */
+function warmUp(cards, at = 0) {
+  if (at < cards.length) setTimeout(() => { const end = performance.now() + 8; while (at < cards.length && performance.now() < end) searchText(cards[at++]); warmUp(cards, at); }, 30);
+}
+/** A card number without the zeros in front: "BT07-002" and "bt7-2" are both "bt7-2". */
+const shortNumber = (n) => n.toLowerCase().replace(/(^[a-z]+|-)0+(?=\d)/g, '$1');
+const ownNumber = remember((c) => shortNumber(c.n));
+
+/** Prepares a search. Every word has to be somewhere on the card, in any order. Card numbers and sets can be written in different ways. */
+function searcher(query) {
+  const checks = [];
+  const rest = query.toLowerCase()
+    // BT7-002, bt07-2, BT-07-002, BT7 002 or P-35. While typing, "bt7-0" already finds BT7-001 and so on.
+    .replace(/(?<![\p{L}\p{N}])([a-z]{1,4})-?(\d{1,2})(?:-(\d{1,3})|\s+(\d{2,3}))(?![\p{L}\p{N}])/gu, (_, kind, set, a, b) => {
+      const number = shortNumber(`${kind}${set}-${a ?? b}`);
+      const start = `${kind}${Number(set)}-${a ?? b}`;
+      checks.push((c) => ownNumber(c) === number || c.n.toLowerCase().startsWith(start));
+      return ' ';
+    })
+    // A set (BT-07, ex5), or a card without a set (P-35)
+    .replace(/(?<![\p{L}\p{N}])([a-z]{1,4})(-?)(\d{1,3})(?![\p{L}\p{N}-])/gu, (all, kind, dash, n) => {
+      if (kind === 'lv') return ` level ${n} `;
+      const [set, number, word] = [`${kind}${Number(n)}-`, `${kind}-${Number(n)}`, words(all)];
+      checks.push((c) => ownNumber(c).startsWith(set) || ownNumber(c) === number || c.n.toLowerCase().startsWith(all) || searchText(c).includes(word));
+      return ' ';
+    })
+    .replace(/(?<![\p{L}\p{N}])(?:level|lv\.?)\s*(\d)(?![\p{L}\p{N}])/gu, (_, n) => {
+      checks.push((c) => searchText(c).includes(` level ${n} `));
+      return ' ';
+    });
+  // Numbers have to be a whole word, or "6" would find every "6000".
+  for (const word of new Set(words(rest).split(' ').filter(Boolean))) checks.push(/^\d+$/.test(word) ? (c) => searchText(c).includes(` ${word} `) : (c) => searchText(c).includes(word));
+  return (c) => checks.every((check) => check(c));
+}
 const oneOrNone = (v) => (v ? [v] : []);
 const FACETS = {
   color: { label: 'Color', of: (c) => c.colors ?? [], order: Object.keys(COLORS) },
-  type: { label: 'Type', of: (c) => (c.type === 'Dual' ? ['Digimon', 'Option', 'Dual'] : c.type === 'Ace' ? ['Digimon', 'Ace'] : oneOrNone(c.type)), order: ['Digi-Egg', 'Digimon', 'Tamer', 'Option', 'Dual', 'Ace'] },
-  rarity: { label: 'Rarity', of: (c) => oneOrNone(c.rarity), order: ['C', 'U', 'R', 'SR', 'UR', 'SEC', 'P'] },
+  type: { label: 'Card type', of: (c) => (c.type === 'Dual' ? ['Digimon', 'Option', 'Dual'] : c.type === 'Ace' ? ['Digimon', 'Ace'] : oneOrNone(c.type)), order: ['Digi-Egg', 'Digimon', 'Tamer', 'Option', 'Dual', 'Ace'] },
+  rarity: { label: 'Rarity', of: (c) => oneOrNone(c.rarity), order: ['C', 'U', 'R', 'SR', 'UR', 'SEC', 'P'], names: { C: 'Common (C)', U: 'Uncommon (U)', R: 'Rare (R)', SR: 'Super rare (SR)', UR: 'Ultimate rare (UR)', SEC: 'Secret rare (SEC)', P: 'Promo (P)' } },
   level: { label: 'Level', of: (c) => oneOrNone(c.level), order: ['2', '3', '4', '5', '6', '7'] },
   alt: { label: 'Alternate art', of: (c) => (c.art?.length > 1 ? ['yes'] : []), names: { yes: 'Has alternate art' } },
   trait: { label: 'Trait', of: (c) => c.traits ?? [], search: 'traits' }, // "search" makes it a search field, for lists too long for buttons
@@ -23,31 +59,50 @@ const noFilters = () => ({ show: 'all', query: '', colorAll: false, ...Object.fr
 const facetOn = (f, k) => f[k].some((v) => v !== null);
 const activeFilters = (f) => [...Object.keys(FACETS), ...Object.keys(RANGES)].filter((k) => facetOn(f, k));
 
-/** Prepares a check for one set of filters. Much faster than preparing it again for every card. */
-function matcher(f) {
-  const q = f.query.trim().toLowerCase();
-  const on = activeFilters(f).map((k) => {
+/** One check for each filter in use, as [name, check]. An unrevealed card has no details to compare, so it fails every filter except a search for its number. */
+function checksOf(f) {
+  const checks = activeFilters(f).map((k) => {
     if (k in RANGES) {
       const [from, to] = [f[k][0] ?? -Infinity, f[k][1] ?? Infinity];
-      return (c) => { const value = c[k] ? Number(c[k]) : NaN; return value >= from && value <= to; };
+      return [k, (c) => { const value = c[k] ? Number(c[k]) : NaN; return value >= from && value <= to; }];
     }
     const { of } = FACETS[k];
     const picked = f[k];
-    return k === 'color' && f.colorAll ? (c) => { const has = of(c); return picked.every((v) => has.includes(v)); } : (c) => of(c).some((v) => picked.includes(v));
+    return [k, k === 'color' && f.colorAll ? (c) => { const has = of(c); return picked.every((v) => has.includes(v)); } : (c) => of(c).some((v) => picked.includes(v))];
   });
-  return (c) => {
-    if (c.name ? f.show === 'missing' : f.show === 'revealed' || on.length) return false; // an unrevealed card has no details to compare
-    return on.every((check) => check(c)) && (!q || searchText(c).includes(q));
-  };
+  if (f.show !== 'all') checks.unshift(['show', (c) => Boolean(c.name) === (f.show === 'revealed')]);
+  if (f.query.trim()) checks.push(['query', searcher(f.query)]); // the slowest one goes last
+  return checks;
+}
+/** Prepares a check for one set of filters. Much faster than preparing it again for every card. */
+function matcher(f) {
+  const checks = checksOf(f);
+  return (c) => checks.every(([, check]) => check(c));
 }
 const matches = (c, f) => matcher(f)(c);
 
-// How many cards each choice of a filter gives, with all the other filters still applied.
-function countChoices(cards, f, k) {
-  const match = matcher(k === 'color' && f.colorAll ? f : { ...f, [k]: [] });
-  const counts = new Map();
-  for (const c of cards) if (match(c)) for (const v of new Set(FACETS[k].of(c))) counts.set(v, (counts.get(v) ?? 0) + 1);
-  return counts;
+/**
+ * Counts everything the page wants to know in one go, because going through all cards once for each filter is slow on a phone.
+ * "choices" = for each filter in "keys", how many cards each choice gives with all the other filters still applied.
+ * "without" = how many cards there would be without one filter. Only filters that hide something are in it.
+ */
+function survey(cards, f, keys = []) {
+  const checks = checksOf(f);
+  const choices = new Map(keys.map((k) => [k, new Map()]));
+  const without = new Map();
+  const count = (c, k) => { const counts = choices.get(k); for (const v of new Set(FACETS[k].of(c))) counts.set(v, (counts.get(v) ?? 0) + 1); };
+  let total = 0;
+  for (const c of cards) {
+    let failed = null;
+    let fails = 0;
+    for (const [k, check] of checks) if (!check(c)) { failed = k; if (++fails > 1) break; }
+    if (!fails) { total++; for (const k of keys) count(c, k); }
+    if (fails !== 1) continue;
+    without.set(failed, (without.get(failed) ?? 0) + 1);
+    if (choices.has(failed) && !(failed === 'color' && f.colorAll)) count(c, failed); // with "All of these", another color only narrows it down
+  }
+  for (const [k, n] of without) without.set(k, n + total);
+  return { total, choices, without };
 }
 
 // Filters as the part of a link after "?", such as color=Red,Black&cost=3-7, and back again.

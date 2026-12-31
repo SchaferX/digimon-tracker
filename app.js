@@ -4,6 +4,7 @@ const KIND_NAMES = { BT: 'Booster', EX: 'Extra booster', ST: 'Starter deck', AD:
 const DATE_SOURCES = { official: 'Confirmed by Bandai', retailer: 'From retailer listings', wiki: 'From the wiki, not confirmed', manual: 'Entered by hand' };
 const NEW_FOR_DAYS = 3;
 const SORTS = { number: 'Number', revealed: 'Reveal date', level: 'Level', cost: 'Play cost', dp: 'DP', ...(PRICES && { price: 'Price' }) };
+const DIRECTIONS = { revealed: ['Oldest reveals first', 'Newest reveals first'] };
 const TYPING_PAUSE = 0; // few enough cards to search on every key
 
 const revealed = (set) => set.cards.filter((c) => c.name);
@@ -40,10 +41,11 @@ function ago(iso) {
 
 // ---------- timeline ----------
 function renderTop() {
+  const at = document.activeElement.closest?.('#kinds, #timeline')?.id; // drawing them again would lose the keyboard focus
   $('checked').textContent = window.DCG_CHECKED ? `Last checked for new cards ${ago(window.DCG_CHECKED)}` : '';
   $('kinds').innerHTML = Object.entries(KINDS).map(([k, label]) => `<button data-kind="${k}" aria-pressed="${state.kind === k}">${label}</button>`).join('');
 
-  const dated = SETS.filter((s) => s.date);
+  const dated = visibleSets().filter((s) => s.date); // the timeline starts and ends with a set, so there are no empty months around them
   const index = (iso) => { const [y, m] = iso.split('-').map(Number); return y * 12 + m - 1; };
   const from = Math.min(...dated.map((s) => index(s.date)));
   const to = Math.max(...dated.map((s) => index(s.date)));
@@ -57,6 +59,15 @@ function renderTop() {
   const undated = visibleSets().filter((s) => !s.date && s.kind !== 'PROMO');
   if (undated.length) html += `<div class="month busy"><h3>Date TBA</h3><div class="sets">${undated.map(chip).join('')}</div></div>`;
   $('timeline').innerHTML = html;
+  if (at) document.querySelector(at === 'kinds' ? '#kinds [aria-pressed=true]' : '#timeline [aria-current=true]')?.focus({ preventScroll: true });
+  showCurrent();
+}
+/** Scrolls the timeline, and not the page, to the chosen set if it is not completely in view. */
+function showCurrent() {
+  const box = document.querySelector('.timeline');
+  const chosen = box.querySelector('.set-chip[aria-current=true]')?.getBoundingClientRect();
+  const { left, right, width } = box.getBoundingClientRect();
+  if (chosen && (chosen.left < left || chosen.right > right)) box.scrollLeft += chosen.left - left - (width - chosen.width) / 2;
 }
 
 function chip(s) {
@@ -87,7 +98,6 @@ function renderSet() {
     const have = s.cards.filter((c) => c.rarity === r).length;
     return `<div><span><b>${r}</b>${have}/${count}</span><span class="bar"><i style="width:${Math.min(100, (have / count) * 100)}%"></i></span></div>`;
   }).join('');
-  const option = (value, label, selected) => `<option value="${value}" ${selected ? 'selected' : ''}>${label}</option>`;
 
   $('set').className = `panel kind-${s.kind}`;
   $('set').innerHTML = `
@@ -118,18 +128,22 @@ function renderSet() {
     ${s.cards.length ? `
     <div class="map" aria-hidden="true">${s.cards.map((c) => `<a data-jump="${c.id}" title="${c.n}${c.name ? ` ${esc(c.name)}` : ' not revealed'}" ${c.name ? `class="on" style="${colorVars(c)}"` : ''}></a>`).join('')}</div>
     <div class="tools">
-      <div class="search-row"><input type="search" id="query" aria-label="Search cards" placeholder="Search ${s.kind === 'PROMO' ? 'promos' : s.code} by name, trait or effect" value="${esc(state.filters.query)}"></div>
-      <div class="segmented" role="group" aria-label="Show cards">${['all', 'revealed', 'missing'].map((k) => `<button data-show="${k}"></button>`).join('')}</div>
-      <button id="filters-button" class="filters-button" data-panel aria-expanded="${state.panel}" aria-controls="filters">Filters<span id="filters-count" class="badge"></span></button>
-      <div class="sort"><label for="sort">Sort by</label><select id="sort">${Object.entries(SORTS).map(([k, label]) => option(k, label, state.sort === k)).join('')}</select><button id="direction" data-direction></button></div>
-      <label class="size">Size <input type="range" id="size" min="50" max="260" step="10" value="${tileSize()}"></label>
+      <div class="tool-row">${searchHtml(`Name, trait or effect in ${s.kind === 'PROMO' ? 'promos' : s.code}`)}
+      <div class="segmented" role="group" aria-label="Show cards">${['all', 'revealed', 'missing'].map((k) => `<button data-show="${k}"></button>`).join('')}</div></div>
+      ${filtersButton()}
+      ${sortHtml(SORTS, DIRECTIONS)}
     </div>
-    <section id="filters" class="filters" aria-label="Filters" ${state.panel ? '' : 'hidden'}>${filterPanel()}</section>
-    <div class="active"><p id="match-count" role="status"></p><div id="chips"></div></div>
-    <p id="legend" class="legend" hidden>Revealed in the last ${NEW_FOR_DAYS} days</p>
-    <div id="grid" class="grid"></div>` : `
+    <div class="results">${filtersHtml()}
+      <div class="list">
+        <div class="active"><p id="match-count" role="status"></p><div class="chips"></div>${sizeHtml()}</div>
+        ${s.cards.some((c) => c.name && isNew(c)) ? `<p class="legend">Revealed in the last ${NEW_FOR_DAYS} days</p>` : ''}
+        <div id="grid" class="grid"></div>
+      </div>
+    </div>` : `
     <div class="empty" style="margin-top:22px"><strong>No card list yet</strong>This set has been announced, but there are no card numbers to track. They will show up here after an update.</div>`}`;
-  if ($('grid')) renderGrid();
+  if (!$('grid')) return;
+  renderGrid();
+  showFilters(state.panel);
 }
 
 // The products the promo cards come from, in the order of the list.
@@ -152,17 +166,15 @@ function updateFilters(cards) {
     b.textContent = totals[b.dataset.show];
     b.setAttribute('aria-pressed', b.dataset.show === f.show);
   });
-  $('legend').hidden = !cards.some((c) => c.name && isNew(c));
-  const direction = state.sort === 'revealed' ? ['Oldest first', 'Newest first'] : ['Low to high', 'High to low'];
-  $('direction').innerHTML = `<span aria-hidden="true">${state.desc ? '↓' : '↑'}</span>${direction[Number(state.desc)]}`;
-  $('direction').title = `Switch to ${direction[Number(!state.desc)].toLowerCase()}`;
+  updateSize();
 
   const q = f.query.trim();
   const narrowed = Boolean(on.length || q || f.show !== 'all');
   // A search for a card number works on unrevealed cards too, so it needs no note.
-  const byNumber = !on.length && all.some((c) => c.n.toLowerCase().includes(q.toLowerCase()));
-  const hidden = f.show === 'revealed' || byNumber ? 0 : all.filter((c) => !c.name && !matches(c, f)).length;
-  $('match-count').innerHTML = narrowed ? `<b>${cards.length}</b> ${cards.length === 1 ? 'card matches' : 'cards match'}${hidden ? ` <span class="muted">${hidden} unrevealed ${hidden === 1 ? 'card is' : 'cards are'} hidden</span>` : ''}` : '';
+  const byNumber = !on.length && cards.some((c) => !c.name);
+  const hidden = !narrowed || f.show === 'revealed' || byNumber ? 0 : all.filter((c) => !c.name && !matches(c, f)).length;
+  // Always there, so that the cards do not move down when the first filter is chosen
+  $('match-count').innerHTML = `<b>${cards.length}</b> ${cards.length === 1 ? 'card' : 'cards'}${hidden ? ` <span class="muted">${hidden} unrevealed hidden</span>` : ''}`;
 }
 
 function applyFilters() {
@@ -179,9 +191,16 @@ function renderGrid() {
   const grouped = current().kind === 'LM' && state.sort === 'number' && !state.desc;
   const heading = (c, i) => (grouped && (i === 0 || c.reprint !== cards[i - 1].reprint)
     ? `<h3 class="group">${c.reprint ? 'Reprints with new art' : 'New cards'}<span>${cards.filter((x) => x.reprint === c.reprint).length}</span></h3>` : '');
-  $('grid').innerHTML = cards.map((c, i) => heading(c, i) + tile(c)).join('') || `<strong>No cards match</strong>${f.show === 'missing' && activeFilters(f).length
-    ? 'Unrevealed cards have no details yet, so filters cannot find them.' : 'Try a different search or clear the filters.'}`;
+  $('grid').innerHTML = cards.map((c, i) => heading(c, i) + tile(c)).join('') || nothingHere();
   updateFilters(cards);
+}
+
+function nothingHere() {
+  const f = state.filters;
+  if (f.show === 'missing' && !pool().some((c) => !c.name)) return '<strong>Nothing is missing</strong>Every card of this set is revealed.<p class="start"><button data-clear="show">Show all cards</button></p>';
+  if (f.show === 'missing' && activeFilters(f).length) return '<strong>Unrevealed cards have no details yet</strong>Filters cannot find them. Only their numbers are known.<p class="start"><button data-clear="show">Show all cards</button><button data-clear="all">Clear the filters</button></p>';
+  if (f.show === 'revealed' && !pool().some((c) => c.name)) return '<strong>No cards are revealed yet</strong>They show up here as soon as they are.<p class="start"><button data-clear="show">Show the empty places</button></p>';
+  return noMatch(`<a class="plain" href="database.html#?${esc(filtersToLink({ ...f, show: 'all' }).join('&'))}">Search in all sets</a>`);
 }
 
 function tile(c, compact) {
@@ -268,4 +287,4 @@ function fromHash() {
 window.addEventListener('hashchange', fromHash);
 renderLatest();
 fromHash();
-document.querySelector('.set-chip[aria-current=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+

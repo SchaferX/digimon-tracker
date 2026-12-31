@@ -78,7 +78,7 @@ function renderPage() {
       <p class="lead">What the cards inside are worth, next to what the sealed product costs. Type what you pay to see the result for your price. Choose a set to see its cards.</p>
       <div class="list-tools">
         <div class="segmented" role="group" aria-label="Kind of set">${Object.entries(GROUPS).filter(([k]) => k === 'ALL' || ITEMS.some((item) => item.kind === k)).map(([k, label]) => `<button data-group="${k}">${label}</button>`).join('')}</div>
-        <label>Sort <select id="set-order">${Object.entries(SORTS).map(([k, label]) => `<option value="${k}">${label}</option>`).join('')}</select></label>
+        <label>Sort by <select id="set-order">${Object.entries(SORTS).map(([k, label]) => `<option value="${k}">${label}</option>`).join('')}</select></label>
         <p id="count" class="muted" aria-live="polite"></p>
       </div>
       <div id="forecast" class="scroll" role="region" aria-label="Sets and their value" tabindex="0"></div>

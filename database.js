@@ -10,15 +10,16 @@ function renderPage() {
   $('count').textContent = `${number(CARDS.length)} cards from ${SETS.size} sets`;
   $('cards').innerHTML = listHtml();
   renderGrid();
+  showFilters(state.panel);
 }
 
 const tile = (c) => cardTile(c, `<span class="extra">${moreArt(c)}${esc(c.rarity)}</span>`);
 function startScreen() {
   const newest = dated.filter((s) => s.date <= today).at(-1);
-  return `<strong>Search for a card, or choose a set</strong>You can also start with one of these.
+  return `<strong>Search for a card, choose a set or add a filter</strong>You can also start with one of these.
     <p class="start">${newest ? `<button data-pickset="${newest.code}">Newest set: ${esc(setName(newest))}</button>` : ''}<button data-all>All ${number(CARDS.length)} cards</button></p>`;
 }
-const nothingFound = () => '<strong>No cards match</strong>Try a different search, or clear the filters.';
+const nothingFound = () => noMatch();
 const cardWord = (n) => (n === 1 ? 'card' : 'cards');
 const pageClick = () => false;
 const pageLink = () => [];

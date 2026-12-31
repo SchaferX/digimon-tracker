@@ -44,6 +44,7 @@ function renderPage() {
   if (open) $('folders').scrollLeft = open.offsetLeft - (innerWidth - open.offsetWidth) / 2; // on a phone the folders are one row that scrolls
   renderForm();
   renderGrid();
+  showFilters(state.panel); // after the cards are known, because the choices come from them
   renderBulk();
 }
 
@@ -124,7 +125,6 @@ function renderBar() {
 
 /** Called after the list is drawn: leaves out the parts of the toolbar that have nothing to work on. */
 function drawn() {
-  $('cards').classList.toggle('starting', isStart());
   $('cards').classList.toggle('bare', !cards.length);
   renderDash();
   if (!guest && state.mode === 'look' && state.tab !== 'missing' && state.cards.length) $('pages-top').insertAdjacentHTML('beforebegin', $('pick') ? '' : '<button id="pick" class="plain" data-pick-mode>Select cards</button>');
@@ -178,7 +178,7 @@ function startScreen() {
   return `<div class="set-progress">${started.map(({ s, have }) => `<button data-pickset="${s.code}"><b>${esc(setName(s))}</b><span>${number(have)} of ${number(s.cards.length)}</span>${bar(have, s.cards.length)}</button>`).join('')}</div>`;
 }
 function nothingFound() {
-  if (cards.length) return state.tab === 'missing' && state.mode !== 'add' && state.filters.set.length === 1 && !state.filters.query.trim() && activeFilters(state.filters).length === 1 ? `<strong>Set complete</strong>${guest ? 'This collection has' : 'You own'} every card of this set.` : '<strong>No cards match</strong>Try a different search, or clear the filters.';
+  if (cards.length) return state.tab === 'missing' && state.mode !== 'add' && state.filters.set.length === 1 && !state.filters.query.trim() && activeFilters(state.filters).length === 1 ? `<strong>Set complete</strong>${guest ? 'This collection has' : 'You own'} every card of this set.` : noMatch();
   if (guest) return `<strong>${state.tab === 'wish' ? 'The wishlist is empty' : state.folder ? 'This folder is empty' : 'No cards yet'}</strong>`;
   const [title, text] = state.tab === 'wish' ? ['Your wishlist is empty', 'Add the cards you are looking for. They do not count as owned.'] : state.folder ? ['This folder is empty', `Add new cards to it, or select cards in another folder and move them here.`] : ['Add your first cards', 'Choose a set, then tap + for every copy you own.'];
   return `<strong>${title}</strong>${text}<p class="start"><button class="primary" data-add>Add cards</button></p>`;
@@ -285,7 +285,7 @@ const deckName = (deck) => (SETS.has(deck.code) ? setName(SETS.get(deck.code)) :
 function renderListResult() {
   const { list, unknown } = readList(state.text);
   $('list-result').innerHTML = !state.text.trim() ? '' : `<div class="head-row"><p role="status">${list.length ? `Found <b>${plural(countIn(list), 'card')}</b>, ${number(list.length)} different` : 'No card numbers found yet. They look like BT7-002.'}</p>${list.length ? addButton(list) : ''}</div>
-    ${unknown.length ? `<div class="unknown"><p><b>${plural(unknown.length, 'line was', 'lines were')} not recognized and will be left out:</b></p><ul>${unknown.slice(0, 10).map((line) => `<li>${esc(line.slice(0, 80))}</li>`).join('')}</ul>${unknown.length > 10 ? `<p>And ${number(unknown.length - 10)} more.</p>` : ''}</div>` : ''}
+    ${unknown.length ? `<div class="not-read"><p><b>${plural(unknown.length, 'line was', 'lines were')} not recognized and will be left out:</b></p><ul>${unknown.slice(0, 10).map((line) => `<li>${esc(line.slice(0, 80))}</li>`).join('')}</ul>${unknown.length > 10 ? `<p>And ${number(unknown.length - 10)} more.</p>` : ''}</div>` : ''}
     ${list.length ? `<p class="muted">All of these are added as regular cards. For special versions, open the card afterwards.</p>${previewCards(list)}` : ''}`;
 }
 function addBulk() {

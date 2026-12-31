@@ -3,8 +3,8 @@
 // renderPage(), tile(c), startScreen(), nothingFound(), cardWord(amount), pageClick(button), pageLink() and readPageLink(params) = its own part of the address.
 const TYPING_PAUSE = 120; // searching on every key would feel slow on a phone
 const PER_PAGE = 120; // the largest set has 115 cards, so every set fits on one page. Also fills rows of 2, 3, 4, 5, 6, 8 and 10
-const SORTS = { set: 'Release', number: 'Card number', name: 'Name', level: 'Level', cost: 'Play cost', dp: 'DP', ...(PRICES && { price: 'Price' }) };
-const DIRECTIONS = { set: ['Newest first', 'Oldest first'], name: ['A to Z', 'Z to A'] };
+const SORTS = { set: 'Release', number: 'Number', name: 'Name', level: 'Level', cost: 'Play cost', dp: 'DP', ...(PRICES && { price: 'Price' }) };
+const DIRECTIONS = { set: ['Newest first', 'Oldest first'], name: ['Name, A to Z', 'Name, Z to A'] };
 const FORM_OF_LEVEL = { 2: 'In-Training', 3: 'Rookie', 4: 'Champion', 5: 'Ultimate', 6: 'Mega', 7: 'Mega' }; // the wiki only writes the form down when it is another one
 
 // ---------- cards ----------
@@ -19,7 +19,7 @@ const isDigimon = (c) => ['Digimon', 'Digi-Egg', 'Dual', 'Ace'].includes(c.type)
 Object.assign(FACETS, {
   form: { label: 'Form', of: (c) => c.form ?? (isDigimon(c) ? oneOrNone(FORM_OF_LEVEL[c.level]) : []), order: ['In-Training', 'Rookie', 'Champion', 'Ultimate', 'Mega', 'Armor Form', 'Hybrid', 'Stnd.', 'Sup.', 'Ult.', 'God', 'D-Reaper', 'Eater', 'Appmon', 'Unknown'] },
   limit: { label: 'Deck limit', of: (c) => oneOrNone(c.limit), order: Object.keys(LIMITS), names: LIMITS },
-  set: { label: 'Set', of: (c) => [c.set], own: 'sets', order: newestFirst.map((s) => s.code), names: Object.fromEntries(newestFirst.map((s) => [s.code, setName(s)])) },
+  set: { label: 'Set', of: (c) => [c.set], own: 'sets', short: (v) => (SETS.get(v).date ? v : SETS.get(v).name), order: newestFirst.map((s) => s.code), names: Object.fromEntries(newestFirst.map((s) => [s.code, setName(s)])) },
 });
 
 const KINDS = [['BT', 'Boosters'], ['EX', 'Extra boosters'], ['ST', 'Starter decks'], ['', 'Promos and others']];
@@ -29,26 +29,28 @@ const setsOfKind = (kind) => newestFirst.filter((s) => kindOf(s.code) === kind).
 const number = (n) => n.toLocaleString('en-US');
 
 /** What every list starts with. "all" means the visitor asked for every card. */
-const listState = () => ({ filters: noFilters(), all: false, sort: 'set', desc: false, page: 1, panel: false, setPanel: false, several: false, shown: [], cards: [] });
+const listState = () => ({ filters: noFilters(), all: false, sort: 'set', desc: false, page: 1, panel: false, setPanel: false, shown: [], cards: [] });
 const nothingAsked = () => !state.all && !state.filters.query.trim() && !activeFilters(state.filters).length;
 
 // ---------- list ----------
-/** The toolbar, filters and cards. Call renderGrid() after putting it in the page. */
+/** The toolbar, filters and cards. Call renderGrid() and then showFilters(state.panel) after putting it in the page. */
 const listHtml = () => `
     <div class="tools">
-      <div class="search-row"><input type="search" id="query" aria-label="Search cards" placeholder="Search by name, number, trait or effect" value="${esc(state.filters.query)}"></div>
+      ${searchHtml('Name, number, trait or effect')}
       <div class="set-row">
         <button id="sets-button" class="sets-button" data-sets aria-expanded="${state.setPanel}" aria-controls="sets"></button>
         <section id="sets" class="set-panel" aria-label="Choose sets" ${state.setPanel ? '' : 'hidden'}>${setPanel()}</section>
       </div>
-      <button id="filters-button" class="filters-button" data-panel aria-expanded="${state.panel}" aria-controls="filters">Filters<span id="filters-count" class="badge"></span></button>
-      <div class="sort"><label for="sort">Sort by</label><select id="sort">${Object.entries(SORTS).map(([k, label]) => `<option value="${k}" ${state.sort === k ? 'selected' : ''}>${label}</option>`).join('')}</select><button id="direction" data-direction></button></div>
-      <label class="size">Size <input type="range" id="size" min="50" max="260" step="10" value="${tileSize()}"></label>
+      ${filtersButton()}
+      ${sortHtml(SORTS, DIRECTIONS)}
     </div>
-    <section id="filters" class="filters" aria-label="Filters" ${state.panel ? '' : 'hidden'}>${filterPanel()}</section>
-    <div class="active"><p id="match-count" role="status"></p><div id="chips"></div><div id="pages-top" class="pager"></div></div>
-    <div id="grid" class="grid"></div>
-    <nav id="pages" class="pager" aria-label="Result pages"></nav>`;
+    <div class="results">${filtersHtml()}
+      <div class="list">
+        <div class="active"><p id="match-count" role="status"></p><div class="chips"></div><div id="pages-top" class="pager"></div>${sizeHtml()}</div>
+        <div id="grid" class="grid"></div>
+        <nav id="pages" class="pager" aria-label="Result pages"></nav>
+      </div>
+    </div>`;
 
 function renderGrid() {
   const { filters: f, sort, desc } = state;
@@ -62,9 +64,8 @@ function renderGrid() {
 
   updatePanel(start ? pool() : state.cards);
   updateSets();
-  const direction = DIRECTIONS[sort] ?? ['Low to high', 'High to low'];
-  $('direction').innerHTML = `<span aria-hidden="true">${desc ? '↓' : '↑'}</span>${direction[Number(desc)]}`;
-  $('direction').title = `Switch to ${direction[Number(!desc)].toLowerCase()}`;
+  $('cards').classList.toggle('starting', start); // sorting and size have nothing to work on yet
+  updateSize();
   drawn();
 }
 
@@ -103,8 +104,7 @@ function setPanel() {
     const s = SETS.get(code);
     return `<button data-pickset="${code}" title="${esc(setName(s))}"><b>${s.date ? code : esc(s.name)}</b>${s.date ? `<span>${esc(s.name)}</span>` : ''}<small></small></button>`;
   };
-  return `<div class="set-top"><div class="segmented" role="group" aria-label="How many sets"><button data-several="">One set</button><button data-several="1">Several sets</button></div>
-      <button class="clear" data-all>All sets</button><button class="clear" data-sets>Close</button></div>
+  return `<div class="set-top"><p>Choose one or more sets</p><button class="clear" data-all>All sets</button><button class="primary" data-sets>Done</button></div>
     <div class="set-list">${KINDS.map(([kind, label]) => `<div role="group" aria-label="${label}"><h3>${label}<button class="clear" data-kind="${kind}"></button></h3><div class="set-options">${setsOfKind(kind).map(option).join('')}</div></div>`).join('')}</div>`;
 }
 // Updated in place, so the list keeps its scroll position.
@@ -114,18 +114,14 @@ function updateSets() {
   const text = !names.length ? (isStart() ? 'Choose a set' : 'All sets') : names.length === 1 ? names[0] : `${names.length} sets: ${picked.map((code) => (SETS.get(code).date ? code : SETS.get(code).name)).join(', ')}`;
   $('sets-button').innerHTML = `<span class="muted">Set</span><b>${esc(text)}</b><i aria-hidden="true"></i>`;
   if (!state.setPanel) return;
-  const counts = countChoices(pool(), state.filters, 'set');
+  const counts = survey(pool(), state.filters, ['set']).choices.get('set');
   document.querySelectorAll('#sets [data-pickset]').forEach((el) => {
     const n = counts.get(el.dataset.pickset) ?? 0;
     el.setAttribute('aria-pressed', picked.includes(el.dataset.pickset));
     el.querySelector('small').textContent = n;
     el.classList.toggle('none', !n);
   });
-  document.querySelectorAll('#sets [data-several]').forEach((el) => el.setAttribute('aria-pressed', Boolean(el.dataset.several) === state.several));
-  document.querySelectorAll('#sets [data-kind]').forEach((el) => {
-    el.hidden = !state.several;
-    el.textContent = setsOfKind(el.dataset.kind).every((code) => picked.includes(code)) ? 'Remove all' : 'Select all';
-  });
+  document.querySelectorAll('#sets [data-kind]').forEach((el) => { el.textContent = setsOfKind(el.dataset.kind).every((code) => picked.includes(code)) ? 'Remove all' : 'Select all'; });
 }
 function openSets(open) {
   state.setPanel = open;
@@ -138,11 +134,11 @@ function chooseSets(codes) {
   state.all = false;
   applyFilters();
 }
+/** Every press adds or removes one set. The list stays open, so that choosing two sets needs no extra step. */
 function pickSet(code) {
   const picked = state.filters.set;
-  if (state.several) return chooseSets(picked.includes(code) ? picked.filter((v) => v !== code) : [...picked, code]);
-  chooseSets(picked.length === 1 && picked[0] === code ? [] : [code]);
-  closeSets();
+  chooseSets(picked.includes(code) ? picked.filter((v) => v !== code) : [...picked, code]);
+  if (!state.setPanel) $('sets-button').focus({ preventScroll: true }); // it was a button in the empty list, which is gone now
 }
 function closeSets() {
   if (!state.setPanel) return;
@@ -190,7 +186,6 @@ function fromHash() {
   if (SETS.has(hash)) state.filters.set = [hash];
   state.all = params.get('set') === 'all';
   state.page = Number(/^\d{1,3}$/.exec(params.get('page') ?? '')?.[0] ?? 1);
-  state.several ||= state.filters.set.length > 1;
   const [sort, desc] = (params.get('sort') ?? '').split('-');
   state.sort = Object.hasOwn(SORTS, sort) ? sort : 'set';
   state.desc = Object.hasOwn(SORTS, sort) && desc === 'desc';
@@ -205,11 +200,11 @@ document.addEventListener('click', (e) => {
   if (!t) return;
   const d = t.dataset;
   if (d.clear === 'all') state.all = false; // back to the empty start
+  if ('done' in d && isStart()) { state.all = true; applyFilters(); } // the button says "Show 4,679 cards", so do that
   if (pageClick(t)) return;
   if (d.pickset) pickSet(d.pickset);
   else if (d.page) goToPage(Number(d.page));
   else if ('sets' in d) { if (state.setPanel) closeSets(); else openSets(true); }
-  else if ('several' in d) { state.several = Boolean(d.several); updateSets(); }
   else if ('kind' in d) {
     const codes = setsOfKind(d.kind);
     const picked = state.filters.set;
@@ -226,3 +221,4 @@ document.addEventListener('keydown', (e) => {
   sharedKey(e);
 });
 window.addEventListener('hashchange', fromHash);
+warmUp(CARDS);
