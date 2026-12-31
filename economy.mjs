@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { ROOT, get, wikiPages } from './wiki.mjs';
 
-export const ECONOMY_VERSION = 5; // raise this after changing what is saved here or in data/prices.js, so the next run builds both again
+export const ECONOMY_VERSION = 6; // raise this after changing what is saved here or in data/prices.js, so the next run builds both again
 const ARCHIVE = 'https://tcgcsv.com/archive/tcgplayer'; // every day's prices since February 8, 2024, about 4 MB a day
 const PERIODS = [1, 7, 30]; // days
 const MOST = 16; // cards in each list of changes
@@ -101,6 +101,7 @@ export async function addForecasts(economy) {
 
 // ---------- starter decks, LM boxes, promo sets and tournament packs ----------
 // The first three hold known cards, so their value is a sum and not a forecast. Each card is saved as [number, price, copies].
+// Starter decks also have the ID of the version, for adding a deck to a collection: "r" for the regular card, or as in data/prices.js.
 const DECK_SIZE = 54;
 const ENOUGH = 0.8; // the share of a set's cards that must have a price. With fewer, the set would look worthless
 const listedPrice = (product, prices) => { const p = prices.find((x) => x.productId === product.productId); return p?.midPrice || p?.marketPrice; };
@@ -201,7 +202,7 @@ function buildDecks(lists, versions, decks) {
       const here = all.filter((v) => v.group === group);
       const found = ownVersion(here)
         ?? all.find((v) => v.label === `Starter Deck ${Number(number)} Exclusive`) ?? all.find((v) => !v.name);
-      return [n, found?.price ?? null, copies];
+      return [n, found?.price ?? null, copies, ...(found ? [found.id] : [])];
     });
     if (cards.filter(([, p]) => p).length >= cards.length * ENOUGH) out.push({ kind: 'ST', code: `ST-${Number(number)}`, date: group.publishedOn?.slice(0, 10) ?? '', price, cards });
   }
