@@ -1,5 +1,5 @@
 window.DCG_DATA = {
- "changed": "2026-12-31T01:57:07.608Z",
+ "changed": "2026-12-31T14:23:37.454Z",
  "sets": [
   {
    "code": "PROMO",
@@ -1369,7 +1369,7 @@ window.DCG_DATA = {
      ],
      "artist": "NAOKI AKAMINE",
      "revealed": "2026-09-03T12:30:37Z",
-     "rev": 198314,
+     "rev": 198644,
      "pv": 3,
      "evo": "3",
      "evoFrom": [
@@ -1932,7 +1932,7 @@ window.DCG_DATA = {
      ],
      "artist": "Tonamikanji",
      "revealed": "2026-09-10T12:45:37Z",
-     "rev": 198316,
+     "rev": 198645,
      "pv": 3,
      "evo": "3",
      "evoFrom": [
@@ -3987,7 +3987,7 @@ window.DCG_DATA = {
      ],
      "artist": "Spareribs",
      "revealed": "2026-09-15T06:01:17Z",
-     "rev": 198320,
+     "rev": 198630,
      "pv": 3,
      "evo": "5",
      "evoFrom": [
@@ -5737,7 +5737,7 @@ window.DCG_DATA = {
      ],
      "artist": "k.Dra",
      "revealed": "2026-11-20T08:10:04Z",
-     "rev": 187095,
+     "rev": 198624,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -8877,7 +8877,7 @@ window.DCG_DATA = {
      ],
      "artist": "Kazumasa Yasukuni",
      "revealed": "2026-10-15T12:54:19Z",
-     "rev": 195688,
+     "rev": 198641,
      "pv": 3,
      "evo": "5",
      "evoFrom": [
@@ -9814,7 +9814,7 @@ window.DCG_DATA = {
      ],
      "artist": "sasasi",
      "revealed": "2026-10-27T12:31:09Z",
-     "rev": 198310,
+     "rev": 198642,
      "pv": 3,
      "evo": "5",
      "evoFrom": [
@@ -11544,7 +11544,7 @@ window.DCG_DATA = {
      ],
      "artist": "NAOKI AKAMINE",
      "revealed": "2026-10-25T12:40:16Z",
-     "rev": 195738,
+     "rev": 198643,
      "pv": 3,
      "evo": "5",
      "evoFrom": [
@@ -12300,7 +12300,7 @@ window.DCG_DATA = {
      ],
      "artist": "kaz",
      "revealed": "2026-10-15T12:57:51Z",
-     "rev": 196783,
+     "rev": 198585,
      "pv": 3,
      "evo": "6",
      "evoFrom": [
@@ -12366,7 +12366,7 @@ window.DCG_DATA = {
      ],
      "artist": "tyuga",
      "revealed": "2026-11-05T12:31:04Z",
-     "rev": 196850,
+     "rev": 198586,
      "pv": 3,
      "text": [
       [
