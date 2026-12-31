@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { ROOT, get, wikiPages } from './wiki.mjs';
 
-export const ECONOMY_VERSION = 4; // raise this after changing what is saved, so the next run builds it again
+export const ECONOMY_VERSION = 5; // raise this after changing what is saved here or in data/prices.js, so the next run builds both again
 const ARCHIVE = 'https://tcgcsv.com/archive/tcgplayer'; // every day's prices since February 8, 2024, about 4 MB a day
 const PERIODS = [1, 7, 30]; // days
 const MOST = 16; // cards in each list of changes

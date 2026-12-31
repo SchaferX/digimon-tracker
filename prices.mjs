@@ -56,7 +56,9 @@ function wrongNumber(productName, cardName, known) {
 }
 
 /**
- * Turns the downloaded lists into one entry for each card: { p: regular price, v: [[other version, price], ...] }.
+ * Turns the downloaded lists into one entry for each card: { p: regular price, v: [[other version, price, ID], ...] }.
+ * The ID is tcgcsv's product number, with an "f" for the foil of the same product. Collections remember a version by it,
+ * because a label can change when another version appears. So never change what an ID looks like.
  * A price is null if there is none yet. "p" is left out if no version can be called the regular one.
  * "names" holds our own cards: number -> name. "versions" lists the same prices one by one, for the economy page.
  */
@@ -104,15 +106,15 @@ export function buildPrices(lists, names) {
     const others = [];
     for (const v of all) {
       if (v === regular) listed.push({ n, name: '', label: '', price: v.price, key: v.keys[0], group: v.group });
-      else others.push([!v.label ? (best.length > 1 && best.includes(v) ? v.name : groupLabel(v.group)) : isLmPack(v.group) ? `${v.group.abbreviation} ${v.label}` : v.label, v.price, v.group, { label: v.label, key: v.keys[0] }]);
-      if (v.foil !== undefined) others.push([v === regular ? 'Foil' : `${v.label || groupLabel(v.group)}, foil`, v.foil, v.group, { label: v.label, key: v.keys[1], foilOf: true }]);
+      else others.push([!v.label ? (best.length > 1 && best.includes(v) ? v.name : groupLabel(v.group)) : isLmPack(v.group) ? `${v.group.abbreviation} ${v.label}` : v.label, v.price, v.group, { label: v.label, key: v.keys[0] }, String(v.id)]);
+      if (v.foil !== undefined) others.push([v === regular ? 'Foil' : `${v.label || groupLabel(v.group)}, foil`, v.foil, v.group, { label: v.label, key: v.keys[1], foilOf: true }, `${v.id}f`]);
     }
     // Two versions with the same label are told apart by where they came from. A card that is listed twice is left out if it has no price.
     const used = groupBy(others, ([label]) => label);
     const several = (label) => new Set(used.get(label).map(([, , group]) => group)).size > 1;
     const fullName = (label, group) => (several(label) ? `${label}, ${group.name.replace(/ Cards$/, '')}` : label);
     for (const [label, price, group, more] of others) listed.push({ n, name: fullName(label, group), price, group, ...more });
-    const rows = groupBy(others.map(([label, price, group]) => [fullName(label, group), price]), ([label]) => label);
+    const rows = groupBy(others.map(([label, price, group, , id]) => [fullName(label, group), price, id]), ([label]) => label);
     const v = [...rows.values()].flatMap((same) => { const priced = same.filter(([, price]) => price); return priced.length ? priced : same.slice(0, 1); });
     cards[n] = { ...(regular && { p: regular.price }), ...(v.length && { v }) };
   }
