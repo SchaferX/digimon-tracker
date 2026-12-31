@@ -1,5 +1,5 @@
 window.DCG_DATA = {
- "changed": "2026-12-30T16:59:15.768Z",
+ "changed": "2026-12-31T01:57:07.608Z",
  "sets": [
   {
    "code": "PROMO",
@@ -13904,7 +13904,56 @@ window.DCG_DATA = {
      ]
     },
     {
-     "n": "EX14-031"
+     "n": "EX14-031",
+     "name": "Lillymon",
+     "jp": "リリモン",
+     "type": "Digimon",
+     "colors": [
+      "Green",
+      "Red"
+     ],
+     "rarity": "U",
+     "level": "5",
+     "cost": "7",
+     "dp": "7000",
+     "attribute": "Data",
+     "traits": [
+      "Fairy",
+      "CS"
+     ],
+     "artist": "NAOKI AKAMINE",
+     "revealed": "2026-12-31T00:31:02Z",
+     "rev": 198476,
+     "pv": 3,
+     "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.4 Green or Red"
+      ]
+     ],
+     "text": [
+      [
+       "Digivolve",
+       "Lv.4 w/[CS] trait: Cost 3"
+      ],
+      [
+       "Effect",
+       "[On Play] [When Digivolving] Suspend 1 of your opponent's Digimon or Tamers. Then, 1 of their Digimon or Tamers can't unsuspend until their turn ends.\n[All Turns] (Once Per Turn) When effects place [CS] Digimon cards in this Digimon's digivolution cards, this Digimon may digivolve into a [CS] Digimon card in the hand without paying the cost."
+      ],
+      [
+       "Inherited effect",
+       "[Your Turn] This [CS] trait Digimon gains <Engage>"
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-031",
+       "file": "images/EX14-031.webp",
+       "v": "20261231003102",
+       "source": "EX14-031-Sample.png@20261231003102"
+      }
+     ]
     },
     {
      "n": "EX14-032",
@@ -14018,7 +14067,52 @@ window.DCG_DATA = {
      ]
     },
     {
-     "n": "EX14-034"
+     "n": "EX14-034",
+     "name": "Rosemon",
+     "jp": "ロゼモン",
+     "type": "Digimon",
+     "colors": [
+      "Green",
+      "Red"
+     ],
+     "rarity": "R",
+     "level": "6",
+     "cost": "12",
+     "dp": "12000",
+     "attribute": "Data",
+     "traits": [
+      "Fairy",
+      "CS"
+     ],
+     "artist": "NAOKI AKAMINE",
+     "revealed": "2026-12-31T00:31:06Z",
+     "rev": 198477,
+     "pv": 3,
+     "evo": "4",
+     "evoFrom": [
+      [
+       "4",
+       "Lv.5 Green or Red"
+      ]
+     ],
+     "text": [
+      [
+       "Digivolve",
+       "Lv.5 w/[CS] trait: Cost 3"
+      ],
+      [
+       "Effect",
+       "[On Play] [When Digivolving] [Counter] (Once Per Turn) You may suspend 1 of your opponent's Digimon or Tamers. Then, you may delete 1 of their lowest DP Digimon.\n[All Turns] When any of your opponent's Digimon or Tamers suspend, by placing this Digimon's top stacked card as its bottom digivolution card, you may return 1 of their suspended Digimon or Tamers to the bottom of the deck."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-034",
+       "file": "images/EX14-034.webp",
+       "v": "20261231003106",
+       "source": "EX14-034-Sample.png@20261231003106"
+      }
+     ]
     },
     {
      "n": "EX14-035",
