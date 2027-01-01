@@ -2,11 +2,12 @@
 // It needs two settings in Cloudflare: the database, connected as DB, and the secret INVITE_CODE. The tables are created by themselves.
 //
 // A collection is a list of small entries, each with the time it was changed:
-//   i|BT7-002|r|main  an amount        f|abc123  a folder        h|2026-12-31  [market value, number of cards] on that day
+//   i|BT7-002|r|main  an amount        f|abc123  a folder (what it can have is in folders.js)        h|2026-12-31  [market value, number of cards] on that day
 //   n|BT7-002|r|main  a note about these copies        n|abc123  a note about a folder. Notes are private, so view() never sends them
 // A device sends only the entries it changed, and gets back only what changed since its last visit ("since", counted by "rev").
 // If two devices changed the same entry, the last change wins.
 // Private codes are not saved, only a fingerprint (SHA-256) of each. So nobody can look them up here, and a lost code cannot be found again.
+const VERSION = 2; // shown by status(), to see if Cloudflare has the newest copy. 2 = folders with a type, color, place and more
 const MOST_ENTRIES = 20000; // in one collection
 const PER_REQUEST = 500; // entries a device may send at once
 const PER_ANSWER = 2000; // more than PER_REQUEST, because entries that were saved together are never split
@@ -69,7 +70,7 @@ async function answer(request, env) {
 
 async function status(env) {
   const { amount } = env.DB ? await env.DB.prepare('SELECT COUNT(*) AS amount FROM collections').first() : {};
-  return new Response(`Collection server is running. Database connected: ${env.DB ? 'yes' : 'no'}. Invite code set: ${inviteOf(env) ? 'yes' : 'no, or shorter than 8 characters'}.${env.DB ? ` Collections: ${amount}.` : ''}`, { headers: HEADERS });
+  return new Response(`Collection server is running, version ${VERSION}. Database connected: ${env.DB ? 'yes' : 'no'}. Invite code set: ${inviteOf(env) ? 'yes' : 'no, or shorter than 8 characters'}.${env.DB ? ` Collections: ${amount}.` : ''}`, { headers: HEADERS });
 }
 
 const fingerprint = async (text) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))), (b) => b.toString(16).padStart(2, '0')).join('');
@@ -103,9 +104,19 @@ async function create(env, { invite }) {
 
 // ---------- syncing ----------
 const whole = (n, most) => Number.isSafeInteger(n) && n >= 0 && n <= most;
+/** A folder, without anything that is not known. What is not valid is left out, and the rest is kept. */
+function cleanFolder(v) {
+  if (typeof v?.name !== 'string' || !v.name.trim() || v.name.length > 40 || !whole(v.made, 1e14)) return undefined;
+  return {
+    name: v.name, made: v.made,
+    ...(['deck', 'binder', 'box'].includes(v.kind) && { kind: v.kind }), ...(['Red', 'Blue', 'Yellow', 'Green', 'Black', 'Purple', 'White'].includes(v.color) && { color: v.color }),
+    ...(Number.isFinite(v.place) && v.place > 0 && v.place <= 1e14 && { place: v.place }), ...(v.trade === true && { trade: true }),
+    ...(typeof v.cover === 'string' && /^[A-Z]{1,4}\d{0,2}-\d{2,3}\|(r|\d{1,9}f?)$/.test(v.cover) && { cover: v.cover }), ...(v.gone === true && { gone: true }),
+  };
+}
 const CHECKS = { // the same rules as in mycards.js
   i: [/^i\|[A-Z]{1,4}\d{0,2}-\d{2,3}\|(r|\d{1,9}f?)\|[a-z0-9]{1,12}$/, (v) => (whole(v, 999) ? v : undefined)],
-  f: [/^f\|(?!main$|wish$)[a-z0-9]{1,12}$/, (v) => (typeof v?.name === 'string' && v.name.trim() && v.name.length <= 40 && whole(v.made, 1e14) ? { name: v.name, made: v.made, ...(v.gone === true && { gone: true }) } : undefined)],
+  f: [/^f\|(?!main$|wish$)[a-z0-9]{1,12}$/, cleanFolder],
   n: [/^n\|(?:[A-Z]{1,4}\d{0,2}-\d{2,3}\|(?:r|\d{1,9}f?)\|[a-z0-9]{1,12}|(?!main$|wish$)[a-z0-9]{1,12})$/, (v) => (typeof v === 'string' && v.length <= 1000 ? v : undefined)],
   h: [/^h\|\d{4}-\d\d-\d\d$/, (v) => (v === null ? null : Array.isArray(v) && Number.isFinite(v[0]) && v[0] >= 0 && v[0] < 1e9 && whole(v[1], 1e8) ? [v[0], v[1]] : undefined)],
 };

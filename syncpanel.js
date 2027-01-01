@@ -110,7 +110,7 @@ function renderPanel() {
       ${ON_PC ? '<p class="muted">This is the copy of the site on your computer, so the link only works here.</p>' : ''}${problem}
       <p class="buttons"><button class="plain" data-share="" ${ask.busy ? 'disabled' : ''}>Stop sharing</button></p><p class="muted">After you stop sharing, this link never works again. You can make a new one at any time.</p>`
     : `<p>Make a link that lets others look at your collection. Send it to friends you want to trade with, for example.</p>
-      <ul><li>They see your cards, folders and wishlist, and what they are worth.</li><li>They cannot change anything.</li><li>They do not see your notes, how the value changed over time, or your private code.</li></ul>${problem}
+      <ul><li>They see your cards, folders and wishlist, and what they are worth.</li><li>They can show only the cards for trade, if you mark a folder as “for trade”.</li><li>They cannot change anything.</li><li>They do not see your notes, how the value changed over time, or your private code.</li></ul>${problem}
       <p class="buttons"><button class="primary" data-share="1" ${ask.busy ? 'disabled' : ''}>${ask.busy ? 'One moment…' : 'Create a link'}</button></p>`),
   };
   panel.innerHTML = `<div class="window"><div class="window-top"><h2 id="panel-title">${VIEWS[ask.view]}</h2><button class="shut" data-shut aria-label="Close">×</button></div>${parts[ask.view]()}<p id="panel-note" class="muted" role="status"></p></div>`;

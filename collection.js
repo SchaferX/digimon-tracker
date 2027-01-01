@@ -1,6 +1,6 @@
-// The collection page: the visitor's own cards, in folders. The collection is in mycards.js, the list of cards in cardlist.js, and everything about syncing and sharing in sync.js and syncpanel.js.
+// The collection page: the visitor's own cards, in folders. The collection is in mycards.js, the folders in folders.js, the list of cards in cardlist.js, and everything about syncing and sharing in sync.js and syncpanel.js.
 // With a view-only link (guest), the page shows somebody else's collection, without anything that could change it.
-// "tab" is what is being looked at: the cards that are owned (mine), not owned yet (missing), or wanted (wish). "folder" is the open folder in "mine", or null.
+// "tab" is what is being looked at: the cards that are owned (mine), not owned yet (missing), or wanted (wish). "folder" is the open folder in "mine", or null. "kind" is which folders are shown there, such as only deck boxes (see folders.js).
 // "way" is how cards are added: by choosing them (cards), a whole starter deck (deck), or a pasted list (list).
 // In "mine" and "wish" every version of a card is a tile of its own (versionCard() in allcards.js). In "missing" and while adding, a card is one tile.
 // "mode" is what a tap on a card does: open it (look), choose it (pick), or show plus and minus buttons for the folder "target" (add).
@@ -24,7 +24,7 @@ const notesFor = (c) => rowsFor(c).map((row) => noteOf(row.key)).filter(Boolean)
 FACETS.note = { label: 'Note', of: (c) => (notesFor(c) ? ['yes'] : []), names: { yes: 'Has a note' }, values: ['yes'] };
 moreText.of = (c) => { const note = notesFor(c); return note && words(note); };
 
-const state = { ...listState(), tab: 'mine', folder: null, mode: 'look', target: UNSORTED, before: null, had: 0, way: 'cards', deck: null, times: 1, text: '', picked: new Set(), form: null };
+const state = { ...listState(), tab: 'mine', folder: null, kind: 'all', mode: 'look', target: UNSORTED, before: null, had: 0, way: 'cards', deck: null, times: 1, text: '', picked: new Set() };
 const WAYS = { cards: 'Choose cards', deck: 'Starter deck', list: 'Paste a list' };
 const TABS = { mine: guest ? 'All cards' : 'All my cards', wish: 'Wishlist', missing: 'Collection Progress' };
 if (PRICES) {
@@ -33,7 +33,9 @@ if (PRICES) {
   SORT_VALUES.price = (c) => (c.version ? versionPrice(c.n, c.version) : cardPrices(c).amount) ?? NaN;
 }
 
-const rowsHere = (n) => (state.mode === 'add' ? copiesOf(n, state.target) : state.tab === 'mine' ? copiesOf(n, state.folder) : state.tab === 'wish' ? copiesOf(n, WISHLIST) : []);
+/** The copies in the open folder, or in all folders that are shown. */
+const inFolders = (rows) => (state.folder || state.kind === 'all' ? rows : rows.filter((row) => isKind(row.folder, state.kind)));
+const rowsHere = (n) => (state.mode === 'add' ? copiesOf(n, state.target) : state.tab === 'mine' ? inFolders(copiesOf(n, state.folder)) : state.tab === 'wish' ? copiesOf(n, WISHLIST) : []);
 /** The same copies, but only of the version that a tile is about. */
 const rowsFor = (c) => rowsHere(c.n).filter((row) => !c.version || row.version === c.version);
 /** A tile for every version, the regular card first and then from cheap to expensive. */
@@ -58,6 +60,7 @@ function renderPage() {
   if (!mine) return renderWelcome();
   if (state.folder && !folderExists(state.folder)) state.folder = null;
   if (!folderExists(state.target)) state.target = UNSORTED;
+  if (!kindChoices().some(([k]) => k === state.kind)) state.kind = 'all'; // the last folder of this kind is gone
   fixedFolder = state.mode === 'add' ? state.target : state.tab === 'wish' ? WISHLIST : state.tab === 'mine' ? state.folder : null; // where the card details open
   const adding = state.mode === 'add';
   $('title').textContent = adding ? 'Add cards' : guest ? 'Shared collection' : 'My collection';
@@ -65,26 +68,15 @@ function renderPage() {
   $('backup').innerHTML = adding ? '' : guest ? '<a class="plain" href="collection.html">Go to my collection</a>' : '<button class="primary" data-add>Add cards</button><button class="plain" data-window="share">Share</button><button class="plain" data-window="sync">Sync and backup</button>';
   $('collection').innerHTML = `
     ${adding ? '' : `<div id="tabs" class="tabs" role="group" aria-label="What to show"></div>
-    ${state.tab === 'mine' ? `<section class="folders" aria-label="Folders"><div class="folders-top"><h2>Folders</h2>${guest ? '' : '<button class="plain" data-form="new">New folder</button>'}</div><div id="folders"></div><div id="form"></div></section>` : ''}`}
+    ${state.tab === 'mine' ? `<section class="folders" aria-label="Folders"><div class="folders-top"><h2>Folders</h2><div id="kinds"></div>${guest ? '' : '<p class="buttons"><button id="arrange" class="plain" data-form="arrange">Arrange</button><button class="plain" data-form="new">New folder</button></p>'}</div><div id="folders"></div></section>` : ''}`}
     ${!adding && state.tab === 'missing' ? '<div id="dash" class="dash"></div>' : ''}
     <section id="cards" class="panel"><div id="head"></div><div id="mode-bar"></div>${adding ? `<div class="segmented ways" role="group" aria-label="How to add cards">${Object.entries(WAYS).map(([k, label]) => `<button data-way="${k}" aria-pressed="${state.way === k}">${label}</button>`).join('')}</div>` : ''}<div id="bulk"></div>${listHtml()}</section>`;
   choosePool();
   renderAround();
-  const open = document.querySelector('#folders [aria-pressed=true]');
-  if (open) $('folders').scrollLeft = open.offsetLeft - (innerWidth - open.offsetWidth) / 2; // on a phone the folders are one row that scrolls
-  renderForm();
+  showOpenFolder();
   renderGrid();
   showFilters(state.panel); // after the cards are known, because the choices come from them
   renderBulk();
-}
-
-/** Three real cards, held like a hand of cards. */
-const fan = (list) => `<span class="fan" aria-hidden="true">${list.length ? list.map((c) => `<img src="${src(c.art[versionArt(c).index])}" alt="" loading="lazy">`).join('') : '<i></i>'}</span>`;
-/** The most valuable cards of a folder, so that it can be recognized. */
-function bestCards(rows) {
-  const best = new Map();
-  for (const { n, version } of rows) best.set(`${n}|${version}`, versionPrice(n, version) ?? 0);
-  return [...best].sort((a, b) => b[1] - a[1]).map(([key]) => versionCard(...key.split('|'))).filter((c) => c?.art?.length).slice(0, 3);
 }
 
 function renderWelcome() {
@@ -105,26 +97,18 @@ function renderAround() {
   const all = allRows();
   const notes = { mine: total(all), missing: guest ? 'Totals and sets' : 'Check your collection totals', wish: total(allRows(WISHLIST)) };
   $('tabs').innerHTML = Object.entries(TABS).map(([k, label]) => `<button data-tab="${k}" aria-pressed="${state.tab === k}"><b>${label}</b><span>${notes[k]}</span></button>`).join('');
-  if ($('folders')) {
-    const inFolder = new Map(folderIds().map((id) => [id, []]));
-    for (const row of all) inFolder.get(row.folder).push(row);
-    const left = $('folders').scrollLeft;
-    $('folders').innerHTML = `${folderIds().filter((id) => id !== WISHLIST).map((id) => { const rows = inFolder.get(id); return `<button class="folder" data-folder="${id}" aria-pressed="${state.folder === id}">${fan(bestCards(rows))}<span><b>${esc(folderName(id))}</b><small>${plural(countOf(rows), 'card')}</small>${PRICES && rows.length ? `<small>${dollars(rowsWorth(rows))}</small>` : ''}</span></button>`; }).join('')}`;
-    $('folders').scrollLeft = left;
-  }
+  if ($('folders')) drawFolders();
   renderHead();
   renderBar();
 }
 
 /** The line above the list: which folder this is, or how complete a set is. */
 function renderHead() {
-  const rows = state.tab === 'missing' ? [] : allRows(state.tab === 'wish' ? WISHLIST : state.folder);
+  const rows = state.tab === 'missing' ? [] : state.tab === 'wish' ? allRows(WISHLIST) : inFolders(allRows(state.folder));
   const unpriced = PRICES ? countOf(rows.filter((row) => versionPrice(row.n, row.version) === null)) : 0;
   const note = unpriced ? `<p class="muted">${unpriced === 1 ? '1 card has no market price yet, so it is' : `${number(unpriced)} cards have no market price yet, so they are`} not in the value.</p>` : '';
-  if (state.tab === 'mine' && state.folder) {
-    $('head').innerHTML = `<button class="back" data-tab="mine"><span aria-hidden="true">‹</span> ${TABS.mine}</button>
-      <div class="head-row"><div><h2>${esc(folderName(state.folder))}</h2><p>${total(rows)}</p>${note}${noteOf(state.folder) ? `<p class="folder-note">${NOTE_ICON}<span>${esc(noteOf(state.folder))}</span></p>` : ''}</div>
-      ${guest || state.folder === UNSORTED || state.mode === 'pick' ? '' : '<p class="buttons"><button class="plain" data-form="edit">Edit</button><button class="plain" data-remove>Delete folder</button></p>'}</div>`;
+  if (state.tab === 'mine' && (state.folder || state.kind !== 'all')) {
+    $('head').innerHTML = folderHead(rows, note);
   } else if (state.tab === 'missing' && state.filters.set.length === 1) {
     const s = SETS.get(state.filters.set[0]);
     const have = s.cards.filter((c) => copiesOf(c.n).length).length;
@@ -148,7 +132,7 @@ function renderBar() {
     const allPicked = state.cards.length > 0 && state.cards.every((c) => state.picked.has(c.id));
     box.innerHTML = `<p role="status">${copies ? `<b>${plural(copies, 'card')}</b> selected` : 'Tap the cards you want to move or remove'}</p>
       <button class="plain" data-everything>${allPicked ? 'Select none' : `Select all ${number(state.cards.length)}`}</button>
-      <select id="move-to" aria-label="Move the selected cards to a folder" ${copies ? '' : 'disabled'}><option value="">Move to…</option>${folderIds().filter((id) => id !== (state.tab === 'wish' ? WISHLIST : state.folder)).map((id) => `<option value="${id}">${esc(folderName(id))}</option>`).join('')}</select>
+      <select id="move-to" aria-label="Move the selected cards to a folder" ${copies ? '' : 'disabled'}><option value="">Move to…</option>${folderOptions(null, folderIds().filter((id) => id !== (state.tab === 'wish' ? WISHLIST : state.folder)))}</select>
       <button class="plain" data-discard ${copies ? '' : 'disabled'}>Remove</button><button class="plain" data-finish>Cancel</button>`;
   } else box.innerHTML = '';
 }
@@ -216,8 +200,8 @@ function startScreen() {
 }
 function nothingFound() {
   if (cards.length) return state.tab === 'missing' && state.mode !== 'add' && state.filters.set.length === 1 && !state.filters.query.trim() && activeFilters(state.filters).length === 1 ? `<strong>Set complete</strong>${guest ? 'This collection has' : 'You own'} every card of this set.` : noMatch();
-  if (guest) return `<strong>${state.tab === 'wish' ? 'The wishlist is empty' : state.folder ? 'This folder is empty' : 'No cards yet'}</strong>`;
-  const [title, text] = state.tab === 'wish' ? ['Your wishlist is empty', 'Add the cards you are looking for. They do not count as owned.'] : state.folder ? ['This folder is empty', `Add new cards to it, or select cards in another folder and move them here.`] : ['Add your first cards', 'Choose a set, then tap + for every copy you own.'];
+  if (guest) return `<strong>${state.tab === 'wish' ? 'The wishlist is empty' : state.folder ? 'This folder is empty' : state.kind !== 'all' ? 'These folders are empty' : 'No cards yet'}</strong>`;
+  const [title, text] = state.tab === 'wish' ? ['Your wishlist is empty', 'Add the cards you are looking for. They do not count as owned.'] : state.folder ? ['This folder is empty', `Add new cards to it, or select cards in another folder and move them here.`] : state.kind !== 'all' ? ['These folders are empty', 'Open one of them to add cards to it.'] : ['Add your first cards', 'Choose a set, then tap + for every copy you own.'];
   return `<strong>${title}</strong>${text}<p class="start"><button class="primary" data-add>Add cards</button></p>`;
 }
 
@@ -226,7 +210,7 @@ function nothingFound() {
 function startAdding() {
   const { filters, all, sort, desc, page } = state;
   state.before = { filters, all, sort, desc, page };
-  Object.assign(state, { mode: 'add', way: 'cards', deck: null, times: 1, text: '', had: everything(), form: null, target: state.tab === 'wish' ? WISHLIST : state.folder ?? lastFolder, filters: noFilters(), all: false, sort: 'set', desc: false, page: 1 });
+  Object.assign(state, { mode: 'add', way: 'cards', deck: null, times: 1, text: '', had: everything(), target: state.tab === 'wish' ? WISHLIST : state.folder ?? lastFolder, filters: noFilters(), all: false, sort: 'set', desc: false, page: 1 });
   redraw();
   scrollTo(0, 0);
 }
@@ -364,7 +348,7 @@ function renderDash() {
         ${PRICES ? `<p class="muted">Prices of ${priceDate}. Selling usually brings in less.</p>` : ''}</div>
       ${PRICES && !guest ? '<div class="chart" id="chart"></div>' : ''}</section>
     ${top.length ? `<section class="panel"><h2>Most valuable cards</h2><div class="grid strip">${top.map((row) => `<div class="slot">${cardTile(versionCard(row.n, row.version))}${row.amount > 1 ? `<b class="have">×${row.amount}</b>` : ''}<span class="cost">${dollars(worth(row))}</span><span class="version">${esc(versionLabel(row.n, row.version))}</span></div>`).join('')}</div></section>` : ''}
-    ${folders.length > 1 ? `<section class="panel"><h2>Value by folder</h2><div class="by-folder">${folders.map(({ id, value }) => `<button data-folder="${id}"><span>${esc(folderName(id))}</span><i style="width:${(value / folders[0].value) * 100}%"></i><b>${dollars(value)}</b></button>`).join('')}</div></section>` : ''}`;
+    ${folders.length > 1 ? `<section class="panel"><h2>Value by folder</h2><div class="by-folder">${folders.map(({ id, value }) => `<button data-folder="${id}"><span>${kindIcon(folderOf(id).kind)}${esc(folderName(id))}</span><i style="width:${(value / folders[0].value) * 100}%"></i><b>${dollars(value)}</b></button>`).join('')}</div></section>` : ''}`;
   if (PRICES && !guest) drawChart();
 }
 
@@ -440,38 +424,9 @@ function drawChart() {
 }
 window.addEventListener('resize', () => { if ($('chart') && $('chart').clientWidth !== chartWidth) drawChart(); });
 
-// ---------- folders ----------
-/** "typed" is what the visitor already filled in, if something was wrong with it. */
-function renderForm(problem = '', typed = { name: folderName(state.folder), note: noteOf(state.folder) }) {
-  const { form } = state;
-  if (!$('form')) return;
-  $('form').innerHTML = !form ? '' : `<form id="folder-form"><label for="folder-name">${form === 'new' ? 'Name of the new folder' : 'Name'}</label>
-    <input id="folder-name" maxlength="${LONGEST_NAME}" autocomplete="off" placeholder="Trade binder" value="${form === 'edit' || problem ? esc(typed.name) : ''}">${form === 'edit' ? `<label for="folder-note">Note <span class="muted">(optional, only you can see it)</span></label>
-    <textarea id="folder-note" rows="3" maxlength="${Math.max(LONGEST_NOTE, typed.note.length)}">${esc(typed.note)}</textarea>` : ''}<button class="primary">${form === 'new' ? 'Create folder' : 'Save'}</button><button type="button" class="plain" data-form="">Cancel</button>
-    ${problem ? `<p class="problem" role="alert">${problem}</p>` : ''}</form>`;
-  if (form) { $('folder-name').focus(); $('folder-name').select(); }
-}
-function saveFolder(text, note = '') {
-  const name = cleanName(text);
-  const same = [...Object.values(TABS), ...folderIds().filter((id) => state.form === 'new' || id !== state.folder).map(folderName)].some((other) => other.toLowerCase() === name.toLowerCase());
-  const problem = !name ? 'Type a name first.' : same ? 'This name is already used. Choose another one.' : state.form === 'new' && folderIds().length >= MOST_FOLDERS ? `You can have up to ${MOST_FOLDERS} folders.` : '';
-  if (problem) return renderForm(problem, { name: text, note });
-  const id = state.form === 'new' ? newId() : state.folder;
-  if (changeCollection({ folders: { [id]: { name, made: mine.folders[id]?.made ?? Date.now() } }, notes: { [id]: cleanNote(note) } })) show('mine', id);
-}
-const newId = () => { const id = Array.from(crypto.getRandomValues(new Uint8Array(8)), (x) => (x % 36).toString(36)).join(''); return id in mine.folders || id in FIXED_FOLDERS ? newId() : id; };
-function removeFolder() {
-  const id = state.folder;
-  const rows = allRows(id);
-  const name = folderName(id);
-  const { items, notes } = moveChanges(rows, UNSORTED);
-  const back = changeCollection({ items, notes: { ...notes, [id]: '' }, folders: { [id]: { ...mine.folders[id], gone: true } } });
-  if (back) say(`Deleted the folder ${name}.${rows.length ? ` Its ${plural(countOf(rows), 'card is', 'cards are')} in Unsorted now.` : ''}`, back);
-  show('mine');
-}
-/** Opens a tab or folder, with a clean search. */
-function show(tab, folder = null) {
-  Object.assign(state, { tab, folder, mode: 'look', form: null, picked: new Set(), filters: noFilters(), all: false, page: 1 });
+/** Opens a tab, a folder or all folders of a kind, with a clean search. */
+function show(tab, folder = null, kind = 'all') {
+  Object.assign(state, { tab, folder, kind, mode: 'look', picked: new Set(), filters: noFilters(), all: false, page: 1 });
   redraw();
 }
 function redraw() {
@@ -538,7 +493,7 @@ function pageClick(t) {
     updateSlot(t.closest('.slot'));
     renderBar();
   } else if (d.tab) { show(d.tab); document.querySelector(`#tabs [data-tab="${d.tab}"]`).focus({ preventScroll: true }); }
-  else if (d.folder) { show('mine', state.folder === d.folder ? null : d.folder); document.querySelector(`#folders [data-folder="${d.folder}"]`).focus({ preventScroll: true }); }
+  else if (d.folder) { show('mine', state.folder === d.folder ? null : d.folder, state.tab === 'mine' ? state.kind : 'all'); document.querySelector(`#folders [data-folder="${d.folder}"]`).focus({ preventScroll: true }); }
   else if ('add' in d) startAdding();
   else if ('finish' in d) finish();
   else if (d.way) {
@@ -555,8 +510,7 @@ function pageClick(t) {
     renderBar();
     document.querySelector('[data-everything]').focus({ preventScroll: true });
   } else if ('discard' in d) removePicked();
-  else if ('form' in d) { state.form = d.form || null; renderForm(); }
-  else if ('remove' in d) removeFolder();
+  else if (folderClick(t)) { /* done in folders.js */ }
   else if ('undo' in d) { const back = undo; hush(); changeCollection(back); redraw(); }
   else if ('hush' in d) { waiting = null; hush(); }
   else if ('save' in d) { panel.close(); saveBackup(); }
@@ -566,11 +520,6 @@ function pageClick(t) {
   else return syncClick(t);
   return true;
 }
-document.addEventListener('submit', (e) => {
-  if (e.target.id !== 'folder-form') return;
-  e.preventDefault();
-  saveFolder($('folder-name').value, $('folder-note')?.value);
-});
 document.addEventListener('change', ({ target: el }) => {
   if (el.id === 'move-to' && el.value) movePicked(el.value);
   else if (el.id === 'target') { state.target = fixedFolder = el.value; if (el.value !== WISHLIST) lastFolder = el.value; document.querySelectorAll('[data-slot]').forEach(updateSlot); renderBulk(); updateAddress(); }
@@ -579,7 +528,7 @@ document.addEventListener('collection', ({ detail }) => {
   if (!detail.saved) say('Your browser did not save this. It may be out of space, or in a private window.');
   if (!mine || !$('cards')) { if (Boolean(mine) !== Boolean($('cards'))) renderPage(); return; } // it was started or removed just now, maybe in another tab
   if (detail.remote) { // changed on another device or in another tab, so cards and folders can be new or gone
-    if (state.folder && !folderExists(state.folder)) return redraw();
+    if ((state.folder && !folderExists(state.folder)) || (state.kind !== 'all' && !kindChoices().some(([k]) => k === state.kind))) return redraw();
     if (state.mode === 'add') $('mode-bar').innerHTML = ''; else renderGrid();
   }
   document.querySelectorAll('[data-slot]').forEach((slot) => { if (!detail.numbers || detail.numbers.has(byId.get(slot.dataset.slot).n)) updateSlot(slot); });
@@ -589,7 +538,7 @@ document.addEventListener('collection', ({ detail }) => {
 $('card').addEventListener('close', () => { if (!$('grid') || state.mode !== 'look') return; renderGrid(); if (state.panel) showFilters(true); });
 
 const pageLink = () => [...(guest ? [`shared=${guest}`] : []), ...viewLink()];
-const viewLink = () => (state.mode === 'add' ? ['view=add', `folder=${state.target}`, ...(state.way === 'cards' ? [] : [`way=${state.way}`])] : [...(state.tab === 'mine' ? [] : [`view=${state.tab}`]), ...(state.folder ? [`folder=${state.folder}`] : [])]);
+const viewLink = () => (state.mode === 'add' ? ['view=add', `folder=${state.target}`, ...(state.way === 'cards' ? [] : [`way=${state.way}`])] : [...(state.tab === 'mine' ? [] : [`view=${state.tab}`]), ...(state.tab === 'mine' && state.kind !== 'all' ? [`folders=${state.kind}`] : []), ...(state.folder ? [`folder=${state.folder}`] : [])]);
 function readPageLink(params) {
   if ((params.get('shared') ?? null) !== guest) return location.reload(); // from one collection to another
   const view = params.get('view');
@@ -597,6 +546,7 @@ function readPageLink(params) {
   state.mode = view === 'add' && !guest ? 'add' : 'look';
   state.tab = Object.hasOwn(TABS, view) ? view : 'mine';
   state.folder = state.tab === 'mine' && state.mode === 'look' && folder && folder !== WISHLIST ? folder : null;
+  state.kind = state.tab === 'mine' && Object.hasOwn(KIND_TITLES, params.get('folders')) ? params.get('folders') : 'all';
   state.target = (state.mode === 'add' && folder) || UNSORTED;
   state.had = everything();
   state.way = Object.hasOwn(WAYS, params.get('way')) ? params.get('way') : 'cards';

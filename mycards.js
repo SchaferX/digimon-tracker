@@ -4,12 +4,14 @@
 // An amount of 0 stays in the list, so that another device can be told about it.
 // "notes" has the visitor's own notes, for copies ("BT7-002|r|main": ["Lent to Alex", 1767190000000]) and for folders ("abc123": [...]). An empty note stays too.
 // Notes are private: the server never gives them to somebody with a view-only link.
+// What a folder can have is written down in folders.js.
 // The parts are the card number, the version and the folder. The version is "r" for the regular card, or an ID from data/prices.js.
 const MY_KEY = 'collection';
 const REGULAR = 'r';
 const UNSORTED = 'main'; // every copy without a folder
 const WISHLIST = 'wish'; // cards the visitor wants. They do not count as owned
 const FIXED_FOLDERS = { [UNSORTED]: 'Unsorted', [WISHLIST]: 'Wishlist' };
+const FOLDER_KINDS = { deck: ['Deck box', 'Deck boxes'], binder: ['Binder', 'Binders'], box: ['Storage box', 'Storage boxes'] };
 const MOST_COPIES = 999;
 const MOST_FOLDERS = 60;
 const LONGEST_NAME = 40;
@@ -19,7 +21,8 @@ const SYNC_KEY = 'collection-sync'; // see sync.js
 const VALID_KEY = /^([A-Z]{1,4}\d{0,2}-\d{2,3})\|(r|\d{1,9}f?)\|([a-z0-9]{1,12})$/;
 
 // ---------- reading ----------
-const emptyCollection = () => ({ kind: 'digimon-collection', version: 1, folders: {}, items: {}, notes: {}, history: {} });
+const COLLECTION_VERSION = 2; // 2 since folders have a type, an order and more
+const emptyCollection = () => ({ kind: 'digimon-collection', version: COLLECTION_VERSION, folders: {}, items: {}, notes: {}, history: {} });
 /** Turns saved text into a collection. Null if it is not one. Anything unexpected is left out, because a backup file could hold anything. */
 function readCollection(text) {
   let data;
@@ -48,7 +51,12 @@ const validFolderId = (id) => /^[a-z0-9]{1,12}$/.test(id) && !Object.hasOwn(FIXE
 const validFolder = (id, f) => validFolderId(id) && typeof f?.name === 'string';
 const validNote = (key, text) => (VALID_KEY.test(key) || validFolderId(key)) && typeof text === 'string';
 const cleanNote = (text) => text.replace(/\r\n?/g, '\n').replace(/[\0-\x09\x0b-\x1f\x7f]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, MOST_NOTE);
-const cleanFolder = (f, at) => ({ name: cleanName(f.name) || 'Folder', made: validTime(f.made), at: validTime(at), ...(f.gone === true && { gone: true }) });
+const validPlace = (place) => Number.isFinite(place) && place > 0 && place <= 1e14;
+const cleanFolder = (f, at) => ({
+  name: cleanName(f.name) || 'Folder', made: validTime(f.made), at: validTime(at),
+  ...(Object.hasOwn(FOLDER_KINDS, f.kind ?? '') && { kind: f.kind }), ...(Object.hasOwn(COLORS, f.color ?? '') && { color: f.color }), ...(validPlace(f.place) && { place: f.place }),
+  ...(f.trade === true && { trade: true }), ...(typeof f.cover === 'string' && VALID_KEY.test(`${f.cover}|x`) && { cover: f.cover }), ...(f.gone === true && { gone: true }),
+});
 const validDay = (day, point) => /^\d{4}-\d\d-\d\d$/.test(day) && Boolean(Date.parse(day)) && Array.isArray(point) && Number.isFinite(point[0]) && point[0] >= 0 && Number.isInteger(point[1]) && point[1] >= 0;
 const cleanName = (name) => name.replace(/\s+/g, ' ').trim().slice(0, LONGEST_NAME);
 
@@ -63,8 +71,8 @@ function loadCollection() {
   savedText = text;
   mine = readCollection(text);
   sortRows();
-  // Saved by a version of the site from before there were notes. It can have skipped notes from another device, so the next sync gets everything once more.
-  if (mine && !text.includes('"notes":{')) { const sync = syncState(); if (sync?.since) storage(SYNC_KEY, JSON.stringify({ ...sync, since: 0 })); }
+  // Saved by an older version of the site. It can have skipped something from another device that it did not know, such as the type of a folder, so the next sync gets everything once more.
+  if (mine && !text.includes(`"version":${COLLECTION_VERSION},`)) { const sync = syncState(); if (sync?.since) storage(SYNC_KEY, JSON.stringify({ ...sync, since: 0 })); }
 }
 function sortRows() {
   rowsOf = new Map();
@@ -77,8 +85,8 @@ function sortRows() {
 }
 const folderExists = (id) => id in FIXED_FOLDERS || Boolean(mine?.folders[id] && !mine.folders[id].gone);
 const folderName = (id) => FIXED_FOLDERS[id] ?? mine?.folders[id]?.name ?? '';
-/** Unsorted first, then the visitor's own folders, and the wishlist last. */
-const folderIds = () => [UNSORTED, ...Object.entries(mine?.folders ?? {}).filter(([, f]) => !f.gone).sort(([, a], [, b]) => a.made - b.made).map(([id]) => id), WISHLIST];
+/** Unsorted first, then the visitor's own folders in their order, and the wishlist last. */
+const folderIds = () => [UNSORTED, ...Object.entries(mine?.folders ?? {}).filter(([, f]) => !f.gone).sort(([, a], [, b]) => (a.place ?? a.made) - (b.place ?? b.made)).map(([id]) => id), WISHLIST];
 
 /** The copies of a card in one folder, or without a folder all copies that are owned. */
 const copiesOf = (n, folder = null) => (rowsOf.get(n) ?? []).filter((row) => (folder ? row.folder === folder : row.folder !== WISHLIST));
@@ -98,7 +106,7 @@ const rowsWorth = (rows) => rows.reduce((sum, row) => sum + row.amount * (versio
 
 // ---------- changing ----------
 /**
- * Saves new amounts, folders and notes: { items: { key: amount }, folders: { id: { name, made, gone } }, notes: { key: text } }. "history" replaces all points, for a backup.
+ * Saves new amounts, folders and notes: { items: { key: amount }, folders: { id: { name, made, gone, and more } }, notes: { key: text } }. "history" replaces all points, for a backup.
  * A note goes away with the last copy. If that copy comes back right after, for example because the minus was a mistake, so does the note.
  * Returns what puts everything back, for an Undo button, or null if the browser refused to save.
  */
@@ -216,7 +224,15 @@ const FEW_VERSIONS = 6; // some cards have more than 20, so the rest waits behin
 let fixedFolder = null; // set by the collection page while a folder is open or being filled
 let lastFolder = UNSORTED; // the folder chosen last
 let own = { n: null }; // the open card: { n, folder, all: show every version, seen: versions that stay in the list, editing: the note being written, as { key, text } }
-const folderOptions = (chosen, ids = folderIds()) => ids.map((id) => `<option value="${id}" ${id === chosen ? 'selected' : ''}>${esc(folderName(id))}</option>`).join('');
+/** The folders for a select field, each type below its name. */
+function folderOptions(chosen, ids = folderIds()) {
+  const options = (list) => list.map((id) => `<option value="${id}" ${id === chosen ? 'selected' : ''}>${esc(folderName(id))}</option>`).join('');
+  const kind = (id) => mine?.folders[id]?.kind;
+  const own = ids.filter((id) => !Object.hasOwn(FIXED_FOLDERS, id));
+  if (!own.some(kind)) return options(ids);
+  const groups = [...Object.entries(FOLDER_KINDS).map(([k, [, many]]) => [many, own.filter((id) => kind(id) === k)]), ['Other folders', own.filter((id) => !kind(id))]];
+  return options(ids.filter((id) => id === UNSORTED)) + groups.map(([name, list]) => (list.length ? `<optgroup label="${name}">${options(list)}</optgroup>` : '')).join('') + options(ids.filter((id) => id === WISHLIST));
+}
 const stepper = (amount, data, name) => `<span class="stepper"><button data-own="-1" ${data} aria-label="One less: ${esc(name)}" ${amount ? '' : 'disabled'}>−</button><b>${amount}</b><button data-own="1" ${data} aria-label="One more: ${esc(name)}" ${amount < MOST_COPIES ? '' : 'disabled'}>+</button></span>`;
 
 /** The part of the card details about the visitor's copies. Hidden until they start a collection. */
@@ -233,7 +249,7 @@ function guestBlock({ n }) {
   const rows = rowsOf.get(n) ?? [];
   const owned = countOf(copiesOf(n));
   return `<section class="own" aria-label="Copies in this collection"><div class="own-top"><h3>${owned ? `In this collection: <b>${owned}</b>` : 'Not in this collection'}</h3>${rows.some((row) => row.folder === WISHLIST) ? '<p>On the wishlist</p>' : ''}</div>
-    ${owned ? `<ul>${copiesOf(n).map((row) => `<li><span>${esc(versionLabel(n, row.version))}</span><span class="cost">${esc(folderName(row.folder))}</span><b>×${row.amount}</b></li>`).join('')}</ul>` : ''}</section>`;
+    ${owned ? `<ul>${copiesOf(n).map((row) => `<li><span>${esc(versionLabel(n, row.version))}</span><span class="cost">${esc(folderName(row.folder))}${mine.folders[row.folder]?.trade ? ', <span class="trade">for trade</span>' : ''}</span><b>×${row.amount}</b></li>`).join('')}</ul>` : ''}</section>`;
 }
 /** The folders with copies of a card, as [folder, amount], the most copies first. */
 function ownedIn(n) {

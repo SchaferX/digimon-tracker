@@ -32,8 +32,9 @@ function localEntry(entry) {
   if (kind === 'i') { const [amount, at] = mine.items[key] ?? [0, 1]; return [entry, amount, at]; }
   if (kind === 'h') return [entry, mine.history[key] ?? null, 0];
   if (kind === 'n') return mine.notes[key] ? [entry, ...mine.notes[key]] : null;
-  const f = mine.folders[key];
-  return f ? [entry, { name: f.name, made: f.made, ...(f.gone && { gone: true }) }, f.at] : null;
+  if (!mine.folders[key]) return null;
+  const { at, ...folder } = mine.folders[key];
+  return [entry, folder, at];
 }
 /** As many of these entries as fit in one message. */
 function firstPart(entries) {
@@ -53,7 +54,7 @@ function takeEntry(data, [entry, value, at]) {
   if (kind === 'f' && validFolder(key, value)) {
     const old = data.folders[key];
     data.folders[key] = cleanFolder(value, at);
-    return !old || old.name !== data.folders[key].name || Boolean(old.gone) !== Boolean(data.folders[key].gone);
+    return !old || JSON.stringify(cleanFolder(old, 1)) !== JSON.stringify(cleanFolder(value, 1));
   }
   if (kind === 'n' && validNote(key, value)) {
     const old = data.notes[key]?.[0] ?? '';

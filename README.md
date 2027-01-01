@@ -32,7 +32,7 @@ See what's been revealed in upcoming Digimon Card Game sets, and what's still mi
 
 ### Collection
 
-- **Keep track of the cards you own:** how many of each version, sorted into folders like real binders and decks. Every version is shown with its own art and price. Add cards one by one, as a whole starter deck, or from a pasted list.
+- **Keep track of the cards you own:** how many of each version, sorted into folders that look like your real deck boxes, binders and storage boxes. Put them in any order, see how full a deck is, and mark folders as for trade. Every version is shown with its own art and price. Add cards one by one, as a whole starter deck, or from a pasted list.
 - **See what they are worth,** how that changes over time, and which cards you still need from each set. There is a wishlist too.
 - **On all your devices:** a private code opens your collection on your phone or another computer. A view-only link shows it to friends.
 - **Starting one needs an invite code,** because this is a small site for friends. It asks for no name, email or password. Only the cards, folders and daily totals are saved online, and you can delete them at any time.
