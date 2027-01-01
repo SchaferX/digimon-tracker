@@ -1,5 +1,5 @@
 window.DCG_DATA = {
- "changed": "2026-12-31T16:06:41.466Z",
+ "changed": "2027-01-01T14:22:34.961Z",
  "sets": [
   {
    "code": "PROMO",
@@ -42,6 +42,11 @@ window.DCG_DATA = {
      "revealed": "2026-08-31T13:46:48Z",
      "rev": 191988,
      "pv": 3,
+     "prints": [
+      "OST-2026-4,P,",
+      "OST-2026-4,1st,F&ST",
+      "LM-10,Alt,F&CB"
+     ],
      "text": [
       [
        "Inherited effect",
@@ -87,6 +92,11 @@ window.DCG_DATA = {
      "revealed": "2026-08-31T13:46:48Z",
      "rev": 191989,
      "pv": 3,
+     "prints": [
+      "OST-2026-4,P,",
+      "OST-2026-4,1st,F&ST",
+      "LM-10,Alt,F&CB"
+     ],
      "text": [
       [
        "Inherited effect",
@@ -134,6 +144,11 @@ window.DCG_DATA = {
      "revealed": "2026-08-31T13:46:48Z",
      "rev": 191987,
      "pv": 3,
+     "prints": [
+      "OST-2026-4,P,",
+      "OST-2026-4,1st,F&ST",
+      "LM-10,Alt,F&CB"
+     ],
      "text": [
       [
        "Inherited effect",
@@ -186,6 +201,11 @@ window.DCG_DATA = {
        "1",
        "Lv.2 Blue or Red"
       ]
+     ],
+     "prints": [
+      "OST-2026-4,P,",
+      "OST-2026-4,1st,F&ST",
+      "LM-10,Alt,F&CB"
      ],
      "text": [
       [
@@ -250,6 +270,11 @@ window.DCG_DATA = {
      "form": [
       "Hybrid"
      ],
+     "prints": [
+      "OST-2026-4,P,",
+      "OST-2026-4,1st,F&ST",
+      "LM-10,Alt,F&CB"
+     ],
      "text": [
       [
        "Effect",
@@ -307,6 +332,11 @@ window.DCG_DATA = {
        "3",
        "Lv.3 Purple or Black"
       ]
+     ],
+     "prints": [
+      "OST-2026-4,P,",
+      "OST-2026-4,1st,F&ST",
+      "LM-10,Alt,F&CB"
      ],
      "text": [
       [
@@ -369,6 +399,11 @@ window.DCG_DATA = {
        "4",
        "Lv.4 Red or Yellow"
       ]
+     ],
+     "prints": [
+      "OST-2027-1,P,",
+      "OST-2027-1,1st,F&ST",
+      "LM-10,Alt,F&CB"
      ],
      "text": [
       [
@@ -439,6 +474,11 @@ window.DCG_DATA = {
        "Lv.2 Blue"
       ]
      ],
+     "prints": [
+      "OST-2027-1,P,",
+      "OST-2027-1,1st,F&ST",
+      "LM-10,Alt,F&CB"
+     ],
      "text": [
       [
        "Rule",
@@ -501,6 +541,11 @@ window.DCG_DATA = {
        "Lv.4 Yellow or Red"
       ]
      ],
+     "prints": [
+      "OST-2027-1,P,",
+      "OST-2027-1,1st,F&ST",
+      "LM-10,Alt,F&CB"
+     ],
      "text": [
       [
        "Digivolve",
@@ -557,6 +602,11 @@ window.DCG_DATA = {
      "revealed": "2026-11-30T09:37:19Z",
      "rev": 197661,
      "pv": 3,
+     "prints": [
+      "OST-2027-1,P,",
+      "OST-2027-1,1st,F&ST",
+      "LM-10,Alt,F&CB"
+     ],
      "text": [
       [
        "Effect",
@@ -606,6 +656,11 @@ window.DCG_DATA = {
      "revealed": "2026-11-30T09:37:19Z",
      "rev": 197663,
      "pv": 3,
+     "prints": [
+      "OST-2027-1,P,",
+      "OST-2027-1,1st,F&ST",
+      "LM-10,Alt,F&CB"
+     ],
      "text": [
       [
        "Effect",
@@ -660,6 +715,11 @@ window.DCG_DATA = {
      "revealed": "2026-11-30T09:37:21Z",
      "rev": 197666,
      "pv": 3,
+     "prints": [
+      "OST-2027-1,P,",
+      "OST-2027-1,1st,F&ST",
+      "LM-10,Alt,F&CB"
+     ],
      "text": [
       [
        "Effect",
@@ -734,6 +794,10 @@ window.DCG_DATA = {
      "revealed": "2026-09-01T06:23:51Z",
      "rev": 192666,
      "pv": 3,
+     "prints": [
+      "EX-13,U,",
+      "EX-13,LU,"
+     ],
      "text": [
       [
        "Inherited effect",
@@ -776,6 +840,10 @@ window.DCG_DATA = {
      "revealed": "2026-09-10T05:54:49Z",
      "rev": 192667,
      "pv": 3,
+     "prints": [
+      "EX-13,U,",
+      "EX-13,LU,"
+     ],
      "text": [
       [
        "Rule",
@@ -823,6 +891,10 @@ window.DCG_DATA = {
      "revealed": "2026-09-06T07:08:00Z",
      "rev": 192668,
      "pv": 3,
+     "prints": [
+      "EX-13,U,",
+      "EX-13,LU,"
+     ],
      "text": [
       [
        "Inherited effect",
@@ -863,6 +935,10 @@ window.DCG_DATA = {
      "revealed": "2026-09-14T12:34:05Z",
      "rev": 192669,
      "pv": 3,
+     "prints": [
+      "EX-13,U,",
+      "EX-13,LU,"
+     ],
      "text": [
       [
        "Inherited effect",
@@ -905,6 +981,10 @@ window.DCG_DATA = {
      "revealed": "2026-09-07T12:54:23Z",
      "rev": 192670,
      "pv": 3,
+     "prints": [
+      "EX-13,U,",
+      "EX-13,LU,"
+     ],
      "text": [
       [
        "Inherited effect",
@@ -949,6 +1029,10 @@ window.DCG_DATA = {
      "revealed": "2026-09-02T05:32:45Z",
      "rev": 192671,
      "pv": 3,
+     "prints": [
+      "EX-13,U,",
+      "EX-13,LU,"
+     ],
      "text": [
       [
        "Inherited effect",
@@ -996,6 +1080,10 @@ window.DCG_DATA = {
        "0",
        "Lv.2 Red"
       ]
+     ],
+     "prints": [
+      "EX-13,R,",
+      "EX-13-TOP,Box,"
      ],
      "text": [
       [
@@ -1048,6 +1136,10 @@ window.DCG_DATA = {
        "0",
        "Lv.2 Red"
       ]
+     ],
+     "prints": [
+      "EX-13,R,",
+      "EX-13-TOP,Box,"
      ],
      "text": [
       [
@@ -1106,6 +1198,10 @@ window.DCG_DATA = {
        "Lv.2 Red"
       ]
      ],
+     "prints": [
+      "EX-13,R,",
+      "EX-13-TOP,Box,"
+     ],
      "text": [
       [
        "Effect",
@@ -1157,6 +1253,10 @@ window.DCG_DATA = {
        "2",
        "Lv.3 Red"
       ]
+     ],
+     "prints": [
+      "EX-13,C,",
+      "EX-13,LC,"
      ],
      "text": [
       [
@@ -1210,6 +1310,10 @@ window.DCG_DATA = {
        "2",
        "Lv.3 Red"
       ]
+     ],
+     "prints": [
+      "EX-13,C,",
+      "EX-13,LC,"
      ],
      "text": [
       [
@@ -1268,6 +1372,10 @@ window.DCG_DATA = {
        "Lv.4 Red"
       ]
      ],
+     "prints": [
+      "EX-13,U,",
+      "EX-13,LU,"
+     ],
      "text": [
       [
        "Digivolve",
@@ -1324,6 +1432,10 @@ window.DCG_DATA = {
        "Lv.4 Red"
       ]
      ],
+     "prints": [
+      "EX-13,U,",
+      "EX-13,LU,"
+     ],
      "text": [
       [
        "Effect",
@@ -1377,6 +1489,11 @@ window.DCG_DATA = {
        "3",
        "Lv.5 Red"
       ]
+     ],
+     "prints": [
+      "EX-13,UR,",
+      "EX-13,Alt,",
+      "EX-13,Pull,GF"
      ],
      "text": [
       [
@@ -1440,6 +1557,12 @@ window.DCG_DATA = {
        "3",
        "Lv.5 Red"
       ]
+     ],
+     "prints": [
+      "EX-13,SR,",
+      "EX-13,Alt,",
+      "EX-13,Pull,GF",
+      "EX-13,SP,"
      ],
      "text": [
       [
@@ -1508,6 +1631,12 @@ window.DCG_DATA = {
        "5",
        "Lv.6 Red or Blue"
       ]
+     ],
+     "prints": [
+      "EX-13,SR,",
+      "EX-13,Alt,",
+      "EX-13,Pull,GF",
+      "EX-13,SP,"
      ],
      "text": [
       [
@@ -1578,6 +1707,10 @@ window.DCG_DATA = {
        "Lv.2 Blue"
       ]
      ],
+     "prints": [
+      "EX-13,R,",
+      "EX-13-TOP,Box,"
+     ],
      "text": [
       [
        "Digivolve",
@@ -1635,6 +1768,10 @@ window.DCG_DATA = {
        "Lv.3 Blue or Red"
       ]
      ],
+     "prints": [
+      "EX-13,C,",
+      "EX-13,LC,"
+     ],
      "text": [
       [
        "Digivolve",
@@ -1691,6 +1828,10 @@ window.DCG_DATA = {
        "2",
        "Lv.3 Blue"
       ]
+     ],
+     "prints": [
+      "EX-13,C,",
+      "EX-13,LC,"
      ],
      "text": [
       [
@@ -1752,6 +1893,12 @@ window.DCG_DATA = {
      ],
      "form": [
       "Armor Form"
+     ],
+     "prints": [
+      "EX-13,SR,",
+      "EX-13,Alt,",
+      "EX-13,Pull,GF",
+      "EX-13,SP,"
      ],
      "text": [
       [
@@ -1826,6 +1973,10 @@ window.DCG_DATA = {
        "Lv.4 Blue or Red"
       ]
      ],
+     "prints": [
+      "EX-13,U,",
+      "EX-13,LU,"
+     ],
      "text": [
       [
        "Digivolve",
@@ -1882,6 +2033,10 @@ window.DCG_DATA = {
        "3",
        "Lv.4 Blue"
       ]
+     ],
+     "prints": [
+      "EX-13,U,",
+      "EX-13,LU,"
      ],
      "text": [
       [
@@ -1940,6 +2095,11 @@ window.DCG_DATA = {
        "3",
        "Lv.5 Blue"
       ]
+     ],
+     "prints": [
+      "EX-13,UR,",
+      "EX-13,Alt,",
+      "EX-13,Pull,GF"
      ],
      "text": [
       [
@@ -2058,6 +2218,10 @@ window.DCG_DATA = {
        "Lv.2 Yellow"
       ]
      ],
+     "prints": [
+      "EX-13,C,",
+      "EX-13,LC,"
+     ],
      "text": [
       [
        "Rule",
@@ -2115,6 +2279,10 @@ window.DCG_DATA = {
        "Lv.2 Yellow"
       ]
      ],
+     "prints": [
+      "EX-13,R,",
+      "EX-13-TOP,Box,"
+     ],
      "text": [
       [
        "Digivolve",
@@ -2171,6 +2339,10 @@ window.DCG_DATA = {
        "Lv.2 Yellow or Black"
       ]
      ],
+     "prints": [
+      "EX-13,C,",
+      "EX-13,LC,"
+     ],
      "text": [
       [
        "Effect",
@@ -2222,6 +2394,10 @@ window.DCG_DATA = {
        "2",
        "Lv.3 Yellow or Black"
       ]
+     ],
+     "prints": [
+      "EX-13,C,",
+      "EX-13,LC,"
      ],
      "text": [
       [
@@ -2279,6 +2455,10 @@ window.DCG_DATA = {
      ],
      "form": [
       "Armor Form"
+     ],
+     "prints": [
+      "EX-13,C,",
+      "EX-13,LC,"
      ],
      "text": [
       [
@@ -2340,6 +2520,10 @@ window.DCG_DATA = {
        "2",
        "Lv.3 Yellow"
       ]
+     ],
+     "prints": [
+      "EX-13,C,",
+      "EX-13,LC,"
      ],
      "text": [
       [
@@ -2499,6 +2683,10 @@ window.DCG_DATA = {
        "Lv.4 Yellow or Red"
       ]
      ],
+     "prints": [
+      "EX-13,U,",
+      "EX-13,LU,"
+     ],
      "text": [
       [
        "Digivolve",
@@ -2556,6 +2744,10 @@ window.DCG_DATA = {
        "Lv.4 Yellow"
       ]
      ],
+     "prints": [
+      "EX-13,C,",
+      "EX-13,LC,"
+     ],
      "text": [
       [
        "Digivolve",
@@ -2612,6 +2804,10 @@ window.DCG_DATA = {
        "Lv.5 Yellow or Black"
       ]
      ],
+     "prints": [
+      "EX-13,SR,",
+      "EX-13,Alt,"
+     ],
      "text": [
       [
        "Digivolve",
@@ -2665,6 +2861,11 @@ window.DCG_DATA = {
        "3",
        "Lv.5 Yellow"
       ]
+     ],
+     "prints": [
+      "EX-13,SR,",
+      "EX-13,Alt,",
+      "EX-13,Pull,GF"
      ],
      "text": [
       [
@@ -2730,6 +2931,11 @@ window.DCG_DATA = {
        "Lv.5 Yellow or Red"
       ]
      ],
+     "prints": [
+      "EX-13,SR,",
+      "EX-13,Alt,",
+      "EX-13,Pull,GF"
+     ],
      "text": [
       [
        "Digivolve",
@@ -2792,6 +2998,10 @@ window.DCG_DATA = {
        "Lv.2 Green"
       ]
      ],
+     "prints": [
+      "EX-13,C,",
+      "EX-13,LC,"
+     ],
      "text": [
       [
        "Rule",
@@ -2849,6 +3059,10 @@ window.DCG_DATA = {
        "Lv.3 Green or Red"
       ]
      ],
+     "prints": [
+      "EX-13,C,",
+      "EX-13,LC,"
+     ],
      "text": [
       [
        "Digivolve",
@@ -2905,6 +3119,10 @@ window.DCG_DATA = {
        "Lv.3 Green"
       ]
      ],
+     "prints": [
+      "EX-13,C,",
+      "EX-13,LC,"
+     ],
      "text": [
       [
        "Effect",
@@ -2957,6 +3175,10 @@ window.DCG_DATA = {
        "4",
        "Lv.4 Green or Red"
       ]
+     ],
+     "prints": [
+      "EX-13,C,",
+      "EX-13,LC,"
      ],
      "text": [
       [
@@ -3060,6 +3282,11 @@ window.DCG_DATA = {
        "3",
        "Lv.5 Green"
       ]
+     ],
+     "prints": [
+      "EX-13,SR,",
+      "EX-13,Alt,",
+      "EX-13,Pull,GF"
      ],
      "text": [
       [
@@ -3181,6 +3408,11 @@ window.DCG_DATA = {
        "Lv.6 Green or Red or Blue"
       ]
      ],
+     "prints": [
+      "EX-13,SR,",
+      "EX-13,Alt,",
+      "EX-13,Pull,GF"
+     ],
      "text": [
       [
        "Digivolve",
@@ -3239,6 +3471,10 @@ window.DCG_DATA = {
        "Lv.2 Black"
       ]
      ],
+     "prints": [
+      "EX-13,C,",
+      "EX-13,LC,"
+     ],
      "text": [
       [
        "Effect",
@@ -3291,6 +3527,10 @@ window.DCG_DATA = {
        "Lv.2 Black"
       ]
      ],
+     "prints": [
+      "EX-13,C,",
+      "EX-13,LC,"
+     ],
      "text": [
       [
        "Effect",
@@ -3342,6 +3582,10 @@ window.DCG_DATA = {
        "0",
        "Lv.2 Black"
       ]
+     ],
+     "prints": [
+      "EX-13,C,",
+      "EX-13,LC,"
      ],
      "text": [
       [
@@ -3397,6 +3641,10 @@ window.DCG_DATA = {
        "1",
        "Lv.2 Black or Yellow"
       ]
+     ],
+     "prints": [
+      "EX-13,R,",
+      "EX-13-TOP,Box,"
      ],
      "text": [
       [
@@ -3454,6 +3702,10 @@ window.DCG_DATA = {
        "Lv.2 Black"
       ]
      ],
+     "prints": [
+      "EX-13,C,",
+      "EX-13,LC,"
+     ],
      "text": [
       [
        "Effect",
@@ -3505,6 +3757,10 @@ window.DCG_DATA = {
        "2",
        "Lv.3 Black"
       ]
+     ],
+     "prints": [
+      "EX-13,U,",
+      "EX-13,LU,"
      ],
      "text": [
       [
@@ -3558,6 +3814,10 @@ window.DCG_DATA = {
        "Lv.3 Black"
       ]
      ],
+     "prints": [
+      "EX-13,C,",
+      "EX-13,LC,"
+     ],
      "text": [
       [
        "Effect",
@@ -3609,6 +3869,10 @@ window.DCG_DATA = {
        "2",
        "Lv.3 Black or Yellow"
       ]
+     ],
+     "prints": [
+      "EX-13,C,",
+      "EX-13,LC,"
      ],
      "text": [
       [
@@ -3665,6 +3929,10 @@ window.DCG_DATA = {
        "2",
        "Lv.3 Black or Yellow"
       ]
+     ],
+     "prints": [
+      "EX-13,C,",
+      "EX-13,LC,"
      ],
      "text": [
       [
@@ -3725,6 +3993,10 @@ window.DCG_DATA = {
        "Lv.3 Black or Yellow"
       ]
      ],
+     "prints": [
+      "EX-13,C,",
+      "EX-13,LC,F&CB"
+     ],
      "text": [
       [
        "Digivolve",
@@ -3780,6 +4052,10 @@ window.DCG_DATA = {
        "3",
        "Lv.4 Black"
       ]
+     ],
+     "prints": [
+      "EX-13,U,",
+      "EX-13,LU,"
      ],
      "text": [
       [
@@ -3839,6 +4115,10 @@ window.DCG_DATA = {
        "4",
        "Lv.4 Black or Yellow"
       ]
+     ],
+     "prints": [
+      "EX-13,U,",
+      "EX-13,LU,F&CB"
      ],
      "text": [
       [
@@ -3996,6 +4276,12 @@ window.DCG_DATA = {
        "Lv.5 Black or Yellow"
       ]
      ],
+     "prints": [
+      "EX-13,UR,",
+      "EX-13,Alt,",
+      "EX-13,Pull,GF",
+      "EX-13,SP,"
+     ],
      "text": [
       [
        "Digivolve",
@@ -4066,6 +4352,11 @@ window.DCG_DATA = {
        "Lv.5 Black"
       ]
      ],
+     "prints": [
+      "EX-13,SR,",
+      "EX-13,Alt,",
+      "EX-13,Pull,GF"
+     ],
      "text": [
       [
        "Digivolve",
@@ -4129,6 +4420,11 @@ window.DCG_DATA = {
        "Lv.5 Black"
       ]
      ],
+     "prints": [
+      "EX-13,SR,",
+      "EX-13,Alt,",
+      "EX-13,Pull,GF"
+     ],
      "text": [
       [
        "Assembly",
@@ -4187,6 +4483,10 @@ window.DCG_DATA = {
        "Lv.5 Black"
       ]
      ],
+     "prints": [
+      "EX-13,SR,",
+      "EX-13,Alt,"
+     ],
      "text": [
       [
        "Assembly",
@@ -4241,6 +4541,11 @@ window.DCG_DATA = {
        "4",
        "Lv.5 Purple or Black"
       ]
+     ],
+     "prints": [
+      "EX-13,SR,",
+      "EX-13,Alt,",
+      "EX-13,Pull,GF"
      ],
      "text": [
       [
@@ -4342,6 +4647,10 @@ window.DCG_DATA = {
      "revealed": "2026-09-02T06:02:11Z",
      "rev": 197322,
      "pv": 3,
+     "prints": [
+      "EX-13,U,",
+      "EX-13,LU,F&CB"
+     ],
      "text": [
       [
        "Digivolve",
@@ -4400,6 +4709,10 @@ window.DCG_DATA = {
      "revealed": "2026-09-11T12:48:44Z",
      "rev": 192732,
      "pv": 3,
+     "prints": [
+      "EX-13,R,",
+      "EX-13,Alt,"
+     ],
      "text": [
       [
        "Effect",
@@ -4443,6 +4756,10 @@ window.DCG_DATA = {
      "revealed": "2026-09-01T06:24:17Z",
      "rev": 192733,
      "pv": 3,
+     "prints": [
+      "EX-13,U,",
+      "EX-13,LU,"
+     ],
      "text": [
       [
        "Effect",
@@ -4488,6 +4805,10 @@ window.DCG_DATA = {
      "revealed": "2026-09-10T06:02:21Z",
      "rev": 195414,
      "pv": 3,
+     "prints": [
+      "EX-13,R,",
+      "EX-13,Alt,"
+     ],
      "text": [
       [
        "Effect",
@@ -4532,6 +4853,10 @@ window.DCG_DATA = {
      "revealed": "2026-09-11T05:38:47Z",
      "rev": 192735,
      "pv": 3,
+     "prints": [
+      "EX-13,U,",
+      "EX-13,LU,"
+     ],
      "text": [
       [
        "Effect",
@@ -4577,6 +4902,10 @@ window.DCG_DATA = {
      "revealed": "2026-09-06T07:07:51Z",
      "rev": 192736,
      "pv": 3,
+     "prints": [
+      "EX-13,U,",
+      "EX-13,LU,"
+     ],
      "text": [
       [
        "Effect",
@@ -4622,6 +4951,10 @@ window.DCG_DATA = {
      "revealed": "2026-09-02T05:32:59Z",
      "rev": 192737,
      "pv": 3,
+     "prints": [
+      "EX-13,,",
+      "EX-13,L,F&CB"
+     ],
      "text": [
       [
        "Effect",
@@ -4708,6 +5041,10 @@ window.DCG_DATA = {
      "revealed": "2026-09-05T05:06:51Z",
      "rev": 192739,
      "pv": 3,
+     "prints": [
+      "EX-13,U,",
+      "EX-13,LU,"
+     ],
      "text": [
       [
        "Effect",
@@ -4751,6 +5088,10 @@ window.DCG_DATA = {
      "revealed": "2026-09-02T13:15:18Z",
      "rev": 192740,
      "pv": 3,
+     "prints": [
+      "EX-13,R,",
+      "EX-13,Alt,"
+     ],
      "text": [
       [
        "Effect",
@@ -4804,6 +5145,11 @@ window.DCG_DATA = {
        "6",
        "Lv.6 Blue or Green"
       ]
+     ],
+     "prints": [
+      "EX-13,SEC,",
+      "EX-13,Alt,",
+      "EX-13,Pull,GF"
      ],
      "text": [
       [
@@ -4871,6 +5217,11 @@ window.DCG_DATA = {
        "6",
        "Lv.6 any color"
       ]
+     ],
+     "prints": [
+      "EX-13,SEC,",
+      "EX-13,Alt,",
+      "EX-13,Pull,GF"
      ],
      "text": [
       [
@@ -6446,6 +6797,10 @@ window.DCG_DATA = {
      "revealed": "2026-11-11T00:50:30Z",
      "rev": 195948,
      "pv": 3,
+     "prints": [
+      "ST-25,C,",
+      "PRP-ST2526,C,F&STPR"
+     ],
      "text": [
       [
        "Inherited effect",
@@ -6494,6 +6849,10 @@ window.DCG_DATA = {
        "0",
        "Lv.2 Red"
       ]
+     ],
+     "prints": [
+      "ST-25,R,",
+      "PRP-ST2526,R,F&STPR"
      ],
      "text": [
       [
@@ -6552,6 +6911,10 @@ window.DCG_DATA = {
        "Lv.3 Red"
       ]
      ],
+     "prints": [
+      "ST-25,C,",
+      "PRP-ST2526,C,F&STPR"
+     ],
      "text": [
       [
        "Digivolve",
@@ -6608,6 +6971,10 @@ window.DCG_DATA = {
        "3",
        "Lv.4 Red"
       ]
+     ],
+     "prints": [
+      "ST-25,U,",
+      "PRP-ST2526,U,F&STPR"
      ],
      "text": [
       [
@@ -6666,6 +7033,10 @@ window.DCG_DATA = {
        "Lv.5 Red"
       ]
      ],
+     "prints": [
+      "ST-25,SR,",
+      "PRP-ST2526,SR,F&STPR"
+     ],
      "text": [
       [
        "Digivolve",
@@ -6719,6 +7090,10 @@ window.DCG_DATA = {
      "revealed": "2026-11-11T07:08:56Z",
      "rev": 195630,
      "pv": 3,
+     "prints": [
+      "ST-25,R,",
+      "PRP-ST2526,R,F&STPR"
+     ],
      "text": [
       [
        "Effect",
@@ -6789,6 +7164,10 @@ window.DCG_DATA = {
      "revealed": "2026-11-14T00:57:54Z",
      "rev": 197112,
      "pv": 3,
+     "prints": [
+      "ST-26,C,",
+      "PRP-ST2526,C,F&STPR"
+     ],
      "text": [
       [
        "Inherited effect",
@@ -6837,6 +7216,10 @@ window.DCG_DATA = {
        "0",
        "Lv.2 Blue"
       ]
+     ],
+     "prints": [
+      "ST-26,R,",
+      "PRP-ST2526,R,F&STPR"
      ],
      "text": [
       [
@@ -6895,6 +7278,10 @@ window.DCG_DATA = {
        "Lv.3 Blue"
       ]
      ],
+     "prints": [
+      "ST-26,C,",
+      "PRP-ST2526,C,F&STPR"
+     ],
      "text": [
       [
        "Rule",
@@ -6951,6 +7338,10 @@ window.DCG_DATA = {
        "3",
        "Lv.4 Blue"
       ]
+     ],
+     "prints": [
+      "ST-26,U,",
+      "PRP-ST2526,U,F&STPR"
      ],
      "text": [
       [
@@ -7009,6 +7400,10 @@ window.DCG_DATA = {
        "Lv.5 Blue"
       ]
      ],
+     "prints": [
+      "ST-26,SR,",
+      "PRP-ST2526,SR,F&STPR"
+     ],
      "text": [
       [
        "Effect",
@@ -7058,6 +7453,10 @@ window.DCG_DATA = {
      "revealed": "2026-11-14T07:37:11Z",
      "rev": 197111,
      "pv": 3,
+     "prints": [
+      "ST-26,R,",
+      "PRP-ST2526,R,F&STPR"
+     ],
      "text": [
       [
        "Effect",
@@ -7431,6 +7830,10 @@ window.DCG_DATA = {
        "Lv.2 Red or Black"
       ]
      ],
+     "prints": [
+      "BT-27,U,",
+      "BT-27-TOP,Box,"
+     ],
      "text": [
       [
        "Digivolve",
@@ -7791,6 +8194,10 @@ window.DCG_DATA = {
        "Lv.5 Red or Black"
       ]
      ],
+     "prints": [
+      "BT-27,SR,",
+      "BT-27,Alt,"
+     ],
      "text": [
       [
        "Digivolve",
@@ -7853,6 +8260,11 @@ window.DCG_DATA = {
        "3",
        "Lv.5 Red"
       ]
+     ],
+     "prints": [
+      "BT-27,SR,",
+      "BT-27,Alt,",
+      "BT-27,SP,"
      ],
      "text": [
       [
@@ -7969,6 +8381,10 @@ window.DCG_DATA = {
        "3",
        "Lv.5 Red"
       ]
+     ],
+     "prints": [
+      "BT-27,SR,",
+      "BT-27,Alt,"
      ],
      "text": [
       [
@@ -8707,6 +9123,10 @@ window.DCG_DATA = {
        "Lv.5 Blue or Black"
       ]
      ],
+     "prints": [
+      "BT-27,R,",
+      "BT-27-TOP,Box,"
+     ],
      "text": [
       [
        "Digivolve",
@@ -8768,6 +9188,10 @@ window.DCG_DATA = {
        "Lv.5 Blue"
       ]
      ],
+     "prints": [
+      "BT-27,SR,",
+      "BT-27,Alt,"
+     ],
      "text": [
       [
        "Assembly",
@@ -8823,6 +9247,10 @@ window.DCG_DATA = {
        "6",
        "Lv.6 Blue or Red or Green"
       ]
+     ],
+     "prints": [
+      "BT-27,SR,",
+      "BT-27,Alt,"
      ],
      "text": [
       [
@@ -8885,6 +9313,11 @@ window.DCG_DATA = {
        "5",
        "Lv.6 Blue or Black"
       ]
+     ],
+     "prints": [
+      "BT-27,UR,GF",
+      "BT-27,Alt,",
+      "BT-27,SP,"
      ],
      "text": [
       [
@@ -9322,6 +9755,10 @@ window.DCG_DATA = {
        "Lv.5 Yellow"
       ]
      ],
+     "prints": [
+      "BT-27,SR,",
+      "BT-27,Alt,"
+     ],
      "text": [
       [
        "Digivolve",
@@ -9383,6 +9820,10 @@ window.DCG_DATA = {
        "0",
        "Lv.2 Green"
       ]
+     ],
+     "prints": [
+      "BT-27,U,",
+      "BT-27,Alt,"
      ],
      "text": [
       [
@@ -9823,6 +10264,11 @@ window.DCG_DATA = {
        "Lv.5 Green or Black"
       ]
      ],
+     "prints": [
+      "BT-27,UR,GF",
+      "BT-27,Alt,",
+      "BT-27,SP,"
+     ],
      "text": [
       [
        "Digivolve",
@@ -9887,6 +10333,10 @@ window.DCG_DATA = {
        "5",
        "Lv.5 Green or Yellow"
       ]
+     ],
+     "prints": [
+      "BT-27,SR,",
+      "BT-27,Alt,"
      ],
      "text": [
       [
@@ -10038,6 +10488,10 @@ window.DCG_DATA = {
        "0",
        "Lv.2 Black"
       ]
+     ],
+     "prints": [
+      "BT-27,U,",
+      "BT-27,Alt,"
      ],
      "text": [
       [
@@ -10606,6 +11060,10 @@ window.DCG_DATA = {
        "Lv.5 Black or Red"
       ]
      ],
+     "prints": [
+      "BT-27,SR,",
+      "BT-27,Alt,"
+     ],
      "text": [
       [
        "Digivolve",
@@ -10668,6 +11126,10 @@ window.DCG_DATA = {
        "4",
        "Lv.5 Black or Red"
       ]
+     ],
+     "prints": [
+      "BT-27,SR,",
+      "BT-27,Alt,"
      ],
      "text": [
       [
@@ -10782,6 +11244,10 @@ window.DCG_DATA = {
        "4",
        "Lv.5 Black"
       ]
+     ],
+     "prints": [
+      "BT-27,SR,",
+      "BT-27,Alt,"
      ],
      "text": [
       [
@@ -10940,6 +11406,10 @@ window.DCG_DATA = {
        "0",
        "Lv.2 Purple"
       ]
+     ],
+     "prints": [
+      "BT-27,U,",
+      "BT-27,Alt,"
      ],
      "text": [
       [
@@ -11362,6 +11832,10 @@ window.DCG_DATA = {
        "Lv.5 Purple"
       ]
      ],
+     "prints": [
+      "BT-27,SR,",
+      "BT-27,Alt,"
+     ],
      "text": [
       [
        "Digivolve",
@@ -11423,6 +11897,10 @@ window.DCG_DATA = {
        "3",
        "Lv.5 Purple"
       ]
+     ],
+     "prints": [
+      "BT-27,R,",
+      "BT-27-TOP,Box,"
      ],
      "text": [
       [
@@ -11491,6 +11969,10 @@ window.DCG_DATA = {
        "Lv.5 Purple or Black"
       ]
      ],
+     "prints": [
+      "BT-27,SR,",
+      "BT-27,Alt,"
+     ],
      "text": [
       [
        "Digivolve",
@@ -11553,6 +12035,11 @@ window.DCG_DATA = {
        "Lv.6 Purple or Green"
       ]
      ],
+     "prints": [
+      "BT-27,UR,GF",
+      "BT-27,Alt,",
+      "BT-27,SP,"
+     ],
      "text": [
       [
        "Digivolve",
@@ -11612,6 +12099,10 @@ window.DCG_DATA = {
      "revealed": "2026-11-15T07:12:21Z",
      "rev": 195978,
      "pv": 3,
+     "prints": [
+      "BT-27,R,",
+      "BT-27-TOP,Box,"
+     ],
      "text": [
       [
        "Effect",
@@ -11696,6 +12187,10 @@ window.DCG_DATA = {
      "revealed": "2026-11-17T06:04:55Z",
      "rev": 197118,
      "pv": 3,
+     "prints": [
+      "BT-27,R,",
+      "BT-27-TOP,Box,"
+     ],
      "text": [
       [
        "Effect",
@@ -12309,6 +12804,11 @@ window.DCG_DATA = {
        "Lv.6 Black or Yellow or Red"
       ]
      ],
+     "prints": [
+      "BT-27,SEC,",
+      "BT-27,Alt,",
+      "BT-27,Pull,"
+     ],
      "text": [
       [
        "Digivolve",
@@ -12368,6 +12868,11 @@ window.DCG_DATA = {
      "revealed": "2026-11-05T12:31:04Z",
      "rev": 198586,
      "pv": 3,
+     "prints": [
+      "BT-27,SEC,",
+      "BT-27,Alt,",
+      "BT-27,Pull,"
+     ],
      "text": [
       [
        "Effect",
@@ -13551,6 +14056,10 @@ window.DCG_DATA = {
        "Lv.5 Yellow or Purple"
       ]
      ],
+     "prints": [
+      "EX-14,SR,",
+      "EX-14,Alt,"
+     ],
      "text": [
       [
        "Digivolve",
@@ -14033,6 +14542,10 @@ window.DCG_DATA = {
        "Lv.5 Green"
       ]
      ],
+     "prints": [
+      "EX-14,SR,",
+      "EX-14,Alt,"
+     ],
      "text": [
       [
        "Digivolve",
@@ -14196,6 +14709,10 @@ window.DCG_DATA = {
        "4",
        "Lv.6 Black or Purple"
       ]
+     ],
+     "prints": [
+      "EX-14,SR,",
+      "EX-14,Alt,"
      ],
      "text": [
       [
@@ -14935,6 +15452,11 @@ window.DCG_DATA = {
        "Lv.4 Purple or Yellow"
       ]
      ],
+     "prints": [
+      "EX-14,SR,",
+      "EX-14,Alt,",
+      "EX-14,Pull,GF"
+     ],
      "text": [
       [
        "Digivolve",
@@ -15368,6 +15890,11 @@ window.DCG_DATA = {
        "Lv.5 Purple or Green"
       ]
      ],
+     "prints": [
+      "EX-14,SR,",
+      "EX-14,Alt,",
+      "EX-14,Pull,GF"
+     ],
      "text": [
       [
        "Digivolve",
@@ -15533,6 +16060,10 @@ window.DCG_DATA = {
        "Lv.6 Purple or Yellow"
       ]
      ],
+     "prints": [
+      "EX-14,UR,",
+      "EX-14,Alt,"
+     ],
      "text": [
       [
        "Digivolve",
@@ -15607,7 +16138,48 @@ window.DCG_DATA = {
      ]
     },
     {
-     "n": "EX14-064"
+     "n": "EX14-064",
+     "name": "Gemmon",
+     "jp": "ジェムモン",
+     "type": "Digimon",
+     "colors": [
+      "White"
+     ],
+     "rarity": "U",
+     "level": "3",
+     "cost": "3",
+     "dp": "2000",
+     "attribute": "Vaccine",
+     "traits": [
+      "Mythical Beast",
+      "ALYSION"
+     ],
+     "artist": "banira",
+     "revealed": "2027-01-01T12:34:51Z",
+     "rev": 199126,
+     "pv": 3,
+     "text": [
+      [
+       "Digivolve",
+       "[Tokomon]: Cost 0"
+      ],
+      [
+       "Effect",
+       "[Your Turn] When this Digimon would digivolve into a Digimon card with [Gemmon] in its text, reduce the cost by 1."
+      ],
+      [
+       "Inherited effect",
+       "[On Deletion] You may play 1 [Gemmon] from your hand without paying the cost."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-064",
+       "file": "images/EX14-064.webp",
+       "v": "20270101123451",
+       "source": "EX14-064-Sample.png@20270101123451"
+      }
+     ]
     },
     {
      "n": "EX14-065",
@@ -15667,6 +16239,10 @@ window.DCG_DATA = {
      "revealed": "2026-12-14T12:46:03Z",
      "rev": 197355,
      "pv": 3,
+     "prints": [
+      "EX-14,R,",
+      "EX-14,Alt,"
+     ],
      "text": [
       [
        "Effect",
@@ -15714,6 +16290,10 @@ window.DCG_DATA = {
      "revealed": "2026-12-18T12:37:17Z",
      "rev": 197530,
      "pv": 3,
+     "prints": [
+      "EX-14,R,",
+      "EX-14,Alt,"
+     ],
      "text": [
       [
        "Effect",
@@ -15921,6 +16501,10 @@ window.DCG_DATA = {
      "revealed": "2026-12-16T13:54:18Z",
      "rev": 197488,
      "pv": 3,
+     "prints": [
+      "EX-14,R,",
+      "EX-14,Alt,"
+     ],
      "text": [
       [
        "Effect",
@@ -15987,7 +16571,43 @@ window.DCG_DATA = {
      ]
     },
     {
-     "n": "EX14-074"
+     "n": "EX14-074",
+     "name": "Futre",
+     "jp": "フトゥレ",
+     "type": "Tamer",
+     "colors": [
+      "White"
+     ],
+     "rarity": "U",
+     "level": null,
+     "cost": "3",
+     "dp": null,
+     "attribute": null,
+     "traits": [
+      "ALYSION"
+     ],
+     "artist": "Ryodan",
+     "revealed": "2027-01-01T12:35:03Z",
+     "rev": 199127,
+     "pv": 3,
+     "text": [
+      [
+       "Effect",
+       "[Start of Your Main Phase] By returning this Tamer to the bottom of the deck, you may play 1 [Kanata Hondo] from your hand without paying the cost. After, if you don't have a Digimon, you may play 1 [Gemmon] from your trash without paying the cost.\n[On Play] Reveal the top 3 cards of your deck. Add 1 [ALYSION] trait card among them to the hand. Return the rest to the bottom of the deck."
+      ],
+      [
+       "Security effect",
+       "[Security] Play this card without paying the cost."
+      ]
+     ],
+     "art": [
+      {
+       "key": "EX14-074",
+       "file": "images/EX14-074.webp",
+       "v": "20270101123503",
+       "source": "EX14-074-Sample.png@20270101123503"
+      }
+     ]
     },
     {
      "n": "EX14-075",
@@ -16063,6 +16683,11 @@ window.DCG_DATA = {
        "Lv.6 Yellow or Purple or Red"
       ]
      ],
+     "prints": [
+      "EX-14,SEC,",
+      "EX-14,Alt,",
+      "EX-14,Pull,GF"
+     ],
      "text": [
       [
        "Digivolve",
@@ -16125,6 +16750,11 @@ window.DCG_DATA = {
        "5",
        "Lv.6 Purple"
       ]
+     ],
+     "prints": [
+      "EX-14,SEC,",
+      "EX-14,Alt,",
+      "EX-14,Pull,GF"
      ],
      "text": [
       [
