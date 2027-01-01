@@ -98,7 +98,9 @@ export function fields(wikitext) {
 
 /** A card page's "sets" field: one "artist,CODE,rarity,finish,regions" line for each product the card is in. */
 export const printings = (f) => (f.sets ?? '').split('\n').map((line) => line.split(',').map((s) => s.trim())).filter((p) => p.length >= 5)
-  .map((p) => ({ artist: p[0], code: p[1], english: /^en/i.test(p.at(-1)) }));
+  .map((p) => ({ artist: p[0], code: p[1], kind: p[2], finish: p[3], english: /^en/i.test(p.at(-1)) }));
+/** Every English printing of a card in one short text, such as "BT-08,Alt,TE". The wiki numbers its pictures in this order, so this says what each picture shows. See arts.mjs. */
+export const englishPrints = (f) => printings(f).filter((p) => p.english).map((p) => [p.code, p.kind, p.finish].join(','));
 
 export function parseRarities(text) {
   const out = {};

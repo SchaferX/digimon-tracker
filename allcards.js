@@ -28,4 +28,10 @@ const undated = oldestFirst.filter((s) => !s.date);
 const newestFirst = [...[...dated].reverse(), ...undated];
 const CARDS = newestFirst.flatMap((s) => s.cards);
 const byId = new Map(CARDS.map((c) => [c.id, c]));
+/** One version of a card, such as its Alternate Art, as a card of its own with the ID "BT8-012~489123". "version" is "r" for the regular card, or an ID from data/prices.js. Undefined if the card is not in the list. */
+function versionCard(n, version) {
+  const id = `${n}~${version}`;
+  if (!byId.has(id) && byId.has(n)) byId.set(id, { ...byId.get(n), id, version, versionName: versionLabel(n, version) });
+  return byId.get(id);
+}
 const setName = (s) => (s.date ? `${s.code} ${s.name}` : s.name);

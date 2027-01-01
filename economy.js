@@ -185,13 +185,12 @@ function explanation() {
 
 // ---------- cards of one set ----------
 const tag = (now, before) => { const change = Math.round((now / before - 1) * 100); return `<span class="change ${change < 0 ? 'down' : 'up'}">${change < 0 ? '−' : '+'}${Math.abs(change)}%</span>`; };
-/** A card with its price below it instead of its number. "note" is the version, or what kind of pull it is. */
-function priceTile(n, price, note, before = 0) {
-  const c = byId.get(n);
+/** A card with the picture of this version, and its price below it instead of its number. "note" is the version, or what kind of pull it is. */
+function priceTile(n, version, price, note, before = 0) {
+  const c = versionCard(n, version ?? '?'); // data from before the versions were saved has no ID
   if (!c) return '';
-  const art = c.art?.[0];
   return `<button class="tile priced" data-card="${c.id}" title="${esc(`${c.name}, ${n}${note ? `, ${note}` : ''}`)}" style="${colorVars(c)}">
-    <span class="face">${art ? `<img loading="lazy" src="${src(art)}" alt="${esc(c.name)}">` : `<span class="noart">${esc(c.name)}<br>(no picture yet)</span>`}</span>
+    ${faceHtml(c)}
     <span class="cost"><b>${price ? dollars(price) : 'No price'}</b>${before ? tag(price, before) : ''}</span>
     ${before ? `<span class="version">was ${dollars(before)}</span>` : ''}
     <span class="version">${esc(note)}</span></button>`;
@@ -211,22 +210,24 @@ function renderHits() {
   if (!box.forecasts) return renderContents(box);
   const min = DATA.rates.minimum;
   const cards = Object.entries(box.pulls).filter(([kind]) => KINDS[kind] || kind === 'foil')
-    .flatMap(([kind, p]) => p.cards.filter(([, , price]) => price >= min).map(([n, name, price]) => [n, name || KINDS[kind], price])).sort((a, b) => b[2] - a[2]);
+    .flatMap(([kind, p]) => p.cards.filter(([, , price]) => price >= min).map(([n, name, price, id]) => [n, name || KINDS[kind], price, id])).sort((a, b) => b[2] - a[2]);
   const often = ['SR', 'UR', 'SEC', 'alt', 'special'].filter((k) => box.pulls[k]).map((k) => {
     const each = DATA.rates.estimates.map((e) => e[box.kind][k]);
     const [low, high] = [Math.min(...each), Math.max(...each)];
     const boxes = (n) => (n > 1 / 3 ? Number((1 / n).toFixed(1)) : Math.round(1 / n));
     return `<li><span>${KINDS[k]}</span><b>${high < 1 ? (boxes(low) === boxes(high) ? `1 in ${boxes(high)} boxes` : `1 in ${boxes(high)} to ${boxes(low)} boxes`) : `${range(each, (n) => String(Number(n.toFixed(1))))} a box`}</b></li>`;
   }).join('');
-  drawHits(box, `<p class="lead">${cards.length} cards and versions worth ${dollars(min).replace('.00', '')} or more${box.pulls.foil ? ', including Limited Foils, which the forecast leaves out' : ''}. Pictures show the regular card.</p>
-    <ul class="often" aria-label="How many are in a box, estimated">${often}</ul>`, cards.map(([n, name, price]) => priceTile(n, price, name)).filter(Boolean));
+  drawHits(box, `<p class="lead">${cards.length} cards and versions worth ${dollars(min).replace('.00', '')} or more${box.pulls.foil ? ', including Limited Foils, which the forecast leaves out' : ''}. ${pictureNote(cards.map(([n, , , id]) => [n, id]))}</p>
+    <ul class="often" aria-label="How many are in a box, estimated">${often}</ul>`, cards.map(([n, name, price, id]) => priceTile(n, id, price, name)).filter(Boolean));
 }
+/** Says so if a version is shown with the picture of the regular card. */
+const pictureNote = (list) => (list.some(([n, id]) => byId.has(n) && !versionArt(versionCard(n, id ?? '?')).sure) ? 'If it is not certain what a version looks like, its picture says “Regular art shown”.' : '');
 
 /** Every card in a starter deck, LM box, promo set or tournament pack, the most expensive first. */
 function renderContents(item) {
   const it = thing(item);
   const some = item.art && `New art, ${item.artCopies} of ${item.art.length} in a box`;
-  const cards = [...(item.art ?? []).map(([n, price]) => [n, price, some]), ...item.cards.map(([n, price, copies]) => [n, price, copies ? `${copies} ${copies === 1 ? 'copy' : 'copies'}` : item.kind === 'TOUR' ? 'Prize card' : 'Copies not published'])]
+  const cards = [...(item.art ?? []).map(([n, price, , id]) => [n, price, some, id]), ...item.cards.map(([n, price, copies, id]) => [n, price, copies ? `${copies} ${copies === 1 ? 'copy' : 'copies'}` : item.kind === 'TOUR' ? 'Prize card' : 'Copies not published', id])]
     .sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0));
   const elsewhere = cards.filter(([n]) => !byId.has(n)); // such as the cards of the Alysion app
   const sum = sumOf(item);
@@ -236,13 +237,14 @@ function renderContents(item) {
     : `Every card in this ${it}. How many copies of each it holds has not been published, so its value is not known yet.`;
   const lines = [
     lead,
-    `Prices are for one copy of the version in this ${it}. Pictures show the regular card.`,
+    `Prices are for one copy of the version in this ${it}.`,
+    pictureNote(cards.map(([n, , , id]) => [n, id])),
     cards.some(([, price]) => !price) ? 'Cards without a price are not counted.' : '',
     item.types > cards.length ? `${item.types - cards.length} of its ${item.types} different cards could not be found.` : '',
     item.extras?.length ? `Also inside, and not counted: ${esc(item.extras.join(', '))}.` : '',
     elsewhere.length ? `Not shown, because they are not on this site: ${elsewhere.map(([n, price]) => `${n}${price ? ` (${dollars(price)})` : ''}`).join(', ')}.` : '',
   ];
-  drawHits(item, `<p class="lead">${lines.filter(Boolean).join(' ')}</p>`, cards.map(([n, price, note]) => priceTile(n, price, note)).filter(Boolean));
+  drawHits(item, `<p class="lead">${lines.filter(Boolean).join(' ')}</p>`, cards.map(([n, price, note, id]) => priceTile(n, id, price, note)).filter(Boolean));
 }
 
 // ---------- price changes ----------
@@ -250,22 +252,22 @@ function renderChanges() {
   const { to, periods } = DATA.changes;
   const { from, up, down } = periods[state.days];
   document.querySelectorAll('[data-days]').forEach((b) => b.setAttribute('aria-pressed', Number(b.dataset.days) === state.days));
-  const list = (title, rows, none) => `<h3>${title}</h3>${rows.length ? `<div class="grid strip">${rows.map(([n, name, now, before]) => priceTile(n, now, name || 'Regular card', before)).join('')}</div>` : `<p class="muted">${none}</p>`}`;
+  const list = (title, rows, none) => `<h3>${title}</h3>${rows.length ? `<div class="grid strip">${rows.map(([n, name, now, before, id]) => priceTile(n, id, now, name || 'Regular card', before)).join('')}</div>` : `<p class="muted">${none}</p>`}`;
   $('changes').innerHTML = `<p class="lead">From ${dayText(from)} to ${dayText(to)}. Only cards that are or were worth ${dollars(DATA.rates.minimum).replace('.00', '')} or more.</p>
     ${list('Went up', up, 'No card went up.')}${list('Went down', down, 'No card went down.')}`;
 }
 
 // ---------- card details and address ----------
-function openCard(id, artIndex = 0) {
+function openCard(id, artIndex) {
   const c = byId.get(id);
   if (!c) return;
   const tiles = [...document.querySelectorAll('[data-card]')];
   const near = document.activeElement?.closest?.('.grid'); // the arrows go through the list that the card was opened from
   if (!$('card').open) state.shown = [...new Set(tiles.filter((t) => !near || t.closest('.grid') === near).map((t) => t.dataset.card))];
   const s = SETS.get(c.set);
-  showCard(c, state.shown.includes(id) ? state.shown : [id], { artIndex, notes: [`From <b>${esc(c.source?.name ?? setName(s))}</b>`] });
+  showCard(c, state.shown.includes(id) ? state.shown : [id], { artIndex: artIndex ?? versionArt(c).index, notes: [`From <b>${esc(c.source?.name ?? setName(s))}</b>`] });
 }
-const updateAddress = () => setAddress(() => ($('card').open ? `#${$('card').dataset.id}` : `#${state.code}`));
+const updateAddress = () => setAddress(() => ($('card').open ? cardAddress() : `#${state.code}`));
 
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 /** Scrolls to a heading and moves the keyboard focus there too. */

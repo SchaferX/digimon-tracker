@@ -2,26 +2,51 @@
 // With a view-only link (guest), the page shows somebody else's collection, without anything that could change it.
 // "tab" is what is being looked at: the cards that are owned (mine), not owned yet (missing), or wanted (wish). "folder" is the open folder in "mine", or null.
 // "way" is how cards are added: by choosing them (cards), a whole starter deck (deck), or a pasted list (list).
+// In "mine" and "wish" every version of a card is a tile of its own (versionCard() in allcards.js). In "missing" and while adding, a card is one tile.
 // "mode" is what a tap on a card does: open it (look), choose it (pick), or show plus and minus buttons for the folder "target" (add).
+// The versions have many names, so the filter has groups of them.
+const VERSION_GROUPS = { regular: 'Regular', alt: 'Alternate art', special: 'SP, rare pull and gold', foil: 'Foil', pre: 'Pre-release', box: 'Box topper and promo', reprint: 'Reprint and LM pack', event: 'Event, prize and promo' };
+function versionGroup({ version, versionName: name }) {
+  if (version === REGULAR) return 'regular';
+  if (/^(Limited )?Foil$|, foil$/.test(name)) return 'foil';
+  if (/^(Pre-release|Release event)\b/.test(name)) return 'pre';
+  if (/^(SP|Special Rare|Rare Pull|Gold|Textured)\b(?! Alternate)|Ghost Rare|Special Edition|, Textured$|^Alternate Art with/.test(name)) return 'special';
+  if (/^LM-\d|Reprint|^Revision Pack/.test(name)) return 'reprint';
+  if (/Box Topper|Box Promo|Legend Pack|^(Extended|Full) Art$/.test(name)) return 'box';
+  return /^(Alternate Art|Parallel Rare|Textured Alternate|English Exclusive Alternate|\d Star Alternate)/.test(name) ? 'alt' : 'event';
+}
+FACETS.version = { label: 'Version', of: (c) => (c.version ? [versionGroup(c)] : []), order: Object.keys(VERSION_GROUPS), names: VERSION_GROUPS, values: Object.keys(VERSION_GROUPS) };
+const hasAltArt = FACETS.alt.of;
+FACETS.alt.of = (c) => (c.version ? [] : hasAltArt(c)); // the version says more
+
 const state = { ...listState(), tab: 'mine', folder: null, mode: 'look', target: UNSORTED, before: null, had: 0, way: 'cards', deck: null, times: 1, text: '', picked: new Set(), form: null };
 const WAYS = { cards: 'Choose cards', deck: 'Starter deck', list: 'Paste a list' };
 const TABS = { mine: guest ? 'All cards' : 'All my cards', wish: 'Wishlist', missing: 'Collection Progress' };
 if (PRICES) {
   SORTS.worth = 'Value of your copies';
-  SORT_VALUES.worth = (c) => rowsWorth(rowsHere(c.n)) || NaN;
+  SORT_VALUES.worth = (c) => rowsWorth(rowsFor(c)) || NaN;
+  SORT_VALUES.price = (c) => (c.version ? versionPrice(c.n, c.version) : cardPrices(c).amount) ?? NaN;
 }
 
 const rowsHere = (n) => (state.mode === 'add' ? copiesOf(n, state.target) : state.tab === 'mine' ? copiesOf(n, state.folder) : state.tab === 'wish' ? copiesOf(n, WISHLIST) : []);
+/** The same copies, but only of the version that a tile is about. */
+const rowsFor = (c) => rowsHere(c.n).filter((row) => !c.version || row.version === c.version);
+/** A tile for every version, the regular card first and then from cheap to expensive. */
+function versionsHere({ n }) {
+  const versions = [...new Set(rowsHere(n).map((row) => row.version))];
+  const place = (v) => (v === REGULAR ? -1 : versionPrice(n, v) ?? Infinity);
+  return versions.sort((a, b) => place(a) - place(b) || a.localeCompare(b)).map((version) => versionCard(n, version));
+}
 let cards = []; // the cards being searched
 const pool = () => cards;
 function choosePool() {
-  cards = state.mode === 'add' ? CARDS : CARDS.filter((c) => (state.tab === 'missing' ? !copiesOf(c.n).length : rowsHere(c.n).length));
+  cards = state.mode === 'add' ? CARDS : state.tab === 'missing' ? CARDS.filter((c) => !copiesOf(c.n).length) : CARDS.flatMap(versionsHere);
   return cards;
 }
 const isStart = () => (state.mode === 'add' || state.tab === 'missing') && nothingAsked();
 const plural = (n, one, many = `${one}s`) => `${number(n)} ${n === 1 ? one : many}`;
 const total = (rows) => `${plural(countOf(rows), 'card')}${PRICES && rows.length ? `, ${dollars(rowsWorth(rows))}` : ''}`;
-const cardWord = (n) => `${state.mode !== 'add' && state.tab !== 'missing' ? 'different ' : ''}${n === 1 ? 'card' : 'cards'}`;
+const cardWord = (n) => (n === 1 ? 'card' : state.mode !== 'add' && state.tab !== 'missing' ? 'cards and versions' : 'cards');
 
 // ---------- page ----------
 function renderPage() {
@@ -49,12 +74,12 @@ function renderPage() {
 }
 
 /** Three real cards, held like a hand of cards. */
-const fan = (list) => `<span class="fan" aria-hidden="true">${list.length ? list.map((c) => `<img src="${src(c.art[0])}" alt="" loading="lazy">`).join('') : '<i></i>'}</span>`;
+const fan = (list) => `<span class="fan" aria-hidden="true">${list.length ? list.map((c) => `<img src="${src(c.art[versionArt(c).index])}" alt="" loading="lazy">`).join('') : '<i></i>'}</span>`;
 /** The most valuable cards of a folder, so that it can be recognized. */
 function bestCards(rows) {
   const best = new Map();
-  for (const row of rows) best.set(row.n, Math.max(best.get(row.n) ?? 0, versionPrice(row.n, row.version) ?? 0));
-  return [...best].sort((a, b) => b[1] - a[1]).map(([n]) => byId.get(n)).filter((c) => c?.art?.length).slice(0, 3);
+  for (const { n, version } of rows) best.set(`${n}|${version}`, versionPrice(n, version) ?? 0);
+  return [...best].sort((a, b) => b[1] - a[1]).map(([key]) => versionCard(...key.split('|'))).filter((c) => c?.art?.length).slice(0, 3);
 }
 
 function renderWelcome() {
@@ -134,18 +159,22 @@ function drawn() {
 }
 
 // ---------- cards ----------
+/** The price under a card, and what all copies of it are worth together. */
+function costLine(c, amount) {
+  if (!PRICES) return '';
+  const price = c.version ? versionPrice(c.n, c.version) : cardPrices(c).amount;
+  return `<span class="cost"><b>${price ? `${!c.version && !hasRegular(c.n) ? '<small>From</small> ' : ''}${dollars(price)}` : 'No price'}</b>${price && amount > 1 ? `<small>${dollars(price * amount)} total</small>` : ''}</span>`;
+}
 function tile(c) {
-  const rows = rowsHere(c.n);
+  const rows = rowsFor(c);
   const amount = countOf(rows);
   const face = cardTile(c, `<span class="extra">${esc(c.rarity)}</span>`);
   if (state.mode === 'add') {
     const owned = countOf(copiesOf(c.n));
     return `<div class="slot ${amount ? 'has' : ''}" data-slot="${c.id}">${face}${owned && owned !== amount ? `<b class="have">You own ${owned}</b>` : ''}${stepper(amount, `data-n="${c.n}"`, c.name)}</div>`;
   }
-  const special = rows.filter((row) => row.version !== REGULAR);
-  const label = !special.length ? '' : new Set(rows.map((row) => row.version)).size > 1 ? 'Several versions' : versionLabel(c.n, special[0].version);
   const on = state.mode === 'pick' && state.picked.has(c.id);
-  return `<div class="slot ${on ? 'on' : ''}" data-slot="${c.id}">${state.mode === 'pick' ? face.replace('<button ', `<button aria-pressed="${on}" `) : face}${amount > 1 ? `<b class="have">×${amount}</b>` : ''}${state.mode === 'pick' ? '<i class="tick" aria-hidden="true"></i>' : ''}${label ? `<span class="version">${esc(label)}</span>` : ''}</div>`;
+  return `<div class="slot ${on ? 'on' : ''}" data-slot="${c.id}">${state.mode === 'pick' ? face.replace('<button ', `<button aria-pressed="${on}" `) : face}${amount > 1 ? `<b class="have">×${amount}</b>` : ''}${state.mode === 'pick' ? '<i class="tick" aria-hidden="true"></i>' : ''}${costLine(c, amount)}${c.version ? `<span class="version" title="${esc(c.versionName)}">${esc(c.versionName)}</span>` : ''}</div>`;
 }
 /** Redraws one card. The picture stays, so nothing flickers, and so does the keyboard focus. */
 function updateSlot(slot) {
@@ -200,7 +229,7 @@ function finish() {
   if (count > 0) say(`Added ${plural(count, 'card')}.`);
   redraw();
 }
-const pickedRows = () => [...state.picked].flatMap((id) => rowsHere(byId.get(id).n));
+const pickedRows = () => [...state.picked].flatMap((id) => rowsFor(byId.get(id)));
 function movePicked(folder) {
   const rows = pickedRows().filter((row) => row.folder !== folder);
   const back = changeCollection({ items: moveChanges(rows, folder) });
@@ -251,7 +280,7 @@ function readList(text) {
 const countIn = (list) => list.reduce((sum, { amount }) => sum + amount, 0);
 const worthOf = (list) => list.reduce((sum, { n, version, amount }) => sum + amount * (versionPrice(n, version) ?? 0), 0);
 const MOST_SHOWN = 120;
-const previewCards = (list) => `<div class="grid">${list.slice(0, MOST_SHOWN).map(({ n, version, amount }) => `<div class="slot">${cardTile(byId.get(n))}<b class="have">×${amount}</b>${version === REGULAR ? '' : `<span class="version">${esc(versionLabel(n, version))}</span>`}</div>`).join('')}</div>
+const previewCards = (list) => `<div class="grid">${list.slice(0, MOST_SHOWN).map(({ n, version, amount }) => `<div class="slot">${cardTile(versionCard(n, version))}<b class="have">×${amount}</b>${version === REGULAR ? '' : `<span class="version">${esc(versionLabel(n, version))}</span>`}</div>`).join('')}</div>
   ${list.length > MOST_SHOWN ? `<p class="muted">And ${number(list.length - MOST_SHOWN)} more.</p>` : ''}`;
 const addButton = (list) => `<button class="primary" data-bulk-add ${list.length ? '' : 'disabled'}>Add ${plural(countIn(list), 'card')} to ${esc(folderName(state.target))}</button>`;
 const chosenDeck = () => { const deck = DECKS.find((d) => d.code === state.deck); const list = deck && deckCards(deck); return list?.map((x) => ({ ...x, amount: x.amount * state.times })) ?? null; };
@@ -326,7 +355,7 @@ function renderDash() {
         <p>${plural(countOf(rows), 'card')}, ${number(new Set(rows.map((row) => row.n)).size)} different</p>${PRICES && unpriced ? `<p class="muted">${plural(unpriced, 'card has', 'cards have')} no market price yet and ${unpriced === 1 ? 'is' : 'are'} not counted.</p>` : ''}
         ${PRICES ? `<p class="muted">Prices of ${priceDate}. Selling usually brings in less.</p>` : ''}</div>
       ${PRICES && !guest ? '<div class="chart" id="chart"></div>' : ''}</section>
-    ${top.length ? `<section class="panel"><h2>Most valuable cards</h2><div class="grid strip">${top.map((row) => `<div class="slot">${cardTile(byId.get(row.n))}${row.amount > 1 ? `<b class="have">×${row.amount}</b>` : ''}<span class="cost">${dollars(worth(row))}</span><span class="version">${esc(versionLabel(row.n, row.version))}</span></div>`).join('')}</div></section>` : ''}
+    ${top.length ? `<section class="panel"><h2>Most valuable cards</h2><div class="grid strip">${top.map((row) => `<div class="slot">${cardTile(versionCard(row.n, row.version))}${row.amount > 1 ? `<b class="have">×${row.amount}</b>` : ''}<span class="cost">${dollars(worth(row))}</span><span class="version">${esc(versionLabel(row.n, row.version))}</span></div>`).join('')}</div></section>` : ''}
     ${folders.length > 1 ? `<section class="panel"><h2>Value by folder</h2><div class="by-folder">${folders.map(({ id, value }) => `<button data-folder="${id}"><span>${esc(folderName(id))}</span><i style="width:${(value / folders[0].value) * 100}%"></i><b>${dollars(value)}</b></button>`).join('')}</div></section>` : ''}`;
   if (PRICES && !guest) drawChart();
 }
@@ -541,7 +570,7 @@ document.addEventListener('collection', ({ detail }) => {
     if (state.folder && !folderExists(state.folder)) return redraw();
     if (state.mode === 'add') $('mode-bar').innerHTML = ''; else renderGrid();
   }
-  document.querySelectorAll('[data-slot]').forEach((slot) => { if (!detail.numbers || detail.numbers.has(slot.dataset.slot)) updateSlot(slot); });
+  document.querySelectorAll('[data-slot]').forEach((slot) => { if (!detail.numbers || detail.numbers.has(byId.get(slot.dataset.slot).n)) updateSlot(slot); });
   renderAround();
 });
 // Amounts changed in the card details can mean that a card no longer belongs in the list behind it.
@@ -560,6 +589,7 @@ function readPageLink(params) {
   state.had = everything();
   state.way = Object.hasOwn(WAYS, params.get('way')) ? params.get('way') : 'cards';
   state.deck = null;
+  if (state.mode !== 'add' && state.tab !== 'missing' && params.delete('alt')) params.set('version', 'alt'); // links from before every version had its own tile
 }
 
 /** Shows somebody else's collection, or why that is not possible. */

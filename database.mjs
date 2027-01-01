@@ -8,7 +8,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import {
   ROOT, PARSER_VERSION, RARITY_ORDER, warnings, warn, wiki, wikiPages, wikiImages, inParallel, prefixOf, numberOf, parseDate, fields,
-  officialInfo, parseCardRows, promoSources, cardFacts, extraFacts, cleanSetName, groupImages, addCardText,
+  officialInfo, parseCardRows, promoSources, cardFacts, extraFacts, cleanSetName, groupImages, englishPrints, addCardText,
   loadVersions, saveVersions, hasPicture, pictureKey, download, downloads,
 } from './wiki.mjs';
 
@@ -75,10 +75,10 @@ async function readSet({ code, title }, titles, tracked, old) {
     const p = pages.get(n);
     const f = p ? fields(p.text) : {};
     if (!f.name) continue; // a placeholder page for a card that is not revealed
-    const card = { n, ...cardFacts(n, f, listFacts(rows.get(n), f)), ...(sources.has(n) && { source: sources.get(n).name }), ...extraFacts(f), rev: p.rev, text: [], art: [] };
+    const art = files.get(n);
+    const card = { n, ...cardFacts(n, f, listFacts(rows.get(n), f)), ...(sources.has(n) && { source: sources.get(n).name }), ...extraFacts(f), rev: p.rev, ...(art?.alts.length && { prints: englishPrints(f) }), text: [], art: [] };
     const saved = before.get(n);
     if (saved && saved.rev === p.rev && saved.pv === PARSER_VERSION) card.text = saved.text ?? []; else needText.push([card, f]);
-    const art = files.get(n);
     Object.defineProperty(card, 'wanted', { value: art ? [art.main, ...art.alts].filter(Boolean) : [] }); // not saved
     Object.defineProperty(card, 'saved', { value: saved?.art ?? [] });
     cards.push(card);

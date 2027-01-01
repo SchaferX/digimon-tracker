@@ -8,7 +8,7 @@ const keywords = remember((c) => [...new Set((c.text ?? []).flatMap(([, text]) =
   .map((m) => m[1].replace(/\(.*\)|\[.*\]/g, '').replace(/\s(up to )?[+-]? ?\d+/g, '').trim())).filter(Boolean))]); // "De-Digivolve 4" is "De-Digivolve"
 /** Text as plain words with a space around them, so that "omnimon x antibody" finds "Omnimon (X Antibody)". */
 const words = (text) => ` ${text.toLowerCase().replace(/['’]/g, '').replace(/[\0-\x2f\x3a-\x60\x7b-\xbf\u2000-\u206f\u3000-\u303f\u30fb\uff01-\uff0f\uff1a-\uff20]+/g, ' ').trim()} `; // a plain list of punctuation: \p{L} takes several times as long for all cards
-const searchText = remember((c) => words([c.n, c.name, c.jp, c.type, ...(c.colors ?? []), c.level && `level ${c.level}`, c.artist, c.source?.name, ...(c.traits ?? []), ...(c.text ?? []).flat()].filter(Boolean).join('\n')));
+const searchText = remember((c) => words([c.n, c.name, c.jp, c.type, ...(c.colors ?? []), c.level && `level ${c.level}`, c.artist, c.source?.name, c.versionName, ...(c.traits ?? []), ...(c.text ?? []).flat()].filter(Boolean).join('\n')));
 /** Prepares the search a little at a time while the browser has nothing to do, so that the first letter somebody types is not slow. */
 function warmUp(cards, at = 0) {
   if (at < cards.length) setTimeout(() => { const end = performance.now() + 8; while (at < cards.length && performance.now() < end) searchText(cards[at++]); warmUp(cards, at); }, 30);
@@ -130,7 +130,7 @@ function filtersFromLink(params, cards) {
   f.colorAll = params.get('colors') === 'all';
   for (const k of Object.keys(FACETS)) {
     if (!params.has(k)) continue;
-    const known = new Set(cards.flatMap(FACETS[k].of));
+    const known = new Set(FACETS[k].values ?? cards.flatMap(FACETS[k].of));
     f[k] = [...new Set(params.get(k).split(','))].filter((v) => known.has(v));
   }
   for (const k of Object.keys(RANGES)) {

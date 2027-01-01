@@ -6,7 +6,7 @@ import path from 'node:path';
 import {
   ROOT, WIKI, PARSER_VERSION, RARITY_ORDER, warnings, warn, wiki, wikiPages, wikiImages, wikiFiles, inParallel, prefixOf,
   numberOf, earliest, parseDate, fields, parseRarities, officialInfo, parseCardRows, promoSources, cardFacts, extraFacts, cleanSetName,
-  groupImages, addCardText, downloads, loadVersions, saveVersions, download, setSavedArt, saveImages,
+  groupImages, englishPrints, addCardText, downloads, loadVersions, saveVersions, download, setSavedArt, saveImages,
 } from './wiki.mjs';
 
 const DATA_FILE = path.join(ROOT, 'data', 'cards.js');
@@ -169,6 +169,7 @@ async function buildCards(numbers, { rows, files, old, pack = null, titles = nul
       });
       if (!card.colors.length && row) card.colors = row.colors;
       Object.assign(card, extraFacts(f));
+      if (art?.alts.length && !card.reprint) card.prints = englishPrints(f); // says which version each picture shows
       card.text = []; // set here so the saved field order never changes between runs
       if (before?.text && before.rev === card.rev && before.pv === PARSER_VERSION) card.text = before.text;
       else if (p) needText.push([card, f]);

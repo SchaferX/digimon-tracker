@@ -253,6 +253,8 @@ button.tile:hover .face { transform: translateY(-3px); box-shadow: 0 10px 24px r
 .tile.missing .face small { font: 500 11px Inter, sans-serif; }
 .tile.missing .cap { color: #7f93b5; }
 .tile .noart { position: absolute; inset: 0; display: grid; place-content: center; padding: 10px; text-align: center; font-weight: 700; font-size: 13px; border: 2px solid var(--c1); border-radius: inherit; }
+/* On a version whose own picture is not known */
+.tile .unsure { position: absolute; inset: auto 0 0; padding: 4px 6px; background: rgb(7 11 20 / .86); color: #e2e8f0; font: 600 11px/1.3 Inter, system-ui, sans-serif; text-align: center; }
 .tile.fresh .face { box-shadow: 0 0 0 var(--fresh-width) var(--fresh); }
 button.tile.fresh:hover .face { box-shadow: 0 10px 24px rgb(0 0 0 / .55), 0 0 0 var(--fresh-width) var(--fresh), 0 0 0 calc(var(--fresh-width) + 2px) #fff; }
 .legend { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--soft); margin: 0 0 14px 3px; }
@@ -654,7 +656,8 @@ a.plain { display: inline-flex; align-items: center; justify-content: center; co
 .chart th { color: var(--muted); }
 .dash .grid { margin-top: 12px; }
 .dash .strip { grid-template-columns: repeat(8, minmax(0, 1fr)); }
-.slot .cost { display: block; padding: 5px 2px 0; font: 700 14px/1.4 var(--mono); }
+.slot .cost { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 6px; padding: 5px 2px 0; font: 700 14px/1.4 var(--mono); }
+.slot .cost small { color: var(--muted); font-size: 11px; font-weight: 500; }
 .by-folder { display: grid; gap: 4px; margin-top: 10px; }
 .by-folder button { display: grid; grid-template-columns: minmax(90px, 180px) minmax(0, 1fr) 84px; align-items: center; gap: 12px; min-height: 40px; padding: 4px 10px; margin-inline: -10px; border: 0; border-radius: 9px; background: none; font-size: 14px; text-align: left; }
 .by-folder button:hover { background: var(--raised); }

@@ -24,7 +24,7 @@ function setAddress(address) {
 // It starts small: one filter with its choices, and the names of the others. One press on a name adds that filter to the panel.
 // Next to the cards on a wide screen, and a window over the whole screen on a phone. The browser remembers which filters were added.
 const FIRST_FILTER = 'type';
-const FILTER_ORDER = ['type', 'color', 'level', 'rarity', 'cost', 'dp', 'trait', 'keyword', 'form', 'alt', 'limit'];
+const FILTER_ORDER = ['type', 'color', 'level', 'rarity', 'cost', 'dp', 'trait', 'keyword', 'form', 'version', 'alt', 'limit'];
 const PHONE = matchMedia('(max-width: 720px)');
 const place = (order, v) => (order?.includes(v) ? order.indexOf(v) : 99); // values nobody expected go last
 const labelOf = (k, v) => FACETS[k].names?.[v] ?? v;
@@ -320,11 +320,26 @@ function chooseSize(at) {
 window.addEventListener('resize', updateSize);
 
 // ---------- cards ----------
+/** Which picture shows a card, as its place in "art". For one version of a card (see versionCard()) it comes from the price file, and "sure" is false if it is not known. */
+function versionArt(c) {
+  if (!c.version || c.version === 'r' || !c.art?.length) return { index: 0, sure: true };
+  const picture = PRICES?.cards[c.n]?.v?.find(([, , id]) => id === c.version)?.[3]; // "P1", or "" if it looks like the regular card. See arts.mjs
+  const index = picture ? c.art.findIndex((a) => a.file.startsWith(`images/${c.n}_${picture}.`)) : 0;
+  return { index: Math.max(0, index), sure: picture !== undefined && index >= 0 };
+}
+/** The picture of a tile. If it is not certain what a version looks like, it is the regular art, and it says so. */
+function faceHtml(c) {
+  const { index, sure } = versionArt(c);
+  const art = c.art?.[index];
+  return `<span class="face">${art ? `<img loading="lazy" src="${src(art)}" alt="${esc(c.name)}">` : `<span class="noart">${esc(c.name)}<br>(no picture yet)</span>`}${sure ? '' : '<span class="unsure">Regular art shown</span>'}</span>`;
+}
+/** The address of the open card. One version of a card has the address of the card itself. */
+const cardAddress = () => `#${$('card').dataset.id.split('~')[0]}`;
+
 /** "extra" is the small text at the bottom right. */
 function cardTile(c, extra = '', fresh = false) {
-  const art = c.art?.[0];
   return `<button class="tile ${fresh ? 'fresh' : ''}" data-card="${c.id}" data-n="${c.id}" title="${esc(c.name)}${fresh ? ' (new)' : ''}" style="${colorVars(c)}">
-    <span class="face">${art ? `<img loading="lazy" src="${src(art)}" alt="${esc(c.name)}">` : `<span class="noart">${esc(c.name)}<br>(no picture yet)</span>`}</span>
+    ${faceHtml(c)}
     <span class="cap"><span>${c.n}</span>${extra}</span></button>`;
 }
 const moreArt = (c) => (c.art?.length > 1 ? `<span class="alts">+${c.art.length - 1} art </span>` : '');

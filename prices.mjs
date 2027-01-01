@@ -9,6 +9,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT, get } from './wiki.mjs';
 import { ECONOMY_VERSION, buildEconomy, addForecasts } from './economy.mjs';
+import { matchArts } from './arts.mjs';
 
 const FILE = path.join(ROOT, 'data', 'prices.js');
 const ECONOMY_FILE = path.join(ROOT, 'data', 'economy.js');
@@ -56,7 +57,7 @@ function wrongNumber(productName, cardName, known) {
 }
 
 /**
- * Turns the downloaded lists into one entry for each card: { p: regular price, v: [[other version, price, ID], ...] }.
+ * Turns the downloaded lists into one entry for each card: { p: regular price, v: [[other version, price, ID], ...] }. matchArts() adds the picture of each version.
  * The ID is tcgcsv's product number, with an "f" for the foil of the same product. Collections remember a version by it,
  * because a label can change when another version appears. So never change what an ID looks like.
  * A price is null if there is none yet. "p" is left out if no version can be called the regular one.
@@ -126,11 +127,27 @@ const countPriced = (cards) => Object.values(cards).filter((c) => c.p || c.v?.so
 async function ourCards() {
   const names = new Map();
   const rarities = new Map();
+  const arts = new Map(); // what arts.mjs needs to know of each card
+  const setNames = new Map();
   for (const file of ['database.js', 'cards.js']) {
     const { sets } = parse(await readFile(path.join(ROOT, 'data', file), 'utf8'));
-    for (const c of sets.flatMap((s) => s.cards)) if (c.name) { names.set(c.n, c.name); if (!c.reprint) rarities.set(c.n, c.rarity); }
+    for (const s of sets) setNames.set(s.code, s.name);
+    for (const c of sets.flatMap((s) => s.cards)) {
+      if (!c.name) continue;
+      names.set(c.n, c.name);
+      if (c.reprint) continue;
+      rarities.set(c.n, c.rarity);
+      const pictures = (c.art ?? []).map((a) => /_(P\d+)\.\w+/.exec(a.file ?? a)?.[1]).filter(Boolean); // a picture is an object in cards.js, and text in database.js
+      arts.set(c.n, { n: c.n, pictures, prints: c.prints ?? [] });
+    }
   }
-  return { names, rarities };
+  return { names, rarities, arts: [...arts.values()], setNames };
+}
+/** Done on every run, so that new pictures and corrections need no new download. */
+async function addArts(cards) {
+  const { arts, setNames } = await ourCards();
+  const { cards: corrections } = JSON.parse(await readFile(path.join(ROOT, 'artmatches.json'), 'utf8'));
+  matchArts(cards, arts, setNames, corrections);
 }
 async function write(file, text) {
   await writeFile(file + '.tmp', text);
@@ -210,6 +227,7 @@ async function main() {
     }
   }
   if (!prices) return console.log('No prices yet.');
+  try { await addArts(prices.cards); } catch (e) { warn(`The pictures were not matched with the versions: ${e.message}`); } // the prices matter more
   await save(prices);
   console.log(`${prices === saved ? 'No newer prices' : 'New prices'}: ${countPriced(prices.cards)} cards, from ${prices.updated.slice(0, 10)}.`);
   const old = Date.now() - Date.parse(prices.updated) > OLD_AFTER_DAYS * 864e5;

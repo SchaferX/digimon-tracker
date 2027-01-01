@@ -1,5 +1,5 @@
 // The searchable list of cards, with its set selector, filters, sorting and result pages. Shared by the all cards page (database.js) and the collection page (collection.js).
-// Loaded after allcards.js and before them. Each page has its own: state, pool() = the cards being searched, choosePool() = the same but worked out again, drawn() = called after every draw, isStart() = nothing was asked for yet,
+// Loaded after allcards.js and before them. Each page has its own: state, pool() = the cards being searched, choosePool() = the same but worked out again (the collection page has a card in it once for every version), drawn() = called after every draw, isStart() = nothing was asked for yet,
 // renderPage(), tile(c), startScreen(), nothingFound(), cardWord(amount), pageClick(button), pageLink() and readPageLink(params) = its own part of the address.
 const TYPING_PAUSE = 120; // searching on every key would feel slow on a phone
 const PER_PAGE = 120; // the largest set has 115 cards, so every set fits on one page. Also fills rows of 2, 3, 4, 5, 6, 8 and 10
@@ -56,8 +56,9 @@ function renderGrid() {
   const { filters: f, sort, desc } = state;
   const start = isStart();
   const matching = matcher(f);
-  const here = new Set(choosePool());
-  const found = start ? [] : (ORDERS[sort]?.[Number(desc)] ?? CARDS).filter((c) => here.has(c) && matching(c));
+  const here = new Map(); // number -> the card, or its versions
+  for (const c of choosePool()) if (here.has(c.n)) here.get(c.n).push(c); else here.set(c.n, [c]);
+  const found = start ? [] : (ORDERS[sort]?.[Number(desc)] ?? CARDS).flatMap((c) => here.get(c.n) ?? []).filter(matching);
   state.cards = ORDERS[sort] ? found : sortCards(found, sort, desc);
   state.shown = state.cards.map((c) => c.id);
   drawPage();
@@ -160,17 +161,17 @@ function releaseNote(s) {
   return `, ${s.date > today ? 'out' : 'released'} ${date}`;
 }
 
-function openCard(id, artIndex = 0) {
+function openCard(id, artIndex) {
   const c = byId.get(id);
   if (!c) return;
   const s = SETS.get(c.set);
-  const list = state.shown.includes(id) ? state.shown : s.cards.map((x) => x.id);
-  showCard(c, list, { artIndex, form: FACETS.form.of(c), notes: [c.source ? `From <b>${esc(c.source.name)}</b>` : `From <b>${esc(setName(s))}</b>${releaseNote(s)}`] });
+  const list = state.shown.includes(id) ? state.shown : s.cards.map((x) => (x.n === c.n ? id : x.id));
+  showCard(c, list, { artIndex: artIndex ?? versionArt(c).index, form: FACETS.form.of(c), notes: [c.source ? `From <b>${esc(c.source.name)}</b>` : `From <b>${esc(setName(s))}</b>${releaseNote(s)}`] });
 }
 
 // ---------- address ----------
 function address() {
-  if ($('card').open && !guest) return `#${$('card').dataset.id}`; // a link to somebody's collection has to stay one
+  if ($('card').open && !guest) return cardAddress(); // a link to somebody's collection has to stay one
   const options = [...pageLink(), ...(state.all && !state.filters.set.length ? ['set=all'] : []), ...filtersToLink(state.filters), ...(state.sort === 'set' && !state.desc ? [] : [`sort=${state.sort}${state.desc ? '-desc' : ''}`]), ...(state.page > 1 ? [`page=${state.page}`] : [])];
   return options.length ? `#?${options.join('&')}` : location.pathname + location.search;
 }

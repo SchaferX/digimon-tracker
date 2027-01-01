@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { ROOT, get, wikiPages } from './wiki.mjs';
 
-export const ECONOMY_VERSION = 6; // raise this after changing what is saved here or in data/prices.js, so the next run builds both again
+export const ECONOMY_VERSION = 7; // raise this after changing what is saved here or in data/prices.js, so the next run builds both again
 const ARCHIVE = 'https://tcgcsv.com/archive/tcgplayer'; // every day's prices since February 8, 2024, about 4 MB a day
 const PERIODS = [1, 7, 30]; // days
 const MOST = 16; // cards in each list of changes
@@ -46,7 +46,7 @@ export function buildBoxes(lists, versions, rarities) {
       if (!kind || (!v.label && !v.n.startsWith(prefix))) continue;
       (pulls[kind] ??= { count: 0, priced: 0, cards: [] }).count++;
       if (v.price) pulls[kind].priced++;
-      if (v.price >= KEEP_FROM) pulls[kind].cards.push([v.n, v.name, v.price]);
+      if (v.price >= KEEP_FROM) pulls[kind].cards.push([v.n, v.name, v.price, v.id]);
     }
     for (const p of Object.values(pulls)) p.cards.sort((a, b) => b[2] - a[2] || a[0].localeCompare(b[0]));
     const main = ['SR', 'SEC', 'alt'].map((k) => pulls[k]);
@@ -100,8 +100,8 @@ export async function addForecasts(economy) {
 }
 
 // ---------- starter decks, LM boxes, promo sets and tournament packs ----------
-// The first three hold known cards, so their value is a sum and not a forecast. Each card is saved as [number, price, copies].
-// Starter decks also have the ID of the version, for adding a deck to a collection: "r" for the regular card, or as in data/prices.js.
+// The first three hold known cards, so their value is a sum and not a forecast. Each card is saved as [number, price, copies, ID of the version].
+// The ID is "r" for the regular card, or as in data/prices.js. It is for the picture, and for adding a starter deck to a collection.
 const DECK_SIZE = 54;
 const ENOUGH = 0.8; // the share of a set's cards that must have a price. With fewer, the set would look worthless
 const listedPrice = (product, prices) => { const p = prices.find((x) => x.productId === product.productId); return p?.midPrice || p?.marketPrice; };
@@ -178,9 +178,9 @@ function buildLmBoxes(lists, versions, contents) {
     const pack = sealed.find((p) => /Sealed Promotional Pack|Booster Pack$/.test(p.name.replace(/\)$/, '')));
     const boxPrice = box && listedPrice(box, prices);
     const packPrice = pack && listedPrice(pack, prices);
-    const price = (n) => ownVersion(here.filter((v) => v.n === n))?.price ?? null;
-    const cards = list.cards.map((n) => [n, price(n), 2]);
-    const art = list.art.map((n) => [n, price(n)]);
+    const row = (n, copies) => { const found = ownVersion(here.filter((v) => v.n === n)); return [n, found?.price ?? null, copies, ...(found ? [found.id] : [])]; };
+    const cards = list.cards.map((n) => row(n, 2));
+    const art = list.art.map((n) => row(n, null));
     const all = [...cards, ...art];
     if (!(boxPrice || packPrice) || artCopies < 1 || artCopies > art.length || all.filter(([, p]) => p).length < all.length * ENOUGH) continue;
     // Most LM boxes are only sold as loose packs. Then the price is that of enough packs for a box.
@@ -233,7 +233,7 @@ function buildPromoSets(lists, versions) {
       const labelled = (test) => versions.filter((v) => !v.foilOf && v.label && test(plainName(v.label)));
       let found = labelled((label) => label === plainName(name));
       if (!found.length) found = labelled((label) => label.startsWith(plainName(name.replace(/ Set$/, '')))); // "2nd Anniversary Card Set" and "2nd Anniversary Frontier Card"
-      const cards = found.map((v) => [v.n, v.price ?? null, copies]).sort((a, b) => a[0].localeCompare(b[0], 'en', { numeric: true }));
+      const cards = found.map((v) => [v.n, v.price ?? null, copies, v.id]).sort((a, b) => a[0].localeCompare(b[0], 'en', { numeric: true }));
       if (!price || !types || cards.length > types || cards.filter(([, p]) => p).length < types * ENOUGH) continue;
       out.push({ kind: 'PROMO', code: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), name, date: product.presaleInfo?.releasedOn?.slice(0, 10) ?? '', id: product.productId, price, cards, types, extras });
     }
@@ -251,7 +251,7 @@ function buildTournamentPacks(lists, versions) {
   for (const v of versions) if (v.label && !v.foilOf && TOURNAMENT.test(v.label)) packs.set(v.label, [...(packs.get(v.label) ?? []), v]);
   return [...packs].map(([label, found]) => {
     const name = label.replace(/^Official (?=Store)/, '').replace(/Vol\.\s*/, 'Vol. ').replace(/Participant$/, 'Participation Pack').replace(/Winner$/, 'Winner Pack').replace(/^(Winner Pack) -(.+)-$/, '$1 $2');
-    const cards = found.map((v) => [v.n, v.price ?? null, null]).sort((a, b) => a[0].localeCompare(b[0], 'en', { numeric: true }));
+    const cards = found.map((v) => [v.n, v.price ?? null, null, v.id]).sort((a, b) => a[0].localeCompare(b[0], 'en', { numeric: true }));
     const perPack = sizes.get(key(label));
     const ids = found.map((v) => parseInt(v.key)).filter(Boolean); // versions that never had a price have none
     return { kind: 'TOUR', code: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), name, date: '', id: ids.length ? Math.min(...ids) : 0, ...(perPack && { perPack }), cards };
@@ -296,7 +296,7 @@ export function biggestChanges(versions, { date, prices }, minimum) {
   const rows = [];
   for (const v of versions) {
     const before = prices.get(v.key);
-    if (v.price && before && v.price !== before && Math.max(v.price, before) >= minimum && Math.min(v.price, before) >= KEEP_FROM) rows.push([v.n, v.name, v.price, before]);
+    if (v.price && before && v.price !== before && Math.max(v.price, before) >= minimum && Math.min(v.price, before) >= KEEP_FROM) rows.push([v.n, v.name, v.price, before, v.id]);
   }
   const change = ([, , now, before]) => now / before;
   rows.sort((a, b) => change(b) - change(a) || a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]));

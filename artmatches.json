@@ -1,0 +1,21 @@
+{
+  "about": "Corrections for which picture shows which version of a card, when arts.mjs cannot know it or is wrong. Write the card number, the version as it is named on the site, and the end of the picture's name: P2 is the picture BT1-084_P2. An empty text means the regular picture. The next run of prices.mjs uses it.",
+  "cards": {
+    "BT1-010": { "25th Special Memorial Pack": "P4", "Resurgence Booster Reprint": "P3" },
+    "BT1-084": { "Alternate Art, Release Special Booster 1.0": "P1", "Alternate Art, Double Diamond": "P2", "July Evolution Cup 2021 Stamped": "P3", "Ultimate Cup 2022": "P4", "2nd Anniversary Card Set": "P5" },
+    "BT6-111": { "Xros Encounter Ghost Rare": "P2" },
+    "BT8-070": { "Digimon 3-On-3 Champion": "P2" },
+    "BT8-088": { "Tamer Party Pack -The Beginning-": "P2" },
+    "BT8-112": { "Blast Ace Special Edition": "P4" },
+    "BT14-026": { "English Exclusive Alternate Art": "P2", "Special Rare": "P3" },
+    "BT14-037": { "English Exclusive Alternate Art": "P2", "Special Rare": "P3" },
+    "BT14-049": { "English Exclusive Alternate Art": "P2", "Special Rare": "P3" },
+    "BT16-025": { "Alternate Art": "P1", "Gold Border": "P3" },
+    "BT16-028": { "Alternate Art, Beginning Observer": "P1", "Alternate Art, Special Limited Set": "P5" },
+    "BT21-078": { "World Championship 26–27 Regionals Season 2": "P1" },
+    "EX11-012": { "SP": "P2", "Tamer's Evolution Card Set -Nexus of Digimon-": "P3" },
+    "ST14-08": { "Alternate Art": "P1" },
+    "ST15-12": { "Alternate Art": "P1" },
+    "ST16-12": { "Alternate Art": "P1" }
+  }
+}

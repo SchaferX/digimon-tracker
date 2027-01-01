@@ -27,12 +27,12 @@ See what's been revealed in upcoming Digimon Card Game sets, and what's still mi
 
 - **Buy the box, or buy singles?** For each booster set: what a sealed box costs today, what you would typically pull from it, and how many boxes are worth more than they cost. Pull rates are not published, so these are estimates, shown as a range. Type in what you pay for a box to see the result for your price.
 - **Starter decks, LM packs and promo sets** are in the same list. Their contents are known, so their value is what the same cards cost as singles. Tournament prize packs are listed too, to show what their cards are worth. You can show one kind of set, or sort by the best value.
-- **Most valuable cards:** every card and version in a set worth $2 or more, with its price.
+- **Most valuable cards:** every card and version in a set worth $2 or more, with its own picture and price.
 - **Biggest price changes** over 1, 7 and 30 days.
 
 ### Collection
 
-- **Keep track of the cards you own:** how many of each version, sorted into folders like real binders and decks. Add cards one by one, as a whole starter deck, or from a pasted list.
+- **Keep track of the cards you own:** how many of each version, sorted into folders like real binders and decks. Every version is shown with its own art and price. Add cards one by one, as a whole starter deck, or from a pasted list.
 - **See what they are worth,** how that changes over time, and which cards you still need from each set. There is a wishlist too.
 - **On all your devices:** a private code opens your collection on your phone or another computer. A view-only link shows it to friends.
 - **Starting one needs an invite code,** because this is a small site for friends. It asks for no name, email or password. Only the cards, folders and daily totals are saved online, and you can delete them at any time.
@@ -52,7 +52,7 @@ Until Bandai confirms them, dates may come from the wiki or retailers, and set s
 
 ## How it works
 
-It's a static site in plain HTML, CSS and JavaScript, with no framework or build step. A Node.js script, `update.mjs`, collects the card data and pictures, and a small Python script, `compress.py`, shrinks new pictures. GitHub Actions runs both twice a day and publishes the result to GitHub Pages. A second script, `database.mjs`, does the same for all older cards once a week, and `prices.mjs` gets the market prices and the numbers for the economy page (`economy.mjs`) once a day. The pictures are not in this repository: `storage.mjs` uploads them to Cloudflare R2, and a small Cloudflare Worker (`worker/pictures.js`) serves them to the site. Collections are kept in the browser and synced through a second Worker (`worker/collections.js`) with a Cloudflare D1 database.
+It's a static site in plain HTML, CSS and JavaScript, with no framework or build step. A Node.js script, `update.mjs`, collects the card data and pictures, and a small Python script, `compress.py`, shrinks new pictures. GitHub Actions runs both twice a day and publishes the result to GitHub Pages. A second script, `database.mjs`, does the same for all older cards once a week, and `prices.mjs` gets the market prices and the numbers for the economy page (`economy.mjs`) once a day. It also works out which picture shows which version of a card (`arts.mjs`). The pictures are not in this repository: `storage.mjs` uploads them to Cloudflare R2, and a small Cloudflare Worker (`worker/pictures.js`) serves them to the site. Collections are kept in the browser and synced through a second Worker (`worker/collections.js`) with a Cloudflare D1 database.
 
 To run it on your own computer, install [Node.js](https://nodejs.org) 20.11 or newer, then:
 
