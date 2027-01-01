@@ -9,6 +9,9 @@ const keywords = remember((c) => [...new Set((c.text ?? []).flatMap(([, text]) =
 /** Text as plain words with a space around them, so that "omnimon x antibody" finds "Omnimon (X Antibody)". */
 const words = (text) => ` ${text.toLowerCase().replace(/['’]/g, '').replace(/[\0-\x2f\x3a-\x60\x7b-\xbf\u2000-\u206f\u3000-\u303f\u30fb\uff01-\uff0f\uff1a-\uff20]+/g, ' ').trim()} `; // a plain list of punctuation: \p{L} takes several times as long for all cards
 const searchText = remember((c) => words([c.n, c.name, c.jp, c.type, ...(c.colors ?? []), c.level && `level ${c.level}`, c.artist, c.source?.name, c.versionName, ...(c.traits ?? []), ...(c.text ?? []).flat()].filter(Boolean).join('\n')));
+/** More words to search, for what can change while the page is open. The collection page has the visitor's notes here. */
+const moreText = { of: () => '' };
+const hasWord = (c, word) => searchText(c).includes(word) || moreText.of(c).includes(word);
 /** Prepares the search a little at a time while the browser has nothing to do, so that the first letter somebody types is not slow. */
 function warmUp(cards, at = 0) {
   if (at < cards.length) setTimeout(() => { const end = performance.now() + 8; while (at < cards.length && performance.now() < end) searchText(cards[at++]); warmUp(cards, at); }, 30);
@@ -32,7 +35,7 @@ function searcher(query) {
     .replace(/(?<![\p{L}\p{N}])([a-z]{1,4})(-?)(\d{1,3})(?![\p{L}\p{N}-])/gu, (all, kind, dash, n) => {
       if (kind === 'lv') return ` level ${n} `;
       const [set, number, word] = [`${kind}${Number(n)}-`, `${kind}-${Number(n)}`, words(all)];
-      checks.push((c) => ownNumber(c).startsWith(set) || ownNumber(c) === number || c.n.toLowerCase().startsWith(all) || searchText(c).includes(word));
+      checks.push((c) => ownNumber(c).startsWith(set) || ownNumber(c) === number || c.n.toLowerCase().startsWith(all) || hasWord(c, word));
       return ' ';
     })
     .replace(/(?<![\p{L}\p{N}])(?:level|lv\.?)\s*(\d)(?![\p{L}\p{N}])/gu, (_, n) => {
@@ -40,7 +43,7 @@ function searcher(query) {
       return ' ';
     });
   // Numbers have to be a whole word, or "6" would find every "6000".
-  for (const word of new Set(words(rest).split(' ').filter(Boolean))) checks.push(/^\d+$/.test(word) ? (c) => searchText(c).includes(` ${word} `) : (c) => searchText(c).includes(word));
+  for (const word of new Set(words(rest).split(' ').filter(Boolean))) checks.push((c) => hasWord(c, /^\d+$/.test(word) ? ` ${word} ` : word));
   return (c) => checks.every((check) => check(c));
 }
 const oneOrNone = (v) => (v ? [v] : []);

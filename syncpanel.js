@@ -105,12 +105,12 @@ function renderPanel() {
       ${ask.sure === 'leave' ? sureBox('Remove your collection from this device?', 'It stays online and on your other devices. You need your private code to open it here again.', 'Remove from this device')
     : ask.sure === 'delete' ? sureBox('Delete the online copy?', 'Your devices stop syncing, and your share link and private code stop working. The cards that are on this device stay here.', 'Delete the online copy')
       : '<p class="buttons"><button class="plain" data-sure="leave">Remove from this device</button><button class="plain" data-sure="delete">Delete the online copy</button></p>'}`}`,
-    share: () => (s.shared ? `<p>Anyone with this link can look at your cards, folders and wishlist, and what they are worth. They cannot change anything.</p>
+    share: () => (s.shared ? `<p>Anyone with this link can look at your cards, folders and wishlist, and what they are worth. They cannot change anything, and they do not see your notes.</p>
       <div class="copy"><input id="share-link" readonly aria-label="Your link" value="${esc(shareLink(s.shared))}"><button class="primary" data-copy="link">Copy</button></div>
       ${ON_PC ? '<p class="muted">This is the copy of the site on your computer, so the link only works here.</p>' : ''}${problem}
       <p class="buttons"><button class="plain" data-share="" ${ask.busy ? 'disabled' : ''}>Stop sharing</button></p><p class="muted">After you stop sharing, this link never works again. You can make a new one at any time.</p>`
     : `<p>Make a link that lets others look at your collection. Send it to friends you want to trade with, for example.</p>
-      <ul><li>They see your cards, folders and wishlist, and what they are worth.</li><li>They cannot change anything.</li><li>They do not see how the value changed over time, or your private code.</li></ul>${problem}
+      <ul><li>They see your cards, folders and wishlist, and what they are worth.</li><li>They cannot change anything.</li><li>They do not see your notes, how the value changed over time, or your private code.</li></ul>${problem}
       <p class="buttons"><button class="primary" data-share="1" ${ask.busy ? 'disabled' : ''}>${ask.busy ? 'One moment…' : 'Create a link'}</button></p>`),
   };
   panel.innerHTML = `<div class="window"><div class="window-top"><h2 id="panel-title">${VIEWS[ask.view]}</h2><button class="shut" data-shut aria-label="Close">×</button></div>${parts[ask.view]()}<p id="panel-note" class="muted" role="status"></p></div>`;

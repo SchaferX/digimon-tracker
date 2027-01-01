@@ -496,6 +496,19 @@ dialog::backdrop { background: rgb(3 6 13 / .82); }
 .own li.has .stepper { border-color: #22d3ee; background: color-mix(in srgb, #22d3ee 12%, var(--bg)); }
 .own .later { justify-content: center; min-width: 102px; height: 38px; border-style: dashed; background: none; color: var(--muted); font-size: 13px; }
 .own-link { padding: 4px 0; border: 0; background: none; color: #67e8f9; font-size: 14px; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+/* Notes: a quiet line below the copies they are about */
+.own-note { display: flex; gap: 8px; justify-self: start; max-width: 100%; padding: 4px 0; border: 0; background: none; color: var(--soft); font-size: 13px; line-height: 1.45; text-align: left; }
+.own-note span { white-space: pre-line; overflow-wrap: anywhere; }
+.own-note.add { color: var(--muted); }
+.own-note:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.own li > :is(.own-note, .note-form) { grid-column: 1 / -1; }
+.own-note svg, .folder-note svg, .noted svg { flex: none; width: 16px; height: 16px; margin-top: 1px; fill: none; stroke: #fde68a; stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
+.note-form { display: grid; gap: 6px; padding: 6px 0; }
+.note-form label { font-size: 13px; font-weight: 600; }
+.note-form .muted { margin: 0; }
+.note-form .buttons { margin: 4px 0 0; }
+.note-form .buttons > * { min-height: 38px; }
+.note-form textarea, #folder-note { width: 100%; min-width: 0; padding: 9px 12px; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 10px; color: var(--text); font: 14px/1.45 Inter, system-ui, sans-serif; resize: vertical; }
 .own-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin-top: 8px; padding-top: 10px; border-top: 1px solid #24355c; font-size: 14px; color: var(--soft); }
 .own-foot select { height: 36px; max-width: 100%; background: none; border-color: var(--line-strong); color: var(--soft); }
 .own-foot option { background: var(--bg); color: var(--text); }
@@ -569,6 +582,8 @@ a.plain { display: inline-flex; align-items: center; justify-content: center; co
 #folder-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; padding: 14px 16px; background: var(--raised); border: 1px solid var(--line-strong); border-radius: 12px; font-size: 14px; }
 #folder-form label { flex: 1 0 100%; font-weight: 600; }
 #folder-form input { flex: 0 1 320px; min-width: 0; height: 42px; padding: 0 12px; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 12px; }
+#folder-form label .muted { font-weight: 400; }
+#folder-form textarea { flex: 1 0 100%; max-width: 640px; margin-right: 50%; }
 #folder-form .problem { flex: 1 0 100%; }
 
 /* The open folder or set */
@@ -578,6 +593,8 @@ a.plain { display: inline-flex; align-items: center; justify-content: center; co
 .head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
 .head-row h2 { font-size: clamp(20px, 2.4vw, 26px); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; overflow-wrap: anywhere; }
 .head-row p { color: var(--soft); font-variant-numeric: tabular-nums; }
+.head-row .folder-note { display: flex; gap: 8px; max-width: 70ch; margin-top: 8px; font-size: 14px; }
+.folder-note span { white-space: pre-line; overflow-wrap: anywhere; }
 #head .muted { font-size: 13px; color: var(--muted); }
 #head > .bar { height: 8px; margin-top: 10px; }
 #cards .bar { --accent: #22d3ee; }
@@ -668,6 +685,9 @@ a.plain { display: inline-flex; align-items: center; justify-content: center; co
 .slot { position: relative; container-type: inline-size; min-width: 0; }
 .slot .have { position: absolute; top: 6px; right: 6px; padding: 1px 8px; border-radius: 8px; background: #e2e8f0; color: #06121b; font-size: 13px; font-weight: 700; line-height: 1.6; box-shadow: 0 2px 6px rgb(0 0 0 / .6); pointer-events: none; }
 .slot .version { display: block; padding: 0 2px; overflow: hidden; color: var(--muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.slot .why { display: block; padding: 1px 2px 0; overflow: hidden; color: #fde68a; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.noted { position: absolute; top: 6px; left: 6px; display: grid; place-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 8px; background: rgb(7 11 20 / .86); box-shadow: 0 2px 6px rgb(0 0 0 / .6); }
+.noted svg { margin: 0; }
 .slot .stepper { display: flex; margin-top: 5px; }
 .slot .stepper button { flex: 1; width: auto; min-width: 0; height: 40px; }
 .slot.has .stepper { border-color: #22d3ee; background: color-mix(in srgb, #22d3ee 12%, var(--bg)); }
@@ -675,7 +695,7 @@ a.plain { display: inline-flex; align-items: center; justify-content: center; co
 .slot.on .tick { border-color: #22d3ee; background: #22d3ee; }
 .slot.on .tick::after { content: '✓'; display: block; color: #06121b; font: 800 15px/22px Inter, sans-serif; text-align: center; }
 .slot.on .face { box-shadow: 0 0 0 3px #22d3ee; }
-@container (max-width: 100px) { .slot .stepper b { min-width: 0; font-size: 12px; } .slot .have { top: 2px; right: 2px; padding: 0 4px; font-size: 10px; } .slot .tick { top: 2px; left: 2px; width: 20px; height: 20px; } .slot.on .tick::after { line-height: 16px; font-size: 12px; } }
+@container (max-width: 100px) { .slot .stepper b { min-width: 0; font-size: 12px; } .slot .have { top: 2px; right: 2px; padding: 0 4px; font-size: 10px; } .noted { top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 5px; } .noted svg { width: 12px; height: 12px; } .slot .tick { top: 2px; left: 2px; width: 20px; height: 20px; } .slot.on .tick::after { line-height: 16px; font-size: 12px; } }
 
 .note { position: fixed; z-index: 20; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; width: max-content; max-width: min(620px, calc(100vw - 24px)); padding: 10px 10px 10px 18px; background: #24355c; border: 1px solid #6f8fc4; border-radius: 14px; box-shadow: 0 16px 40px rgb(0 0 0 / .6); font-size: 14px; }
 .note:empty { display: none; }
@@ -690,9 +710,11 @@ a.plain { display: inline-flex; align-items: center; justify-content: center; co
 .welcome .muted { margin-top: 16px; font-size: 13px; }
 
 @media (max-width: 720px) {
-  .own select, .mode-bar select, #folder-form input { font-size: 16px; } /* below 16px, iPhones zoom in when a field is tapped */
+  .own select, .mode-bar select, .note-form textarea, #folder-form :is(input, textarea) { font-size: 16px; } /* below 16px, iPhones zoom in when a field is tapped */
   .own { padding: 14px; }
   .own select { height: 44px; }
+  .own-note { padding-block: 8px; }
+  #folder-form textarea { margin-right: 0; }
   .own li { column-gap: 10px; }
   .stepper button { width: 44px; height: 42px; }
   .slot .stepper button { height: 44px; }

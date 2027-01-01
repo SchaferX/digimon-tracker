@@ -5,6 +5,7 @@
 // "shared" = the ID of the view-only link, "at" = when it last worked, "seen" = the visitor saved their code, "gone" = the server does not know this code any more.
 const SYNC_SERVER = 'https://digimon-collections.dcardstracker.workers.dev';
 const SEND_MOST = 500; // entries at once, the same as on the server
+const SEND_SIZE = 180000; // and no more than this many bytes, because notes can be long. The server takes 200,000
 const SYNC_AFTER = 2500; // a pause after the last change, so that adding ten cards is one message
 const SYNC_AGAIN = 30000; // opening another page or coming back sooner than this asks nothing
 
@@ -16,7 +17,7 @@ const saveSync = (state) => localStorage.setItem(SYNC_KEY, JSON.stringify(state)
 async function askServer(path, body) {
   let response;
   const text = body && JSON.stringify(body); // sent as plain text, because browsers ask for permission first with every other kind, which would double the requests
-  try { response = await fetch(SYNC_SERVER + path, body ? { method: 'POST', body: text, keepalive: text.length < 60000 } : {}); } catch { throw new Error('offline'); }
+  try { response = await fetch(SYNC_SERVER + path, body ? { method: 'POST', body: text, keepalive: new Blob([text]).size < 60000 } : {}); } catch { throw new Error('offline'); }
   let data;
   try { data = await response.json(); } catch { throw new Error('busy'); }
   if (!response.ok) throw new Error(data?.error ?? 'busy');
@@ -24,14 +25,21 @@ async function askServer(path, body) {
 }
 
 // ---------- entries ----------
-const everyEntry = (data) => [...Object.keys(data.items).map((k) => `i|${k}`), ...Object.keys(data.folders).map((k) => `f|${k}`), ...Object.keys(data.history).map((k) => `h|${k}`)];
+const everyEntry = (data) => [...Object.keys(data.items).map((k) => `i|${k}`), ...Object.keys(data.folders).map((k) => `f|${k}`), ...Object.keys(data.notes).map((k) => `n|${k}`), ...Object.keys(data.history).map((k) => `h|${k}`)];
 /** An entry as the server knows it: [key, value, time]. Days have no time of their own. */
 function localEntry(entry) {
   const [kind, key] = [entry[0], entry.slice(2)];
   if (kind === 'i') { const [amount, at] = mine.items[key] ?? [0, 1]; return [entry, amount, at]; }
   if (kind === 'h') return [entry, mine.history[key] ?? null, 0];
+  if (kind === 'n') return mine.notes[key] ? [entry, ...mine.notes[key]] : null;
   const f = mine.folders[key];
   return f ? [entry, { name: f.name, made: f.made, ...(f.gone && { gone: true }) }, f.at] : null;
+}
+/** As many of these entries as fit in one message. */
+function firstPart(entries) {
+  let size = 0;
+  const fits = entries.slice(0, SEND_MOST).findIndex((entry) => (size += JSON.stringify(entry).length * 3) > SEND_SIZE); // a letter is 3 bytes at most
+  return entries.slice(0, fits < 0 ? SEND_MOST : Math.max(1, fits));
 }
 /** Puts an entry of the server into a collection. Returns true if that changed something. Checked like a backup file, because it could hold anything. */
 function takeEntry(data, [entry, value, at]) {
@@ -46,6 +54,11 @@ function takeEntry(data, [entry, value, at]) {
     const old = data.folders[key];
     data.folders[key] = cleanFolder(value, at);
     return !old || old.name !== data.folders[key].name || Boolean(old.gone) !== Boolean(data.folders[key].gone);
+  }
+  if (kind === 'n' && validNote(key, value)) {
+    const old = data.notes[key]?.[0] ?? '';
+    data.notes[key] = [cleanNote(value), validTime(at)];
+    return old !== data.notes[key][0];
   }
   if (kind === 'h' && value === null) return delete data.history[key];
   if (kind === 'h' && validDay(key, value)) data.history[key] = [value[0], value[1]];
@@ -94,7 +107,7 @@ async function syncOnce() {
     Object.assign(before, { since: 0, pending: [] });
     saveSync(before);
   }
-  const send = before.pending.map(localEntry).filter(Boolean).slice(0, SEND_MOST);
+  const send = firstPart(before.pending.map(localEntry).filter(Boolean));
   const now = Date.now();
   const answer = await askServer('/sync', { code: before.code, since: before.since, now, entries: send.map(([entry, value, at]) => [entry, value, at || now]) });
 
@@ -113,7 +126,7 @@ async function syncOnce() {
   const pending = new Set(state.pending);
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   for (const entry of send) if (same(entry, localEntry(entry[0]))) pending.delete(entry[0]);
-  for (const entry of [...pending]) if (entry[0] === 'f' && !localEntry(entry)) pending.delete(entry);
+  for (const entry of [...pending]) if (!localEntry(entry)) pending.delete(entry);
   const shift = answer.now - now; // how much the clocks differ
   const numbers = new Set();
   let folders = false;
@@ -123,7 +136,7 @@ async function syncOnce() {
       if (key[0] === 'h' || localEntry(key)[2] + shift >= at) continue;
       pending.delete(key);
     }
-    if (takeEntry(mine, entry)) { if (key[0] === 'i') numbers.add(key.slice(2).split('|')[0]); else if (key[0] === 'f') folders = true; }
+    if (takeEntry(mine, entry)) { if (key[0] === 'f') folders = true; else numbers.add(key.slice(2).split('|')[0]); }
   }
   try {
     if (answer.entries.length) {
@@ -192,7 +205,7 @@ async function openShared() {
 }
 
 // ---------- when to sync ----------
-const syncIfOld = () => { const s = syncState(); if (s && (s.pending.length || Date.now() - s.at > SYNC_AGAIN)) syncNow(); };
+const syncIfOld = () => { const s = syncState(); if (s && (s.pending.length || !s.since || Date.now() - s.at > SYNC_AGAIN)) syncNow(); };
 document.addEventListener('visibilitychange', () => { if (!document.hidden) syncIfOld(); else if (syncState()?.pending.length) syncNow(); });
 window.addEventListener('online', syncIfOld);
 syncIfOld();

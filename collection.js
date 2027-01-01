@@ -19,6 +19,11 @@ FACETS.version = { label: 'Version', of: (c) => (c.version ? [versionGroup(c)] :
 const hasAltArt = FACETS.alt.of;
 FACETS.alt.of = (c) => (c.version ? [] : hasAltArt(c)); // the version says more
 
+/** The notes on the copies of a tile, one below the other. */
+const notesFor = (c) => rowsFor(c).map((row) => noteOf(row.key)).filter(Boolean).join('\n');
+FACETS.note = { label: 'Note', of: (c) => (notesFor(c) ? ['yes'] : []), names: { yes: 'Has a note' }, values: ['yes'] };
+moreText.of = (c) => { const note = notesFor(c); return note && words(note); };
+
 const state = { ...listState(), tab: 'mine', folder: null, mode: 'look', target: UNSORTED, before: null, had: 0, way: 'cards', deck: null, times: 1, text: '', picked: new Set(), form: null };
 const WAYS = { cards: 'Choose cards', deck: 'Starter deck', list: 'Paste a list' };
 const TABS = { mine: guest ? 'All cards' : 'All my cards', wish: 'Wishlist', missing: 'Collection Progress' };
@@ -118,8 +123,8 @@ function renderHead() {
   const note = unpriced ? `<p class="muted">${unpriced === 1 ? '1 card has no market price yet, so it is' : `${number(unpriced)} cards have no market price yet, so they are`} not in the value.</p>` : '';
   if (state.tab === 'mine' && state.folder) {
     $('head').innerHTML = `<button class="back" data-tab="mine"><span aria-hidden="true">‹</span> ${TABS.mine}</button>
-      <div class="head-row"><div><h2>${esc(folderName(state.folder))}</h2><p>${total(rows)}</p>${note}</div>
-      ${guest || state.folder === UNSORTED || state.mode === 'pick' ? '' : '<p class="buttons"><button class="plain" data-form="rename">Rename</button><button class="plain" data-remove>Delete folder</button></p>'}</div>`;
+      <div class="head-row"><div><h2>${esc(folderName(state.folder))}</h2><p>${total(rows)}</p>${note}${noteOf(state.folder) ? `<p class="folder-note">${NOTE_ICON}<span>${esc(noteOf(state.folder))}</span></p>` : ''}</div>
+      ${guest || state.folder === UNSORTED || state.mode === 'pick' ? '' : '<p class="buttons"><button class="plain" data-form="edit">Edit</button><button class="plain" data-remove>Delete folder</button></p>'}</div>`;
   } else if (state.tab === 'missing' && state.filters.set.length === 1) {
     const s = SETS.get(state.filters.set[0]);
     const have = s.cards.filter((c) => copiesOf(c.n).length).length;
@@ -171,11 +176,14 @@ function tile(c) {
   const face = cardTile(c, `<span class="extra">${esc(c.rarity)}</span>`);
   if (state.mode === 'add') {
     const owned = countOf(copiesOf(c.n));
-    return `<div class="slot ${amount ? 'has' : ''}" data-slot="${c.id}">${face}${owned && owned !== amount ? `<b class="have">You own ${owned}</b>` : ''}${stepper(amount, `data-n="${c.n}"`, c.name)}</div>`;
+    return `<div class="slot ${amount ? 'has' : ''}" data-slot="${c.id}">${face}${owned && owned !== amount ? `<b class="have">You own ${owned}</b>` : ''}${noteMark(c)}${stepper(amount, `data-n="${c.n}"`, c.name)}</div>`;
   }
   const on = state.mode === 'pick' && state.picked.has(c.id);
-  return `<div class="slot ${on ? 'on' : ''}" data-slot="${c.id}">${state.mode === 'pick' ? face.replace('<button ', `<button aria-pressed="${on}" `) : face}${amount > 1 ? `<b class="have">×${amount}</b>` : ''}${state.mode === 'pick' ? '<i class="tick" aria-hidden="true"></i>' : ''}${costLine(c, amount)}${c.version ? `<span class="version" title="${esc(c.versionName)}">${esc(c.versionName)}</span>` : ''}</div>`;
+  const note = state.mode === 'pick' ? '' : noteMark(c);
+  return `<div class="slot ${on ? 'on' : ''}" data-slot="${c.id}">${state.mode === 'pick' ? face.replace('<button ', `<button aria-pressed="${on}" `) : face}${amount > 1 ? `<b class="have">×${amount}</b>` : ''}${state.mode === 'pick' ? '<i class="tick" aria-hidden="true"></i>' : ''}${note}${costLine(c, amount)}${c.version ? `<span class="version" title="${esc(c.versionName)}">${esc(c.versionName)}</span>` : ''}${state.tab === 'wish' && notesFor(c) ? `<span class="why" title="${esc(notesFor(c))}">${esc(notesFor(c))}</span>` : ''}</div>`;
 }
+/** A small sign on cards with a note. Pointing at it shows the note, and pressing it opens the card. */
+const noteMark = (c) => { const note = notesFor(c); return note ? `<button class="noted" data-card="${c.id}" tabindex="-1" title="${esc(note)}" aria-label="Note: ${esc(note)}">${NOTE_ICON}</button>` : ''; };
 /** Redraws one card. The picture stays, so nothing flickers, and so does the keyboard focus. */
 function updateSlot(slot) {
   const at = slot.contains(document.activeElement) ? document.activeElement.dataset : {};
@@ -232,7 +240,7 @@ function finish() {
 const pickedRows = () => [...state.picked].flatMap((id) => rowsFor(byId.get(id)));
 function movePicked(folder) {
   const rows = pickedRows().filter((row) => row.folder !== folder);
-  const back = changeCollection({ items: moveChanges(rows, folder) });
+  const back = changeCollection(moveChanges(rows, folder));
   if (back) say(`Moved ${plural(countOf(rows), 'card')} to ${folderName(folder)}.`, back);
   finish();
 }
@@ -433,28 +441,31 @@ function drawChart() {
 window.addEventListener('resize', () => { if ($('chart') && $('chart').clientWidth !== chartWidth) drawChart(); });
 
 // ---------- folders ----------
-function renderForm(problem = '') {
+/** "typed" is what the visitor already filled in, if something was wrong with it. */
+function renderForm(problem = '', typed = { name: folderName(state.folder), note: noteOf(state.folder) }) {
   const { form } = state;
   if (!$('form')) return;
-  $('form').innerHTML = !form ? '' : `<form id="folder-form"><label for="folder-name">${form === 'new' ? 'Name of the new folder' : 'New name for this folder'}</label>
-    <input id="folder-name" maxlength="${LONGEST_NAME}" autocomplete="off" placeholder="Trade binder" value="${form === 'rename' ? esc(folderName(state.folder)) : ''}"><button class="primary">${form === 'new' ? 'Create folder' : 'Save name'}</button><button type="button" class="plain" data-form="">Cancel</button>
+  $('form').innerHTML = !form ? '' : `<form id="folder-form"><label for="folder-name">${form === 'new' ? 'Name of the new folder' : 'Name'}</label>
+    <input id="folder-name" maxlength="${LONGEST_NAME}" autocomplete="off" placeholder="Trade binder" value="${form === 'edit' || problem ? esc(typed.name) : ''}">${form === 'edit' ? `<label for="folder-note">Note <span class="muted">(optional, only you can see it)</span></label>
+    <textarea id="folder-note" rows="3" maxlength="${Math.max(LONGEST_NOTE, typed.note.length)}">${esc(typed.note)}</textarea>` : ''}<button class="primary">${form === 'new' ? 'Create folder' : 'Save'}</button><button type="button" class="plain" data-form="">Cancel</button>
     ${problem ? `<p class="problem" role="alert">${problem}</p>` : ''}</form>`;
   if (form) { $('folder-name').focus(); $('folder-name').select(); }
 }
-function saveFolder(text) {
+function saveFolder(text, note = '') {
   const name = cleanName(text);
   const same = [...Object.values(TABS), ...folderIds().filter((id) => state.form === 'new' || id !== state.folder).map(folderName)].some((other) => other.toLowerCase() === name.toLowerCase());
   const problem = !name ? 'Type a name first.' : same ? 'This name is already used. Choose another one.' : state.form === 'new' && folderIds().length >= MOST_FOLDERS ? `You can have up to ${MOST_FOLDERS} folders.` : '';
-  if (problem) return renderForm(problem);
+  if (problem) return renderForm(problem, { name: text, note });
   const id = state.form === 'new' ? newId() : state.folder;
-  if (changeCollection({ folders: { [id]: { name, made: mine.folders[id]?.made ?? Date.now() } } })) show('mine', id);
+  if (changeCollection({ folders: { [id]: { name, made: mine.folders[id]?.made ?? Date.now() } }, notes: { [id]: cleanNote(note) } })) show('mine', id);
 }
 const newId = () => { const id = Array.from(crypto.getRandomValues(new Uint8Array(8)), (x) => (x % 36).toString(36)).join(''); return id in mine.folders || id in FIXED_FOLDERS ? newId() : id; };
 function removeFolder() {
   const id = state.folder;
   const rows = allRows(id);
   const name = folderName(id);
-  const back = changeCollection({ items: moveChanges(rows, UNSORTED), folders: { [id]: { ...mine.folders[id], gone: true } } });
+  const { items, notes } = moveChanges(rows, UNSORTED);
+  const back = changeCollection({ items, notes: { ...notes, [id]: '' }, folders: { [id]: { ...mine.folders[id], gone: true } } });
   if (back) say(`Deleted the folder ${name}.${rows.length ? ` Its ${plural(countOf(rows), 'card is', 'cards are')} in Unsorted now.` : ''}`, back);
   show('mine');
 }
@@ -511,8 +522,9 @@ let waiting = null; // a backup that was read, until the visitor agrees
 function restore(found) {
   const items = Object.fromEntries([...Object.keys(mine?.items ?? {}).map((key) => [key, 0]), ...Object.entries(found.items).map(([key, [amount]]) => [key, amount])]);
   const folders = Object.fromEntries([...Object.entries(mine?.folders ?? {}).map(([id, f]) => [id, { ...f, gone: true }]), ...Object.entries(found.folders)]);
+  const notes = Object.fromEntries([...Object.keys(mine?.notes ?? {}).map((key) => [key, '']), ...Object.entries(found.notes).map(([key, [text]]) => [key, text])]);
   waiting = null;
-  const back = changeCollection({ items, folders, history: found.history });
+  const back = changeCollection({ items, folders, notes, history: found.history });
   if (back) say(`Restored ${plural(countOf(allRows()), 'card')} from the backup.`, back);
   show('mine');
 }
@@ -557,7 +569,7 @@ function pageClick(t) {
 document.addEventListener('submit', (e) => {
   if (e.target.id !== 'folder-form') return;
   e.preventDefault();
-  saveFolder($('folder-name').value);
+  saveFolder($('folder-name').value, $('folder-note')?.value);
 });
 document.addEventListener('change', ({ target: el }) => {
   if (el.id === 'move-to' && el.value) movePicked(el.value);
@@ -574,7 +586,7 @@ document.addEventListener('collection', ({ detail }) => {
   renderAround();
 });
 // Amounts changed in the card details can mean that a card no longer belongs in the list behind it.
-$('card').addEventListener('close', () => { if ($('grid') && state.mode === 'look') renderGrid(); });
+$('card').addEventListener('close', () => { if (!$('grid') || state.mode !== 'look') return; renderGrid(); if (state.panel) showFilters(true); });
 
 const pageLink = () => [...(guest ? [`shared=${guest}`] : []), ...viewLink()];
 const viewLink = () => (state.mode === 'add' ? ['view=add', `folder=${state.target}`, ...(state.way === 'cards' ? [] : [`way=${state.way}`])] : [...(state.tab === 'mine' ? [] : [`view=${state.tab}`]), ...(state.folder ? [`folder=${state.folder}`] : [])]);

@@ -3,6 +3,7 @@
 //
 // A collection is a list of small entries, each with the time it was changed:
 //   i|BT7-002|r|main  an amount        f|abc123  a folder        h|2026-12-31  [market value, number of cards] on that day
+//   n|BT7-002|r|main  a note about these copies        n|abc123  a note about a folder. Notes are private, so view() never sends them
 // A device sends only the entries it changed, and gets back only what changed since its last visit ("since", counted by "rev").
 // If two devices changed the same entry, the last change wins.
 // Private codes are not saved, only a fingerprint (SHA-256) of each. So nobody can look them up here, and a lost code cannot be found again.
@@ -105,6 +106,7 @@ const whole = (n, most) => Number.isSafeInteger(n) && n >= 0 && n <= most;
 const CHECKS = { // the same rules as in mycards.js
   i: [/^i\|[A-Z]{1,4}\d{0,2}-\d{2,3}\|(r|\d{1,9}f?)\|[a-z0-9]{1,12}$/, (v) => (whole(v, 999) ? v : undefined)],
   f: [/^f\|(?!main$|wish$)[a-z0-9]{1,12}$/, (v) => (typeof v?.name === 'string' && v.name.trim() && v.name.length <= 40 && whole(v.made, 1e14) ? { name: v.name, made: v.made, ...(v.gone === true && { gone: true }) } : undefined)],
+  n: [/^n\|(?:[A-Z]{1,4}\d{0,2}-\d{2,3}\|(?:r|\d{1,9}f?)\|[a-z0-9]{1,12}|(?!main$|wish$)[a-z0-9]{1,12})$/, (v) => (typeof v === 'string' && v.length <= 1000 ? v : undefined)],
   h: [/^h\|\d{4}-\d\d-\d\d$/, (v) => (v === null ? null : Array.isArray(v) && Number.isFinite(v[0]) && v[0] >= 0 && v[0] < 1e9 && whole(v[1], 1e8) ? [v[0], v[1]] : undefined)],
 };
 async function sync(env, body, { id, rev, size, shared }) {
@@ -155,7 +157,7 @@ async function share(env, { on }, { id, shared }) {
   await env.DB.prepare('UPDATE collections SET shared = ? WHERE id = ?').bind(link, id).run();
   return reply({ shared: link });
 }
-/** The cards and folders, without the value of earlier days. Nothing in here can be used to change the collection. */
+/** The cards and folders, without the notes and the value of earlier days. Nothing in here can be used to change the collection. */
 async function view(env, shared) {
   const found = await env.DB.prepare('SELECT id FROM collections WHERE shared = ?').bind(shared).first();
   if (!found) return no('not found', 404);

@@ -24,7 +24,7 @@ function setAddress(address) {
 // It starts small: one filter with its choices, and the names of the others. One press on a name adds that filter to the panel.
 // Next to the cards on a wide screen, and a window over the whole screen on a phone. The browser remembers which filters were added.
 const FIRST_FILTER = 'type';
-const FILTER_ORDER = ['type', 'color', 'level', 'rarity', 'cost', 'dp', 'trait', 'keyword', 'form', 'version', 'alt', 'limit'];
+const FILTER_ORDER = ['type', 'color', 'level', 'rarity', 'cost', 'dp', 'trait', 'keyword', 'form', 'version', 'note', 'alt', 'limit'];
 const PHONE = matchMedia('(max-width: 720px)');
 const place = (order, v) => (order?.includes(v) ? order.indexOf(v) : 99); // values nobody expected go last
 const labelOf = (k, v) => FACETS[k].names?.[v] ?? v;
@@ -250,7 +250,7 @@ function filterText(f, k) {
   }
   const { label, own } = FACETS[k];
   if (f[k].length > 1 && own) return `${f[k].length} ${own}`;
-  return k === 'alt' ? labelOf(k, f[k][0]) : `${label}: ${f[k].map((v) => labelOf(k, v)).join(k === 'color' && f.colorAll ? ' and ' : ' or ')}`;
+  return k === 'alt' || k === 'note' ? labelOf(k, f[k][0]) : `${label}: ${f[k].map((v) => labelOf(k, v)).join(k === 'color' && f.colorAll ? ' and ' : ' or ')}`;
 }
 
 /** What an empty list says: which filter is in the way, and a button to take it away. "more" is extra HTML for the buttons. */
@@ -510,7 +510,7 @@ document.addEventListener('focusout', ({ target }) => {
 /** Keys for the search fields and the card details. Returns true if the page has nothing left to do. */
 function sharedKey(e) {
   if (e.target.dataset?.combo) { comboKey(e, e.target.dataset.combo); return true; }
-  if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.target.matches('input, select') || e.target.closest('#filters')) return true;
+  if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.target.matches('input, select, textarea') || e.target.closest('#filters')) return true;
   if (!$('card').open) return false;
   document.querySelectorAll('[data-go]')[e.key === 'ArrowRight' ? 1 : 0].click();
   return true;
