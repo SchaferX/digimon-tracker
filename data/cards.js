@@ -1,5 +1,5 @@
 window.DCG_DATA = {
- "changed": "2027-01-01T14:22:34.961Z",
+ "changed": "2027-01-02T16:15:46.820Z",
  "sets": [
   {
    "code": "PROMO",
@@ -1072,7 +1072,7 @@ window.DCG_DATA = {
      ],
      "artist": "tyuga",
      "revealed": "2026-09-01T06:23:42Z",
-     "rev": 192672,
+     "rev": 199639,
      "pv": 3,
      "evo": "0",
      "evoFrom": [
@@ -1128,7 +1128,7 @@ window.DCG_DATA = {
      ],
      "artist": "Souichirou Gunjima",
      "revealed": "2026-09-07T12:52:55Z",
-     "rev": 192673,
+     "rev": 199640,
      "pv": 3,
      "evo": "0",
      "evoFrom": [
@@ -1189,7 +1189,7 @@ window.DCG_DATA = {
      ],
      "artist": "NAOKI AKAMINE",
      "revealed": "2026-09-03T06:03:23Z",
-     "rev": 192674,
+     "rev": 199641,
      "pv": 3,
      "evo": "0",
      "evoFrom": [
@@ -1698,7 +1698,7 @@ window.DCG_DATA = {
      ],
      "artist": "Tonamikanji",
      "revealed": "2026-09-10T05:54:37Z",
-     "rev": 196829,
+     "rev": 199642,
      "pv": 3,
      "evo": "0",
      "evoFrom": [
@@ -2270,7 +2270,7 @@ window.DCG_DATA = {
      ],
      "artist": "SENNSU",
      "revealed": "2026-09-06T07:08:10Z",
-     "rev": 196830,
+     "rev": 199643,
      "pv": 3,
      "evo": "0",
      "evoFrom": [
@@ -3633,7 +3633,7 @@ window.DCG_DATA = {
      ],
      "artist": "Spareribs",
      "revealed": "2026-09-15T05:03:04Z",
-     "rev": 192714,
+     "rev": 199644,
      "pv": 3,
      "evo": "1",
      "evoFrom": [
@@ -4707,7 +4707,7 @@ window.DCG_DATA = {
      ],
      "artist": "Nakano Haito",
      "revealed": "2026-09-11T12:48:44Z",
-     "rev": 192732,
+     "rev": 199231,
      "pv": 3,
      "prints": [
       "EX-13,R,",
@@ -4803,7 +4803,7 @@ window.DCG_DATA = {
      ],
      "artist": "Murakami Hisashi",
      "revealed": "2026-09-10T06:02:21Z",
-     "rev": 195414,
+     "rev": 199232,
      "pv": 3,
      "prints": [
       "EX-13,R,",
@@ -5086,7 +5086,7 @@ window.DCG_DATA = {
      "traits": [],
      "artist": null,
      "revealed": "2026-09-02T13:15:18Z",
-     "rev": 192740,
+     "rev": 199233,
      "pv": 3,
      "prints": [
       "EX-13,R,",
@@ -5992,7 +5992,7 @@ window.DCG_DATA = {
      ],
      "artist": "Hisashi Fujiwara",
      "revealed": "2026-11-20T08:10:03Z",
-     "rev": 185972,
+     "rev": 199264,
      "pv": 3,
      "evo": "5",
      "evoFrom": [
@@ -7821,7 +7821,7 @@ window.DCG_DATA = {
      ],
      "artist": "Murakami Hisashi",
      "revealed": "2026-10-23T07:05:28Z",
-     "rev": 195975,
+     "rev": 199645,
      "pv": 3,
      "evo": "1",
      "evoFrom": [
@@ -9114,7 +9114,7 @@ window.DCG_DATA = {
      ],
      "artist": "SENNSU",
      "revealed": "2026-11-07T12:30:57Z",
-     "rev": 195976,
+     "rev": 199646,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -11889,7 +11889,7 @@ window.DCG_DATA = {
      ],
      "artist": "Moyasi",
      "revealed": "2026-10-25T06:23:56Z",
-     "rev": 195977,
+     "rev": 199647,
      "pv": 3,
      "evo": "3",
      "evoFrom": [
@@ -12097,7 +12097,7 @@ window.DCG_DATA = {
      ],
      "artist": "KISUKE",
      "revealed": "2026-11-15T07:12:21Z",
-     "rev": 195978,
+     "rev": 199648,
      "pv": 3,
      "prints": [
       "BT-27,R,",
@@ -12185,7 +12185,7 @@ window.DCG_DATA = {
      ],
      "artist": "banira",
      "revealed": "2026-11-17T06:04:55Z",
-     "rev": 197118,
+     "rev": 199649,
      "pv": 3,
      "prints": [
       "BT-27,R,",
@@ -13409,7 +13409,7 @@ window.DCG_DATA = {
      ],
      "artist": "sasasi",
      "revealed": "2026-10-15T13:22:26Z",
-     "rev": 192808,
+     "rev": 199359,
      "pv": 3,
      "evo": "3",
      "evoFrom": [
@@ -13781,7 +13781,7 @@ window.DCG_DATA = {
      ],
      "artist": "NAOKI AKAMINE",
      "revealed": "2026-12-18T06:49:15Z",
-     "rev": 197518,
+     "rev": 199360,
      "pv": 3,
      "evo": "3",
      "evoFrom": [
@@ -14047,7 +14047,7 @@ window.DCG_DATA = {
      ],
      "artist": "Ryodan",
      "revealed": "2026-12-27T12:30:39Z",
-     "rev": 198321,
+     "rev": 199361,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -14116,7 +14116,7 @@ window.DCG_DATA = {
      ],
      "artist": "Takeuchi Moto",
      "revealed": "2026-12-30T14:08:54Z",
-     "rev": 198402,
+     "rev": 199362,
      "pv": 3,
      "evo": "5",
      "evoFrom": [
@@ -14533,7 +14533,7 @@ window.DCG_DATA = {
      ],
      "artist": "Kazumasa Yasukuni",
      "revealed": "2026-12-21T06:09:26Z",
-     "rev": 197894,
+     "rev": 199363,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -14701,7 +14701,7 @@ window.DCG_DATA = {
      ],
      "artist": "Nakano Haito",
      "revealed": "2026-12-29T06:05:05Z",
-     "rev": 198385,
+     "rev": 199364,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -15443,7 +15443,7 @@ window.DCG_DATA = {
      ],
      "artist": "Takeuchi Moto",
      "revealed": "2026-12-12T11:15:59Z",
-     "rev": 197963,
+     "rev": 199378,
      "pv": 3,
      "evo": "7",
      "evoFrom": [
@@ -15564,7 +15564,7 @@ window.DCG_DATA = {
      ],
      "artist": "Moyasi",
      "revealed": "2026-12-15T14:57:19Z",
-     "rev": 197962,
+     "rev": 199377,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -15621,7 +15621,7 @@ window.DCG_DATA = {
      ],
      "artist": "k.Dra",
      "revealed": "2026-10-15T13:22:29Z",
-     "rev": 197964,
+     "rev": 199376,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -15674,7 +15674,7 @@ window.DCG_DATA = {
      ],
      "artist": "tyuga",
      "revealed": "2026-12-07T16:32:19Z",
-     "rev": 197965,
+     "rev": 199375,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -15776,7 +15776,7 @@ window.DCG_DATA = {
      ],
      "artist": "kaz",
      "revealed": "2026-12-22T14:42:00Z",
-     "rev": 197966,
+     "rev": 199374,
      "pv": 3,
      "evoFrom": [
       [
@@ -15828,7 +15828,7 @@ window.DCG_DATA = {
      ],
      "artist": "Kazumasa Yasukuni",
      "revealed": "2026-12-15T14:57:19Z",
-     "rev": 197967,
+     "rev": 199373,
      "pv": 3,
      "evo": "5",
      "evoFrom": [
@@ -15836,6 +15836,11 @@ window.DCG_DATA = {
        "5",
        "Lv.5 Purple or Blue"
       ]
+     ],
+     "prints": [
+      "EX-14,SR,",
+      "EX-14,Alt,",
+      "EX-14,Pull,GF"
      ],
      "text": [
       [
@@ -15857,6 +15862,18 @@ window.DCG_DATA = {
        "file": "images/EX14-058.webp",
        "v": "20261215145719",
        "source": "EX14-058.png@20261215145719"
+      },
+      {
+       "key": "EX14-058_P1",
+       "file": "images/EX14-058_P1.webp",
+       "v": "20270102091614",
+       "source": "EX14-058_P1-Sample.png@20270102091614"
+      },
+      {
+       "key": "EX14-058_P2",
+       "file": "images/EX14-058_P2.webp",
+       "v": "20270102091612",
+       "source": "EX14-058_P2-Sample.png@20270102091612"
       }
      ]
     },
@@ -15881,7 +15898,7 @@ window.DCG_DATA = {
      ],
      "artist": "Takase",
      "revealed": "2026-12-20T07:21:02Z",
-     "rev": 197968,
+     "rev": 199372,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -16000,7 +16017,7 @@ window.DCG_DATA = {
      ],
      "artist": "k.Dra",
      "revealed": "2026-12-30T02:14:51.216Z",
-     "rev": 198396,
+     "rev": 199365,
      "pv": 3,
      "evo": "5",
      "evoFrom": [
@@ -16051,7 +16068,7 @@ window.DCG_DATA = {
      ],
      "artist": "Takeuchi Moto",
      "revealed": "2026-12-23T14:17:23Z",
-     "rev": 197950,
+     "rev": 199366,
      "pv": 3,
      "evo": "6",
      "evoFrom": [
@@ -16237,7 +16254,7 @@ window.DCG_DATA = {
      ],
      "artist": "Takeshi Okano",
      "revealed": "2026-12-14T12:46:03Z",
-     "rev": 197355,
+     "rev": 199367,
      "pv": 3,
      "prints": [
       "EX-14,R,",
@@ -16288,7 +16305,7 @@ window.DCG_DATA = {
      ],
      "artist": "Takeshi Okano",
      "revealed": "2026-12-18T12:37:17Z",
-     "rev": 197530,
+     "rev": 199368,
      "pv": 3,
      "prints": [
       "EX-14,R,",
@@ -16499,7 +16516,7 @@ window.DCG_DATA = {
      ],
      "artist": "Takeshi Okano",
      "revealed": "2026-12-16T13:54:18Z",
-     "rev": 197488,
+     "rev": 199369,
      "pv": 3,
      "prints": [
       "EX-14,R,",
@@ -16674,7 +16691,7 @@ window.DCG_DATA = {
      ],
      "artist": "tyuga",
      "revealed": "2026-12-19T06:12:04Z",
-     "rev": 197899,
+     "rev": 199371,
      "pv": 3,
      "evo": "5",
      "evoFrom": [
@@ -16695,7 +16712,7 @@ window.DCG_DATA = {
       ],
       [
        "Assembly",
-       "[Assembly -6] [ShineGreymon] x [RizeGreymon] x [GeoGreymon] x [Agumon]"
+       "[Assembly -6] [ShineGreymon] × [RizeGreymon] × [GeoGreymon] × [Agumon]"
       ],
       [
        "Effect",
@@ -16742,7 +16759,7 @@ window.DCG_DATA = {
      ],
      "artist": "IWAO",
      "revealed": "2026-12-15T14:57:19Z",
-     "rev": 197982,
+     "rev": 199370,
      "pv": 3,
      "evo": "5",
      "evoFrom": [
@@ -17025,7 +17042,7 @@ window.DCG_DATA = {
      ],
      "artist": "Spareribs",
      "revealed": "2026-12-12T11:24:21Z",
-     "rev": 197327,
+     "rev": 199390,
      "pv": 3,
      "evo": "4",
      "evoFrom": [
@@ -17266,7 +17283,7 @@ window.DCG_DATA = {
      ],
      "artist": "Itohiro",
      "revealed": "2026-12-12T11:26:22Z",
-     "rev": 197286,
+     "rev": 199388,
      "pv": 3,
      "text": [
       [
@@ -17638,14 +17655,61 @@ window.DCG_DATA = {
    "preRelease": null,
    "msrp": null,
    "types": null,
-   "block": null,
+   "block": "06",
    "rarities": null,
-   "total": 0,
+   "total": 15,
    "totalSure": false,
-   "wiki": null,
+   "wiki": "https://digimoncardgame.fandom.com/wiki/ST-28%3A_STARTER_DECK_DIGIMON_ADVENTURE_02",
    "official": null,
    "pack": null,
-   "cards": []
+   "cards": [
+    {
+     "n": "ST28-01",
+     "egg": true
+    },
+    {
+     "n": "ST28-02"
+    },
+    {
+     "n": "ST28-03"
+    },
+    {
+     "n": "ST28-04"
+    },
+    {
+     "n": "ST28-05"
+    },
+    {
+     "n": "ST28-06"
+    },
+    {
+     "n": "ST28-07"
+    },
+    {
+     "n": "ST28-08"
+    },
+    {
+     "n": "ST28-09"
+    },
+    {
+     "n": "ST28-10"
+    },
+    {
+     "n": "ST28-11"
+    },
+    {
+     "n": "ST28-12"
+    },
+    {
+     "n": "ST28-13"
+    },
+    {
+     "n": "ST28-14"
+    },
+    {
+     "n": "ST28-15"
+    }
+   ]
   },
   {
    "code": "ST-29",
@@ -17656,14 +17720,61 @@ window.DCG_DATA = {
    "preRelease": null,
    "msrp": null,
    "types": null,
-   "block": null,
+   "block": "06",
    "rarities": null,
-   "total": 0,
+   "total": 15,
    "totalSure": false,
-   "wiki": null,
+   "wiki": "https://digimoncardgame.fandom.com/wiki/ST-29%3A_STARTER_DECK_DIGIMON_FRONTIER",
    "official": null,
    "pack": null,
-   "cards": []
+   "cards": [
+    {
+     "n": "ST29-01",
+     "egg": true
+    },
+    {
+     "n": "ST29-02"
+    },
+    {
+     "n": "ST29-03"
+    },
+    {
+     "n": "ST29-04"
+    },
+    {
+     "n": "ST29-05"
+    },
+    {
+     "n": "ST29-06"
+    },
+    {
+     "n": "ST29-07"
+    },
+    {
+     "n": "ST29-08"
+    },
+    {
+     "n": "ST29-09"
+    },
+    {
+     "n": "ST29-10"
+    },
+    {
+     "n": "ST29-11"
+    },
+    {
+     "n": "ST29-12"
+    },
+    {
+     "n": "ST29-13"
+    },
+    {
+     "n": "ST29-14"
+    },
+    {
+     "n": "ST29-15"
+    }
+   ]
   },
   {
    "code": "EX-15",
